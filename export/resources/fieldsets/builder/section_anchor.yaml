@@ -1,0 +1,19 @@
+title: 'Section anchor'
+# Importeres sidst i en sektions fieldset. Værdien skrives ud af
+# views/default.antlers.html som <div id="…" class="section-anchor">
+# før sektionen, så menuer kan linke til #værdien.
+fields:
+  -
+    handle: anchor_tab
+    field:
+      type: tab
+      style: accordion
+      tab_icon: 'lucide:anchor'
+      display: 'Menu-anker'
+  -
+    handle: anchor
+    field:
+      type: text
+      display: 'Anker-id'
+      instructions: 'Gør sektionen til et mål for menu-links, fx "behandlinger". Link til den med #behandlinger. Små bogstaver, ingen mellemrum.'
+      hide_display: false

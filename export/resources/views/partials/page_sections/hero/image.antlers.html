@@ -1,0 +1,108 @@
+{{# Menu-anker: sektionen skriver selv sit anker. #}}
+{{ if anchor }}<div id="{{ anchor | slugify }}" class="[ section-anchor ]" aria-hidden="true"></div>{{ /if }}
+{{ partial:builder/base_styles }}
+{{# Hero med baggrundsbillede. Fieldset: resources/fieldsets/hero/image.yaml #}}
+{{ _page_hero = is_page_hero !== false }}
+{{ _h_tag = _page_hero ? 'h1' : 'h2' }}
+{{ _h_size = _page_hero ? 'text-900' : 'text-700' }}
+{{ _ha = h_align ?: 'start' }}
+{{ _ta = (text_align && text_align != 'auto') ? text_align : _ha }}
+<section id="id-{{ id }}" class="[ {{ _class }} ] [ hero-image ] relative is-ha-{{ _ha }} is-ta-{{ _ta }} is-h-{{ height ?: 'md' }} is-v-{{ v_align ?: 'center' }} overlay-{{ overlay ?: 'both' }}{{ if under_header !== false }} is-under-header{{ /if }}"{{ unless text_color }} data-auto-contrast{{ /unless }} {{ visual_edit outline_inside="true" section_orderable="true" }}>
+    <div class="[ media ]" {{ visual_edit field="media" toolbar="true" }}>
+        {{ if media }}
+            {{ partial:builder/components/image :imagePath="media" props_width="2400" props_height="1200" class="w-full h-full object-cover" :loading="_page_hero ? 'eager' : 'lazy'" :priority="_page_hero ? 'true' : 'false'" :blur_load="_page_hero ? 'false' : 'true'" }}
+        {{ else }}
+            {{ partial:builder/components/placeholder_image props_width="2400" props_height="1200" class="w-full h-full object-cover" }}
+        {{ /if }}
+    </div>
+    <span class="[ shade ]" aria-hidden="true"></span>
+    {{ if content_block }}
+    <div class="[ content ] wrapper flow-y" {{ visual_edit field="content_block" outline_inside="true" insertable="true" }}>
+        {{ content_block }}
+            {{ partial src="builder/blocks/{type}" :blocks_cfg='[
+                "headline" => ["tag" => _h_tag, "size" => _h_size, "flow_space" => "flow-space-500"],
+                "richtext" => ["placeholder" => "Write a short introduction."],
+            ]' }}
+        {{ /content_block }}
+    </div>
+    {{ /if }}
+</section>
+
+{{ style_push }}
+<style>
+  #id-{{ id }} {
+    --color-bg: {{ bg_color ?? 'var(--color-secondary)' }};
+    --color-text: {{ text_color ?? 'inherit' }};
+    {{ if eyebrow_color }}--eyebrow-color: {{ eyebrow_color }}; --eyebrow-opacity: 1;{{ /if }}
+    --content-max: {{ content_max_width ?? '52rem' }};
+    --ov: {{ switch((overlay_strength == 'light') => '55%', (overlay_strength == 'medium') => '78%', () => '94%') }};
+
+    {{ partial:cms_styles/spacing_sides_css :padding="padding.laptop.padding" }}
+  }
+
+  @media (width < 64em) {
+    #id-{{ id }} {
+      {{ partial:cms_styles/spacing_sides_css :padding="padding.tablet.padding" }}
+    }
+  }
+
+  @media (width < 48em) {
+    #id-{{ id }} {
+      {{ partial:cms_styles/spacing_sides_css :padding="padding.mobile.padding" }}
+    }
+  }
+
+  @scope(.{{ _class }}) {
+    :scope {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      overflow: clip;
+    }
+    :scope.is-h-sm { min-block-size: clamp(22rem, 50vh, 32rem); }
+    :scope.is-h-md { min-block-size: clamp(26rem, 65vh, 40rem); }
+    :scope.is-h-lg { min-block-size: clamp(32rem, 85vh, 56rem); }
+    :scope.is-h-full { min-block-size: 100svh; }
+    :scope.is-v-start { justify-content: flex-start; }
+    :scope.is-v-center { justify-content: center; }
+    :scope.is-v-end { justify-content: flex-end; }
+    :scope.is-under-header.is-h-auto .content { margin-block-start: var(--site-head-height, 5.5rem); }
+
+    .media { position: absolute; inset: 0; z-index: -2; }
+    .media :is(img, .blurred-img) { inline-size: 100%; block-size: 100%; object-fit: cover; }
+    /* Overlayet ligger i sit eget element (.shade): Visual Editor bruger sektionens egne ::before/::after til markeringer. */
+    .shade { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+    .shade::before, .shade::after { content: ""; position: absolute; inset: 0; }
+    :scope:is(.overlay-left, .overlay-both) .shade::before { background: linear-gradient(to right, color-mix(in srgb, var(--color-bg) var(--ov), transparent), color-mix(in srgb, var(--color-bg) 8%, transparent)); }
+    /* Fra bunden: mørkest nederst og op bag teksten; styrken (--ov) gælder også her. */
+    :scope.overlay-bottom .shade::after { background: linear-gradient(to top, color-mix(in srgb, var(--color-bg) var(--ov), transparent) 0%, color-mix(in srgb, var(--color-bg) calc(var(--ov) * .75), transparent) 35%, color-mix(in srgb, var(--color-bg) calc(var(--ov) * .35), transparent) 65%, transparent 90%); }
+    /* Venstre + bund: venstre-gradienten bærer teksten, bunden glider over i næste sektion. */
+    :scope.overlay-both .shade::after { background: linear-gradient(to top, color-mix(in srgb, var(--color-bg) 85%, transparent), transparent 45%); }
+    :scope.overlay-flat .shade::before { background: color-mix(in srgb, var(--color-bg) calc(var(--ov) - 30%), transparent); }
+
+    .content { position: relative; inline-size: 100%; }
+    .content > * { max-inline-size: var(--content-max); }
+    :scope.is-ha-center .content > * { margin-inline: auto; }
+    :scope.is-ha-end .content > * { margin-inline-start: auto; }
+    :scope.is-ta-center .content { text-align: center; }
+    :scope.is-ta-end .content { text-align: end; }
+    :scope.is-ta-center .content p:not(.eyebrow) { margin-inline: auto; }
+    :scope.is-ta-end .content p:not(.eyebrow) { margin-inline-start: auto; }
+    :scope.is-ta-center .content :is(.flex, [class*="links"]) { justify-content: center; }
+    :scope.is-ta-end .content :is(.flex, [class*="links"]) { justify-content: flex-end; }
+    /* Overlay fra venstre følger teksten, når den står til højre. */
+    :scope.is-ha-end:is(.overlay-left, .overlay-both) .shade::before { background: linear-gradient(to left, color-mix(in srgb, var(--color-bg) var(--ov), transparent), color-mix(in srgb, var(--color-bg) 8%, transparent)); }
+    :scope.is-ha-center:is(.overlay-left, .overlay-both) .shade::before { background: radial-gradient(ellipse at center, color-mix(in srgb, var(--color-bg) var(--ov), transparent), color-mix(in srgb, var(--color-bg) 15%, transparent)); }
+    .content :is(h1, h2) { letter-spacing: -.02em; line-height: 1.02; text-wrap: balance; }
+    .content p:not(.eyebrow) { font-size: var(--size-300); opacity: .85; max-inline-size: 38rem; }
+
+    @media (width < 48em) {
+      .content :is(h1, h2) { font-size: min(var(--size-900), 11vw); overflow-wrap: break-word; hyphens: auto; }
+      :scope:is(.overlay-left, .overlay-both) .shade::before { background: color-mix(in srgb, var(--color-bg) calc(var(--ov) - 20%), transparent); }
+    }
+  }
+</style>
+{{ /style_push }}

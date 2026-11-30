@@ -1,0 +1,111 @@
+title: 'Block - media'
+fields:
+  -
+    handle: content
+    field:
+      type: tab
+      display: 'Indhold'
+  -
+    handle: media
+    field:
+      container: assets
+      max_files: 1
+      type: assets
+      display: 'Medie'
+  -
+    handle: caption
+    field:
+      type: textarea
+      display: 'Billedtekst'
+      if:
+        show_caption: 'equals true'
+  -
+    handle: style
+    field:
+      type: tab
+      display: 'Stil'
+  -
+    handle: aspect_ratio_tab
+    field:
+      style: accordion
+      tab_icon: 'fluent-mdl2:aspect-ratio'
+      type: tab
+      display: 'Aspect ratio'
+  -
+    handle: aspect_ratio
+    field: builder.blocks.media_settings.aspect_ratio
+    config:
+      hide_display: true
+  -
+    handle: show_caption_tab
+    field:
+      style: accordion
+      tab_icon: 'flowbite:caption-solid'
+      type: tab
+      display: 'Vis billedtekst'
+  -
+    handle: show_caption
+    field:
+      type: toggle
+      display: 'Vis billedtekst'
+      hide_display: true
+  -
+    handle: media_layout_tab
+    field:
+      style: accordion
+      tab_icon: 'lucide:frame'
+      type: tab
+      display: 'Størrelse og ramme'
+  -
+    handle: max_width
+    field:
+      type: button_group
+      display: 'Maks. bredde'
+      options:
+        - key: none
+          value: Fri
+        - key: 15rem
+          value: XS
+        - key: 17rem
+          value: S
+        - key: 20rem
+          value: M
+        - key: 24rem
+          value: L
+        - key: 30rem
+          value: XL
+      default: none
+  -
+    handle: align
+    field:
+      type: button_group
+      display: Placering
+      instructions: 'Gælder når billedet er smallere end blokken.'
+      options:
+        - key: start
+          value: Venstre
+        - key: center
+          value: Midt
+        - key: end
+          value: Højre
+      default: start
+  -
+    handle: frame_line
+    field:
+      type: toggle
+      display: 'Forskudt ramme'
+      instructions: 'Tynd ramme forskudt bag billedet.'
+  -
+    handle: frame_color
+    field:
+      type: theme_color_picker
+      display: 'Rammens farve'
+      if:
+        frame_line: 'equals true'
+  -
+    handle: tilt
+    field:
+      type: toggle
+      display: 'Papir-effekt'
+      instructions: 'Let drejet med blød skygge, som et stykke papir.'
+

@@ -1,0 +1,59 @@
+{{# Menu-anker: sektionen skriver selv sit anker. #}}
+{{ if anchor }}<div id="{{ anchor | slugify }}" class="[ section-anchor ]" aria-hidden="true"></div>{{ /if }}
+{{ partial:builder/base_styles }}
+{{# CTA-bånd. Fieldset: resources/fieldsets/cta/band.yaml #}}
+<section id="id-{{ id }}" class="[ {{ _class }} ] wrapper relative pos-{{ content_position ?: 'start' }} decor-{{ decor_position ?: 'start' }}"{{ unless text_color }} data-auto-contrast{{ /unless }} {{ visual_edit outline_inside="true" section_orderable="true" }}>
+    {{ if decor }}<span class="[ decor ]" aria-hidden="true" style="--decor-url: url('{{ decor:url }}')"></span>{{ /if }}
+    <div class="[ content ] flow-y" {{ visual_edit field="content_block" outline_inside="true" insertable="true" }}>
+        {{ content_block }}
+            {{ partial src="builder/blocks/{type}" :blocks_cfg='[
+                "headline" => ["tag" => "h2", "size" => "text-700", "flow_space" => "flow-space-400"],
+                "richtext" => ["placeholder" => "Write a short call to action."],
+            ]' }}
+        {{ /content_block }}
+    </div>
+</section>
+
+{{ style_push }}
+<style>
+  #id-{{ id }} {
+    --color-bg: {{ bg_color ?? 'var(--color-primary)' }};
+    --color-text: {{ text_color ?? 'inherit' }};
+    --decor-color: {{ decor_color ?? 'currentColor' }};
+    --decor-opacity: {{ decor_opacity ?? '0.1' }};
+
+    {{ partial:cms_styles/spacing_sides_css :padding="padding.laptop.padding" }}
+  }
+
+  @media (width < 64em) {
+    #id-{{ id }} {
+      {{ partial:cms_styles/spacing_sides_css :padding="padding.tablet.padding" }}
+    }
+  }
+
+  @media (width < 48em) {
+    #id-{{ id }} {
+      {{ partial:cms_styles/spacing_sides_css :padding="padding.mobile.padding" }}
+    }
+  }
+
+  @scope(.{{ _class }}) {
+    :scope { position: relative; isolation: isolate; overflow: clip; display: flex; background-color: var(--color-bg); color: var(--color-text); }
+    :scope.pos-center { justify-content: center; text-align: center; }
+    :scope.pos-end { justify-content: flex-end; }
+    .content { position: relative; inline-size: min(100%, 40rem); }
+    :scope.pos-center .content > * { margin-inline: auto; }
+    :scope.pos-center .content .flex { justify-content: center; }
+    .content p { font-size: var(--size-300); opacity: .9; }
+    .decor {
+      position: absolute; z-index: -1; inset-block: -15%; inline-size: min(40%, 34rem);
+      background-color: var(--decor-color); opacity: var(--decor-opacity);
+      -webkit-mask: var(--decor-url) no-repeat center / contain; mask: var(--decor-url) no-repeat center / contain;
+      pointer-events: none;
+    }
+    :scope.decor-start .decor { inset-inline-start: -2%; }
+    :scope.decor-end .decor { inset-inline-end: -2%; }
+    @media (width < 48em) { .decor { inline-size: 70%; opacity: calc(var(--decor-opacity) * .7); } }
+  }
+</style>
+{{ /style_push }}

@@ -1,0 +1,11 @@
+{{# Felt med label: én værdi fra entryen med en lille label over; kan gøres til tel/mailto/web-link. #}}
+{{ _val = {sve_prop prop="card_source" fallback=""} }}
+{{ if _val }}
+    <p class="[ card-field ] flex flex-col" {{ visual_edit }}>
+        {{ if card_label }}<span class="text-xxs opacity-55">{{ card_label }}</span>{{ /if }}
+        {{ if card_link == 'tel' }}<a class="relative z-[3] no-underline hover:underline" href="tel:{{ _val | replace(' ', '') }}">{{ _val }}</a>
+        {{ elseif card_link == 'mail' }}<a class="relative z-[3] no-underline hover:underline" href="mailto:{{ _val }}">{{ _val }}</a>
+        {{ elseif card_link == 'url' }}<a class="relative z-[3] no-underline hover:underline" href="https://{{ _val | replace('https://', '') | replace('http://', '') }}">{{ _val }}</a>
+        {{ else }}<span>{{ _val }}</span>{{ /if }}
+    </p>
+{{ /if }}

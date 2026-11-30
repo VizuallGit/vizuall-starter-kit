@@ -1,0 +1,338 @@
+title: 'Kort i gitter'
+# Generisk kortsektion: et gitter af kort, hvert med valgfrit billede, indhold,
+# en indre "boks" (panel) og knapper — og egne farver pr. kort. Bruges til
+# faciliteter, søjler/værdier, kontaktkort, ydelser m.m.
+# Partial: views/partials/page_sections/cards/grid.antlers.html
+fields:
+  - handle: content_tab
+    field: common.content_tab
+    config:
+      display: 'Indhold'
+  - handle: content_block
+    field: builder.content_block.content_block
+    config:
+      display: 'Overskrift over kortene'
+      default:
+        - type: title
+          title: Ydelser
+          title_style: eyebrow
+          enabled: true
+          flow_space: flow-space-auto
+        - type: headline
+          headline:
+            - type: text
+              text: 'Overskrift over kortene'
+          tag: h2
+          enabled: true
+          flow_space: flow-space-auto
+  - handle: cards
+    field:
+      type: replicator
+      display: Kort
+      collapse: true
+      button_label: 'Tilføj kort'
+      sets:
+        cards:
+          display: Kort
+          sets:
+            card:
+              display: Kort
+              icon: 'lucide:square'
+              fields:
+                - handle: media
+                  field:
+                    type: assets
+                    container: assets
+                    max_files: 1
+                    display: Billede
+                - handle: icon
+                  field:
+                    type: iconify
+                    store_as: svg_data
+                    display: Ikon
+                    instructions: 'Valgfrit ikon øverst på kortet (størrelse og placering vælges under Layout).'
+                - handle: content_block
+                  field: builder.content_block.content_block
+                  config:
+                    display: Indhold
+                    default:
+                      - type: headline
+                      - type: richtext
+                - handle: panel_block
+                  field: builder.content_block.content_block
+                  config:
+                    display: 'Indre boks'
+                    instructions: 'Valgfri farvet boks inde i kortet, fx en kontaktperson.'
+                    default: []
+                - handle: after_block
+                  field: builder.content_block.content_block
+                  config:
+                    display: 'Under boksen'
+                    instructions: 'Fx knapper.'
+                    default: []
+                - handle: card_bg
+                  field:
+                    type: theme_color_picker
+                    display: 'Kortets baggrund (tom = sektionens)'
+                    width: 50
+                - handle: card_text
+                  field:
+                    type: theme_color_picker
+                    display: 'Kortets tekst'
+                    width: 50
+      default:
+        - type: card
+          enabled: true
+          content_block:
+            - type: headline
+              headline:
+                - type: text
+                  text: 'Rådgivning'
+              tag: h3
+              enabled: true
+              flow_space: flow-space-auto
+            - type: richtext
+              richtext:
+                - type: paragraph
+                  content:
+                    - type: text
+                      text: 'Kort beskrivelse af punktet. Et par linjer er nok.'
+              enabled: true
+              flow_space: flow-space-auto
+            - type: links
+              enabled: true
+              links:
+                - type: link
+                  text: 'Læs mere'
+                  url: '#'
+                  outline: false
+                  icon_placement: right
+                  enabled: true
+                  _visual_id: 8cf7ab59-99d0-434f-bfc8-8c229a8a4c29
+          _visual_id: b2ddbd50-20ea-4c53-a08e-ba0394498df6
+        - type: card
+          enabled: true
+          content_block:
+            - type: headline
+              headline:
+                - type: text
+                  text: 'Projektledelse'
+              tag: h3
+              enabled: true
+              flow_space: flow-space-auto
+            - type: richtext
+              richtext:
+                - type: paragraph
+                  content:
+                    - type: text
+                      text: 'Kort beskrivelse af punktet. Et par linjer er nok.'
+              enabled: true
+              flow_space: flow-space-auto
+            - type: links
+              enabled: true
+              links:
+                - type: link
+                  text: 'Læs mere'
+                  url: '#'
+                  outline: false
+                  icon_placement: right
+                  enabled: true
+                  _visual_id: 348693cc-316f-4fca-ac2d-5149517faa18
+          _visual_id: 89d27dc8-8d71-4651-8a24-13d4a3961795
+        - type: card
+          enabled: true
+          content_block:
+            - type: headline
+              headline:
+                - type: text
+                  text: 'Service og support'
+              tag: h3
+              enabled: true
+              flow_space: flow-space-auto
+            - type: richtext
+              richtext:
+                - type: paragraph
+                  content:
+                    - type: text
+                      text: 'Kort beskrivelse af punktet. Et par linjer er nok.'
+              enabled: true
+              flow_space: flow-space-auto
+            - type: links
+              enabled: true
+              links:
+                - type: link
+                  text: 'Læs mere'
+                  url: '#'
+                  outline: false
+                  icon_placement: right
+                  enabled: true
+                  _visual_id: bd2f8db8-4d79-4a0b-b6f1-04cc09f2c8e4
+          _visual_id: ebf75073-e358-4a98-a817-e867e8658280
+  - handle: style_tab
+    field: common.style_tab
+    config:
+      display: 'Stil'
+  - handle: layout_tab
+    field:
+      type: tab
+      display: Layout
+      style: accordion
+      tab_icon: 'material-symbols:view-quilt-outline'
+  - handle: cols_laptop
+    field:
+      type: button_group
+      display: 'Kolonner (desktop)'
+      options: ['1', '2', '3', '4', '5', '6']
+      default: '3'
+      width: 33
+  - handle: cols_tablet
+    field:
+      type: button_group
+      display: 'Kolonner (tablet)'
+      options: ['1', '2', '3', '4']
+      default: '2'
+      width: 33
+  - handle: cols_mobile
+    field:
+      type: button_group
+      display: 'Kolonner (mobil)'
+      options: ['1', '2']
+      default: '1'
+      width: 33
+  - handle: card_look
+    field:
+      type: button_group
+      display: Kortstil
+      options:
+        box: Boks
+        line: 'Streg over'
+        plain: Ren
+      default: box
+  - handle: marker
+    field:
+      type: button_group
+      display: Markør
+      options:
+        none: Ingen
+        dot: Prik
+        diamond: Rombe
+      default: none
+      width: 50
+  - handle: card_padding
+    field:
+      type: button_group
+      display: 'Indre afstand'
+      options:
+        sm: Lille
+        md: Mellem
+        lg: Stor
+      default: md
+      width: 50
+  - handle: list_gap
+    field:
+      type: button_group
+      display: 'Afstand mellem kort'
+      instructions: 'Mellemrummet mellem kortene i gitteret (gap).'
+      options:
+        none: Ingen
+        sm: Lille
+        md: Mellem
+        lg: Stor
+      default: md
+      width: 50
+  - handle: media_ratio
+    field:
+      type: button_group
+      display: Billedformat
+      options:
+        '16/9': '16:9'
+        '4/3': '4:3'
+        '3/2': '3:2'
+        '1/1': '1:1'
+      default: '16/9'
+      width: 50
+  - handle: icon_size
+    field:
+      type: button_group
+      display: Ikonstørrelse
+      options:
+        sm: Lille
+        md: Mellem
+        lg: Stor
+      default: md
+      width: 33
+  - handle: icon_position
+    field:
+      type: button_group
+      display: Ikonplacering
+      options:
+        top: Over teksten
+        left: Ved siden af
+      default: top
+      width: 33
+  - handle: icon_style
+    field:
+      type: button_group
+      display: Ikonstil
+      options:
+        plain: Ren
+        circle: Cirkel
+        square: Firkant
+      default: plain
+      width: 33
+  - handle: colors_tab
+    field: common.colors_tab
+    config:
+      display: Farver
+  - handle: bg_color
+    field:
+      type: theme_color_picker
+      display: Baggrund
+  - handle: text_color
+    field:
+      type: theme_color_picker
+      display: Tekst
+  - handle: card_bg_default
+    field:
+      type: theme_color_picker
+      display: 'Kortenes baggrund'
+  - handle: card_border
+    field:
+      type: theme_color_picker
+      display: 'Kortenes kant / streg'
+  - handle: panel_bg
+    field:
+      type: theme_color_picker
+      display: 'Indre boks – baggrund'
+  - handle: accent_color
+    field:
+      type: theme_color_picker
+      display: 'Accent (markør, overtitel, punkter)'
+  - handle: icon_color
+    field:
+      type: theme_color_picker
+      display: 'Ikonfarve'
+      width: 50
+  - handle: icon_bg
+    field:
+      type: theme_color_picker
+      display: 'Ikonbaggrund (cirkel/firkant)'
+      width: 50
+  - handle: spacing_tab
+    field: common.spacing_tab
+    config:
+      display: 'Afstand'
+  - handle: padding
+    field: common.section_spacing
+    config:
+      display: 'Indre afstand'
+      sve_responsive: true
+      default:
+        laptop:
+          padding:
+            - sides:
+                - top
+                - bottom
+              value: 9
+              custom: false
+  - import: builder.section_anchor

@@ -1,0 +1,149 @@
+title: 'Billede og tekstboks'
+fields:
+  - handle: content_tab
+    field: common.content_tab
+    config:
+      display: 'Indhold'
+  - handle: blocks
+    field:
+      type: replicator
+      display: 'Blokke'
+      sve_breakpoint_order: true
+      default:
+        - type: content
+          enabled: true
+          content_block:
+            - type: title
+              title: Overtitel
+              title_style: eyebrow
+              enabled: true
+              flow_space: flow-space-auto
+            - type: headline
+              headline:
+                - type: text
+                  text: 'Overskrift til tekstboksen'
+              tag: h2
+              enabled: true
+            - type: richtext
+              richtext:
+                - type: paragraph
+                  content:
+                    - type: text
+                      text: 'En kort introduktion til emnet. Teksten er dummyindhold og erstattes med det rigtige indhold, når siden bygges.'
+                - type: paragraph
+                  content:
+                    - type: text
+                      text: 'Skriv to-tre linjer, der forklarer, hvad læseren får ud af at læse videre – konkret og i et sprog, målgruppen kender.'
+              enabled: true
+            - type: links
+              enabled: true
+              links:
+                - type: link
+                  text: 'Læs mere'
+                  url: '#'
+                  outline: false
+                  icon_placement: right
+                  enabled: true
+                  _visual_id: e26a8a13-92bd-4ae5-bf01-c3410a0905a0
+          _visual_id: 88f659ed-f3b7-4449-bae7-cd5306d7e7e0
+        - type: media
+          enabled: true
+          media: dummy/kontor-indretning.jpg
+          aspect_ratio: aspect-4/3
+          show_caption: false
+          max_width: none
+          align: start
+          frame_line: false
+          tilt: false
+          _visual_id: 2364ffb7-6f6b-4d2d-a42a-04656cda847d
+      collapse: accordion
+      button_label: 'Add block'
+      max_sets: 2
+      sets:
+        new_set_group:
+          display: 'Ny gruppe'
+          sets:
+            content:
+              display: 'Indhold'
+              fields:
+                - import: builder.media_textbox_content
+            media:
+              display: 'Medie'
+              icon: media-image-photo-focus-frame
+              fields:
+                - import: builder.media_textbox_media
+  - handle: style_tab
+    field: common.style_tab
+    config:
+      display: 'Stil'
+  - handle: colors_tab
+    field: common.colors_tab
+    config:
+      display: 'Farver'
+  - handle: bg_color
+    field:
+      type: theme_color_picker
+      display: 'Baggrundsfarve'
+      default: var(--gray-600)
+  - handle: inner_bg_color
+    field:
+      type: theme_color_picker
+      display: 'Boks-farve'
+      instructions: 'Lægger indholdet i en farvet boks inde i sektionen. Tom = ingen boks.'
+  - handle: inner_radius
+    field:
+      type: button_group
+      display: 'Boksens hjørner'
+      options:
+        - key: '0'
+          value: Skarpe
+        - key: '6'
+          value: Bløde
+      default: '0'
+      if:
+        inner_bg_color: 'not empty'
+  - handle: eyebrow_color
+    field:
+      type: theme_color_picker
+      display: 'Overtitel-farve'
+      instructions: 'Farve på overtitler (Title-blokke) i sektionen.'
+  - handle: spacing_tab
+    field: common.spacing_tab
+    config:
+      display: 'Afstand'
+  - handle: padding
+    field: common.section_spacing
+    config:
+      display: 'Indre afstand'
+      sve_responsive: true
+      default:
+        laptop:
+          padding:
+            - sides:
+                - top
+                - bottom
+              value: 9
+              custom: false
+  - handle: alignment_tab
+    field:
+      style: accordion
+      tab_icon: 'boxicons:align-horizontal-space-between-filled'
+      type: tab
+      display: 'Justering'
+  - handle: alignment
+    field:
+      options:
+        - id: L2QobjWGcs6kXEtKFaTYz
+          key: top
+          iconify: 'fluent:align-top-32-filled'
+        - id: 9elSq1dkZ9zsAEocvyO4i
+          key: center
+          iconify: 'icon-park-solid:align-horizontal-center-two'
+        - id: LxZoSz1B0xIvlQqQlbWQ3
+          key: bottom
+          iconify: 'fluent:align-bottom-32-filled'
+      default: center
+      type: icon_button_group
+      display: 'Justering'
+      hide_display: true
+  - import: builder.section_anchor

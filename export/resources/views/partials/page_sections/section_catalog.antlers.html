@@ -1,0 +1,24 @@
+{{#
+    Sektionskatalog: viser alle (eller udvalgte) sektionstyper fra registret
+    med deres standardindhold – direkte fra fieldsets, så kataloget altid er opdateret.
+    Indholdet gemmes ikke på siden og kan ikke redigeres her; ret standarderne i fieldsets.
+    Tag: app/Tags/SectionCatalog.php
+#}}
+{{ _cat_labels = show_labels !== false }}
+{{ if content_block }}
+<section id="id-{{ id }}" class="[ {{ _class }} ] wrapper" {{ visual_edit outline_inside="true" section_orderable="true" }}>
+    <div class="[ cat-intro ] flow-y" {{ visual_edit field="content_block" outline_inside="true" insertable="true" }}>
+        {{ content_block }}{{ partial src="builder/blocks/{type}" headline_tag="h1" headline_size="text-800" }}{{ /content_block }}
+    </div>
+</section>
+{{ /if }}
+{{ section_catalog :mode="mode" :groups="groups" :types="types" }}
+    {{ if _cat_labels }}{{ partial:builder/section_label :name="section_display" :key="type" }}{{ /if }}
+    {{ section_html }}
+{{ /section_catalog }}
+
+{{ style_push }}
+<style>
+#id-{{ id }} { padding-block: var(--size-800) var(--size-600); }
+</style>
+{{ /style_push }}

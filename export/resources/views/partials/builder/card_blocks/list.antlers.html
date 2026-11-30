@@ -1,0 +1,9 @@
+{{# Liste: et liste-felt fra entryen (fx ydelser), punkt for punkt. #}}
+{{ _items = {sve_prop:field prop='card_source' fallback=''} }}
+{{ if _items }}
+    <ul class="[ card-list ] text-sm flex flex-col gap-1" {{ visual_edit }}>
+        {{ _items limit="{card_limit ?: 99}" }}
+            <li class="flex gap-2 items-baseline"><span class="text-(--accent)" aria-hidden="true">◆</span><span>{{ value }}</span></li>
+        {{ /_items }}
+    </ul>
+{{ /if }}

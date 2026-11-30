@@ -1,0 +1,168 @@
+title: 'Kontakt'
+# Kontakt med stor typografi: overskrift og tekst i den ene spalte, en liste
+# med kontaktoplysninger (e-mail, telefon, adresse …) og en knap i den anden.
+# Partial: views/partials/page_sections/contact/large.antlers.html
+fields:
+  - handle: content_tab
+    field: common.content_tab
+    config:
+      display: 'Indhold'
+  - handle: content_block
+    field: builder.content_block.content_block
+    config:
+      display: Indhold
+      default:
+        - type: title
+          title: Kontakt
+          title_style: eyebrow
+          enabled: true
+          flow_space: flow-space-auto
+        - type: headline
+          headline:
+            - type: text
+              text: 'Vi hører gerne fra dig'
+          tag: h2
+          enabled: true
+          flow_space: flow-space-auto
+        - type: richtext
+          richtext:
+            - type: paragraph
+              content:
+                - type: text
+                  text: 'Skriv to-tre linjer, der forklarer, hvad læseren får ud af at læse videre – konkret og i et sprog, målgruppen kender.'
+          enabled: true
+          flow_space: flow-space-auto
+  - handle: rows
+    field:
+      type: grid
+      display: Kontaktoplysninger
+      mode: stacked
+      add_row: 'Tilføj linje'
+      fields:
+        - handle: label
+          field:
+            type: text
+            display: 'Etiket'
+            width: 33
+        - handle: value
+          field:
+            type: text
+            display: Værdi
+            width: 66
+        - handle: link_type
+          field:
+            type: button_group
+            display: 'Link'
+            options:
+              - key: mail
+                value: E-mail
+              - key: tel
+                value: Telefon
+              - key: url
+                value: Webadresse
+              - key: none
+                value: Intet
+            default: none
+        - handle: url
+          field:
+            type: text
+            display: URL
+            if:
+              link_type: 'equals url'
+        - handle: size
+          field:
+            type: button_group
+            display: Størrelse
+            options:
+              - key: large
+                value: Stor
+              - key: small
+                value: Lille
+            default: large
+      default:
+        - label: E-mail
+          value: mail@firma.dk
+          link_type: email
+          size: large
+          _visual_id: bef79813-219d-423a-9acc-248d25a89901
+        - label: Telefon
+          value: +45 12 34 56 78
+          link_type: phone
+          size: large
+          _visual_id: 4c1737d1-f119-44a6-8bc0-adf6381a98b5
+        - label: Adresse
+          value: Vejnavn 1, 1234 By
+          link_type: none
+          size: small
+          _visual_id: d9d8cc1a-1a93-4966-bc0d-50e474b1e564
+  - handle: links
+    field: links.links
+    config:
+      default:
+        - type: link
+          text: 'Skriv til os'
+          url: '#'
+          outline: false
+          icon_placement: right
+          enabled: true
+          _visual_id: 74ac77cf-67b5-44e2-8cc7-eee93f102c2c
+  - handle: style_tab
+    field: common.style_tab
+    config:
+      display: 'Stil'
+  - handle: layout_tab
+    field:
+      type: tab
+      style: accordion
+      tab_icon: 'lucide:columns-2'
+      display: Layout
+  - handle: layout
+    field:
+      type: button_group
+      display: Layout
+      options:
+        - key: split
+          value: 'To spalter'
+        - key: stacked
+          value: Under hinanden
+      default: split
+  - handle: colors_tab
+    field: common.colors_tab
+    config:
+      display: 'Farver'
+  - handle: bg_color
+    field:
+      type: theme_color_picker
+      display: Baggrund
+      default: var(--copper-deep)
+  - handle: text_color
+    field:
+      type: theme_color_picker
+      display: Tekst
+  - handle: value_color
+    field:
+      type: theme_color_picker
+      display: 'Store kontaktværdier'
+      instructions: 'Fx e-mail og telefon. Tom = tekstfarven.'
+  - handle: eyebrow_color
+    field:
+      type: theme_color_picker
+      display: 'Overtitel-farve'
+  - handle: spacing_tab
+    field: common.spacing_tab
+    config:
+      display: 'Afstand'
+  - handle: padding
+    field: common.section_spacing
+    config:
+      display: 'Indre afstand'
+      default:
+        laptop:
+          padding:
+            - sides:
+                - top
+                - bottom
+              value: 10
+              custom: false
+      sve_responsive: true
+  - import: builder.section_anchor

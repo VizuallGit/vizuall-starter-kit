@@ -1,0 +1,74 @@
+title: 'Media textbox content'
+fields:
+  -
+    handle: content
+    field: common.content_tab
+    config:
+      display: 'Indhold'
+  -
+    handle: content_block
+    field: builder.content_block.content_block
+    config:
+      display: 'Blokke'
+      default:
+        - type: headline
+        - type: richtext
+        - type: links
+      sets:
+        items:
+          display: 'Punkter'
+          sets:
+            title:
+              display: 'Title (overtitel)'
+              icon: text
+              fields:
+                -
+                  handle: title
+                  field:
+                    type: text
+                    display: 'Titel'
+                    instructions: 'Lille tekst i versaler over overskriften, fx "Behandlinger".'
+                -
+                  handle: title_style
+                  field:
+                    type: button_group
+                    display: Stil
+                    options:
+                      - key: eyebrow
+                        value: Overtitel
+                      - key: chip
+                        value: Mærke
+                    default: eyebrow
+                -
+                  handle: flow_space
+                  field: common.flow_space
+                  config:
+                    display: 'Mellemrum'
+            headline:
+              display: 'Overskrift'
+              icon: fieldtype-text
+              fields:
+                - import: blocks.headline
+            richtext:
+              display: 'Brødtekst'
+              icon: fieldtype-textarea
+              fields:
+                - import: blocks.richtext
+            links:
+              display: 'Links'
+              icon: add-link
+              fields:
+                - import: links
+  -
+    handle: style
+    field: common.style_tab
+    config:
+      display: 'Stil'
+  -
+    handle: span
+    field:
+      type: column_span
+      display: Bredde
+      instructions: 'Hvor mange af sektionens 6 kolonner blokken fylder. Auto = sektionens eget layout.'
+      columns: 6
+      sve_responsive: true

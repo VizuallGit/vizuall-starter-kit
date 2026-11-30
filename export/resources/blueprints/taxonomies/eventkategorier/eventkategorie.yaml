@@ -1,0 +1,29 @@
+title: Eventkategorie
+tabs:
+  main:
+    display: Main
+    sections:
+    - fields:
+      - handle: title
+        field:
+          type: text
+          display: Navn
+          required: true
+          validate:
+          - required
+      - handle: slug
+        field:
+          type: slug
+          display: Slug
+          width: 50
+      - handle: sort_order
+        field:
+          type: integer
+          display: Rækkefølge
+          instructions: Lavest først i grupperede oversigter.
+          width: 50
+      - handle: description
+        field:
+          type: textarea
+          display: Beskrivelse
+          instructions: Vises under gruppens overskrift (valgfri).

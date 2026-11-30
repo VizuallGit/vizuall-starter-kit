@@ -8,6 +8,7 @@ export_paths:
   - app/Modifiers
   - app/Tags
   - app/Widgets
+  - app/Dictionaries
   - bootstrap/app.php
   - app/Redirects
   - app/Routes
@@ -138,3 +139,43 @@ modules:
       - public/assets/set-previews
       - content/collections/saved_sections
       - public/assets/saved-sections
+      - resources/fieldsets/content
+      - resources/fieldsets/builder
+      - resources/fieldsets/section_catalog.yaml
+      - resources/views/partials/builder
+      - resources/visual-editor/tw/static_section
+      - public/assets/placeholders
+      - resources/blueprints/globals/visninger.yaml
+      - content/globals/visninger.yaml
+      - content/globals/default/visninger.yaml
+    modules:
+      medarbejdere:
+        prompt: 'Samlingen Medarbejdere (med afdelinger og funktioner)?'
+        default: true
+        export_paths:
+          - content/collections/medarbejdere.yaml
+          - content/trees/collections/medarbejdere.yaml
+          - resources/blueprints/collections/medarbejdere
+          - resources/views/medarbejdere
+          - content/taxonomies/afdelinger.yaml
+          - content/taxonomies/funktioner.yaml
+          - resources/blueprints/taxonomies/afdelinger
+          - resources/blueprints/taxonomies/funktioner
+      nyheder:
+        prompt: 'Samlingen Nyheder (med kategorier)?'
+        default: true
+        export_paths:
+          - content/collections/nyheder.yaml
+          - resources/blueprints/collections/nyheder
+          - resources/views/nyheder
+          - content/taxonomies/nyhedskategorier.yaml
+          - resources/blueprints/taxonomies/nyhedskategorier
+      events:
+        prompt: 'Samlingen Events (med kategorier)?'
+        default: true
+        export_paths:
+          - content/collections/events.yaml
+          - resources/blueprints/collections/events
+          - resources/views/events
+          - content/taxonomies/eventkategorier.yaml
+          - resources/blueprints/taxonomies/eventkategorier

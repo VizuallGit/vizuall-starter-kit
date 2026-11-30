@@ -1,0 +1,155 @@
+{{# Menu-anker: sektionen skriver selv sit anker. #}}
+{{ if anchor }}<div id="{{ anchor | slugify }}" class="[ section-anchor ]" aria-hidden="true"></div>{{ /if }}
+{{ partial:builder/base_styles }}
+{{# Kontakt stor. Fieldset: resources/fieldsets/contact/large.yaml #}}
+<section id="id-{{ id }}" class="[ {{ _class }} ] wrapper relative{{ if layout == 'stacked' }} is-stacked{{ /if }}"{{ unless text_color }} data-auto-contrast{{ /unless }} {{ visual_edit outline_inside="true" section_orderable="true" }}>
+    <div class="[ inner ]">
+        <div class="[ intro ]" {{ visual_edit field="content_block" outline_inside="true" insertable="true" }}>
+            {{ content_block }}
+                {{ partial src="builder/blocks/{type}" :blocks_cfg='[
+                    "headline" => ["tag" => "h2", "size" => "text-800", "flow_space" => "flow-space-400"],
+                    "richtext" => ["placeholder" => "Write a short invitation to get in touch."],
+                ]' }}
+            {{ /content_block }}
+        </div>
+
+        <div class="[ contact ]">
+            {{ if rows }}
+                <ul class="[ rows ]" {{ visual_edit field="rows" insertable="true" outline_inside="true" }}>
+                    {{ rows }}
+                        <li class="[ row ] is-{{ size ?: 'large' }}" {{ visual_edit orderable="true" }}>
+                            {{ if link_type == 'mail' }}
+                                <a href="mailto:{{ value }}">
+                            {{ elseif link_type == 'tel' }}
+                                <a href="tel:{{ value | replace(' ', '') }}">
+                            {{ elseif link_type == 'url' && url }}
+                                <a href="{{ url }}">
+                            {{ /if }}
+                            <span class="[ lbl ]" {{ visual_edit field="label" inline_edit="true" }}>{{ label }}</span>
+                            <span class="[ val ]" {{ visual_edit field="value" inline_edit="true" }}>{{ value }}</span>
+                            {{ if link_type == 'mail' || link_type == 'tel' || (link_type == 'url' && url) }}</a>{{ /if }}
+                        </li>
+                    {{ /rows }}
+                </ul>
+            {{ /if }}
+            {{ partial src="builder/blocks/links" }}
+        </div>
+    </div>
+</section>
+
+{{ style_push }}
+<style>
+    #id-{{ id }} {
+        --color-bg: {{ bg_color ?? 'var(--mustard-light)' }};
+        {{ if text_color }}--color-text: {{ text_color }};{{ /if }}
+        {{ if value_color }}--value-color: {{ value_color }};{{ /if }}
+        {{ if eyebrow_color }}--eyebrow-color: {{ eyebrow_color }}; --eyebrow-opacity: 1;{{ /if }}
+
+        {{ partial:cms_styles/spacing_sides_css :padding="padding.laptop.padding" }}
+    }
+
+    @media (width < 64em) {
+        #id-{{ id }} {
+            {{ partial:cms_styles/spacing_sides_css :padding="padding.tablet.padding" }}
+        }
+    }
+
+    @media (width < 48em) {
+        #id-{{ id }} {
+            {{ partial:cms_styles/spacing_sides_css :padding="padding.mobile.padding" }}
+        }
+    }
+
+    @scope(.{{ _class }}) {
+        :scope {
+            background-color: var(--color-bg);
+            color: var(--color-text, inherit);
+        }
+
+        .inner {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(2.5rem, 6vw, 6rem);
+            align-items: end;
+        }
+
+        :scope.is-stacked .inner {
+            grid-template-columns: 1fr;
+            align-items: start;
+        }
+
+        .intro > * + * {
+            margin-block-start: var(--flow-space, 1.4rem);
+        }
+
+        .intro :is(h1, h2) {
+            max-inline-size: 12ch;
+            text-wrap: balance;
+        }
+
+        .intro p {
+            max-inline-size: 42ch;
+        }
+
+        .contact {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2rem;
+        }
+
+        .rows {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 1.6rem;
+        }
+
+        .row a {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .lbl {
+            display: block;
+            font-size: var(--size-xxs);
+            font-weight: 500;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            opacity: .8;
+            margin-block-end: .15rem;
+        }
+
+        .val {
+            display: block;
+            font-size: var(--size-600);
+            line-height: 1.15;
+            overflow-wrap: anywhere;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .row.is-large .val {
+            color: var(--value-color, inherit);
+        }
+
+        .row.is-small .val {
+            font-size: var(--size-300);
+        }
+
+        .row a:hover .val {
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: .2em;
+        }
+
+        @media (width < 64em) {
+            .inner {
+                grid-template-columns: 1fr;
+                align-items: start;
+            }
+        }
+    }
+</style>
+{{ /style_push }}

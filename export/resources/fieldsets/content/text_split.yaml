@@ -1,0 +1,140 @@
+title: 'Tekst i to spalter + nøgletal'
+# Overskrift i den ene spalte, brødtekst i den anden — eller én spalte alene.
+# Valgfri række af nøgletal (tal + label) under, adskilt af en tynd streg.
+# Partial: views/partials/page_sections/content_section/split.antlers.html
+fields:
+  - handle: content_tab
+    field: common.content_tab
+    config:
+      display: 'Indhold'
+  - handle: content_block
+    field: builder.content_block.content_block
+    config:
+      display: 'Venstre spalte'
+      default:
+        - type: title
+          title: Om os
+          title_style: eyebrow
+          enabled: true
+          flow_space: flow-space-auto
+        - type: headline
+          headline:
+            - type: text
+              text: 'Overskrift i venstre spalte'
+          tag: h2
+          enabled: true
+          flow_space: flow-space-auto
+  - handle: side_block
+    field: builder.content_block.content_block
+    config:
+      display: 'Højre spalte'
+      instructions: 'Tom = kun én spalte.'
+      default:
+        - type: richtext
+          richtext:
+            - type: paragraph
+              content:
+                - type: text
+                  text: 'En kort introduktion til emnet. Teksten er dummyindhold og erstattes med det rigtige indhold, når siden bygges.'
+            - type: paragraph
+              content:
+                - type: text
+                  text: 'Skriv to-tre linjer, der forklarer, hvad læseren får ud af at læse videre – konkret og i et sprog, målgruppen kender.'
+          enabled: true
+          flow_space: flow-space-auto
+  - handle: stats
+    field:
+      type: grid
+      display: Nøgletal
+      mode: table
+      add_row: 'Tilføj nøgletal'
+      fields:
+        - handle: value
+          field:
+            type: text
+            display: Tal
+            width: 33
+        - handle: label
+          field:
+            type: text
+            display: 'Etiket'
+            width: 66
+      default:
+        - value: 25+
+          label: 'År med erfaring'
+          _visual_id: c75c33cf-ab95-4c76-9049-d04216e858d7
+        - value: '120'
+          label: 'Tilfredse kunder'
+          _visual_id: a151e7d4-e054-42ad-99aa-17e4c00a3319
+        - value: '8'
+          label: 'Medarbejdere'
+          _visual_id: 137be4ec-efc1-4b3c-b19d-9c9bd4fdb16c
+  - handle: style_tab
+    field: common.style_tab
+    config:
+      display: 'Stil'
+  - handle: layout_tab
+    field:
+      type: tab
+      display: Layout
+      style: accordion
+      tab_icon: 'material-symbols:view-quilt-outline'
+  - handle: columns_ratio
+    field:
+      type: button_group
+      display: Spaltefordeling
+      options:
+        '1-1': '1 : 1'
+        '5-7': '5 : 7'
+        '7-5': '7 : 5'
+      default: '1-1'
+  - handle: v_align
+    field:
+      type: button_group
+      display: 'Lodret justering'
+      options:
+        start: Top
+        center: Midt
+        end: Bund
+      default: start
+      width: 50
+  - handle: side_muted
+    field:
+      type: toggle
+      display: 'Dæmp sidste afsnit i højre spalte'
+      default: true
+      width: 50
+  - handle: colors_tab
+    field: common.colors_tab
+    config:
+      display: Farver
+  - handle: bg_color
+    field:
+      type: theme_color_picker
+      display: Baggrund
+  - handle: text_color
+    field:
+      type: theme_color_picker
+      display: Tekst
+  - handle: accent_color
+    field:
+      type: theme_color_picker
+      display: 'Overtitel og nøgletal'
+  - handle: spacing_tab
+    field: common.spacing_tab
+    config:
+      display: 'Afstand'
+  - handle: padding
+    field: common.section_spacing
+    config:
+      display: 'Indre afstand'
+      sve_responsive: true
+      default:
+        laptop:
+          padding:
+            - sides:
+                - top
+                - bottom
+              value: 9
+              custom: false
+  - import: builder.section_anchor

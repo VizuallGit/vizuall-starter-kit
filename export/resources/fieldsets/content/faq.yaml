@@ -1,0 +1,229 @@
+title: 'FAQ'
+fields:
+  - handle: content
+    field:
+      type: tab
+      display: 'Indhold'
+      tab_icon: text
+  - handle: blocks
+    field:
+      type: replicator
+      display: 'Blokke'
+      collapse: accordion
+      button_label: 'Add block'
+      default:
+        - type: title
+          title: FAQ
+          title_style: eyebrow
+          enabled: true
+          _visual_id: 6fe8a996-3b9a-44e0-b863-83bc30962a7a
+        - type: headline
+          headline:
+            - type: text
+              text: 'Ofte stillede spørgsmål'
+          tag: h2
+          enabled: true
+          _visual_id: 568a38d6-1c8e-4906-b4c5-1db7e4afd511
+        - type: richtext
+          richtext:
+            - type: paragraph
+              content:
+                - type: text
+                  text: 'Find svar på de mest almindelige spørgsmål herunder.'
+          enabled: true
+          _visual_id: 03579e9b-729e-4c66-8b3e-ee87135da64a
+      sets:
+        items:
+          display: 'Punkter'
+          sets:
+            title:
+              display: 'Titel'
+              icon: text
+              fields:
+                - handle: title
+                  field:
+                    type: text
+                    display: 'Titel'
+                    default: 'Spørgsmål'
+            headline:
+              display: 'Overskrift'
+              icon: fieldtype-text
+              fields:
+                - import: blocks.headline
+            richtext:
+              display: 'Brødtekst'
+              icon: fieldtype-bard
+              fields:
+                - handle: richtext
+                  field: blocks.richtext.richtext
+            links:
+              display: 'Links'
+              icon: add-link
+              fields:
+                - import: links
+  - handle: items
+    field:
+      type: replicator
+      max_sets: 40
+      display: Accordion
+      collapse: accordion
+      button_label: 'Add item'
+      default:
+        - type: item
+          enabled: true
+          headline: 'Hvem arbejder I sammen med?'
+          text:
+            - type: paragraph
+              content:
+                - type: text
+                  text: 'Her står svaret på spørgsmålet. Hold det kort og konkret, og link til en side med mere information, hvis det er nødvendigt.'
+          _visual_id: de59c33b-6532-4293-922d-63b99ee863cd
+        - type: item
+          enabled: true
+          headline: 'Hvad koster det?'
+          text:
+            - type: paragraph
+              content:
+                - type: text
+                  text: 'Her står svaret på spørgsmålet. Hold det kort og konkret, og link til en side med mere information, hvis det er nødvendigt.'
+          _visual_id: 60bbcacd-0145-4515-8740-be8f72127176
+        - type: item
+          enabled: true
+          headline: 'Hvor hurtigt kan I gå i gang?'
+          text:
+            - type: paragraph
+              content:
+                - type: text
+                  text: 'Her står svaret på spørgsmålet. Hold det kort og konkret, og link til en side med mere information, hvis det er nødvendigt.'
+          _visual_id: ed355ebe-fed2-4e2b-962b-647ea67a7327
+        - type: item
+          enabled: true
+          headline: 'Hvordan kommer vi i kontakt med jer?'
+          text:
+            - type: paragraph
+              content:
+                - type: text
+                  text: 'Her står svaret på spørgsmålet. Hold det kort og konkret, og link til en side med mere information, hvis det er nødvendigt.'
+          _visual_id: 144d4400-f4df-4969-8b4e-c99270a689e4
+      sets:
+        list:
+          display: 'Liste'
+          sets:
+            item:
+              display: 'Punkt'
+              fields:
+                - handle: headline
+                  field:
+                    type: text
+                    display: 'Overskrift'
+                    default: 'Indtast dit spørgsmål'
+                - handle: text
+                  field:
+                    type: bard
+                    display: 'Tekst'
+                    toolbar_mode: floating
+                    buttons:
+                      - bold
+                      - italic
+                      - unorderedlist
+                      - orderedlist
+                      - removeformat
+                      - anchor
+                    default:
+                      - type: paragraph
+                        content:
+                          - type: text
+                            text: 'Indtast din tekst'
+  - handle: design
+    field:
+      type: tab
+      display: 'Stil'
+      tab_icon: 'codicon:color-mode'
+  - handle: layout_tab
+    field:
+      type: tab
+      display: Layout
+      style: accordion
+      tab_icon: 'lucide:columns-2'
+  - handle: layout
+    field:
+      type: button_group
+      display: Layout
+      instructions: 'Stablet = overskrift over listen (centreret). Side om side = tekst til venstre, liste til højre (stables på mobil).'
+      options:
+        - key: stacked
+          value: Stablet
+        - key: split
+          value: 'Side om side'
+      default: stacked
+      hide_display: true
+  - handle: item_font
+    field:
+      type: button_group
+      display: 'Punkternes titel'
+      instructions: 'Brødtekst = fed Montserrat (FAQ). Overskrift = overskriftsfonten i større størrelse.'
+      options:
+        - key: body
+          value: Brødtekst
+        - key: heading
+          value: Overskrift
+      default: body
+  - handle: width_tab
+    field:
+      type: tab
+      display: 'Bredde'
+      style: accordion
+      tab_icon: 'ant-design:column-width-outlined'
+  - handle: list_width
+    field:
+      type: select
+      display: 'Bredde'
+      options:
+        - key: full
+          value: 'Full width'
+        - key: narrow
+          value: Narrow
+        - key: ultra_narrow
+          value: 'Ultra narrow'
+      default: narrow
+      hide_display: true
+  - handle: farver
+    field:
+      type: tab
+      display: Farver
+      style: accordion
+      tab_icon: 'material-symbols:invert-colors-outline'
+  - handle: bg_color
+    field:
+      type: theme_color_picker
+      display: 'Baggrundsfarve'
+      default: var(--gray-200)
+  - handle: accordion_color
+    field:
+      type: theme_color_picker
+      display: 'Accordion color'
+      default: var(--color-white)
+  - handle: text_color
+    field:
+      type: theme_color_picker
+      display: 'Tekstfarve'
+  - handle: spacing
+    field:
+      type: tab
+      display: 'Afstand'
+      style: accordion
+      tab_icon: spacing
+  - handle: padding
+    field: common.section_spacing
+    config:
+      display: 'Indre afstand'
+      sve_responsive: true
+      default:
+        laptop:
+          padding:
+            - sides:
+                - top
+                - bottom
+              value: 9
+              custom: false
+  - import: builder.section_anchor

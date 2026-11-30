@@ -1,0 +1,542 @@
+title: 'Fremhævede bokse'
+fields:
+  - handle: content
+    field: common.content_tab
+    config:
+      display: 'Indhold'
+  - handle: blocks
+    field:
+      type: replicator
+      display: 'Blokke'
+      locked_rows: true
+      default:
+        - type: heading
+          enabled: true
+          blocks:
+            - type: title
+              title: Overtitel
+              title_style: eyebrow
+              enabled: true
+              flow_space: flow-space-auto
+              _visual_id: 26cc04bc-db9f-4812-901d-113f81562791
+            - type: headline
+              headline:
+                - type: text
+                  text: 'Overskrift over boksene'
+              tag: h2
+              enabled: true
+              _visual_id: 6041704e-0d28-4243-9e37-06548e8942b3
+            - type: richtext
+              richtext:
+                - type: paragraph
+                  content:
+                    - type: text
+                      text: 'En kort introduktion til indholdet herunder.'
+              enabled: true
+              _visual_id: 2c9fd789-d371-46b7-9374-6492b99e7302
+          align_text:
+            laptop:
+              align_text: left
+          _visual_id: ac0884c5-aa59-4c89-9486-13e0fe0c0f06
+        - type: content_boxes
+          enabled: true
+          content_boxes:
+            - type: item
+              enabled: true
+              blocks:
+                - type: media
+                  enabled: true
+                  media: dummy/produktion.jpg
+                  aspect_ratio: aspect-4/3
+                  show_caption: false
+                  max_width: none
+                  align: start
+                  frame_line: false
+                  tilt: false
+                  _visual_id: 41df010e-ba87-439d-9f72-9964e5094f03
+                - type: heading
+                  enabled: true
+                  blocks:
+                    - type: headline
+                      headline:
+                        - type: text
+                          text: 'Bæredygtig produktion'
+                      tag: h3
+                      enabled: true
+                      _visual_id: a89797a2-3c92-4545-b125-3b67e9d20f61
+                    - type: richtext
+                      richtext:
+                        - type: paragraph
+                          content:
+                            - type: text
+                              text: 'Kort tekst om punktet. Et par linjer er nok til at give overblik.'
+                      enabled: true
+                      _visual_id: 9dc2459e-1741-4c34-8e2f-0eda6be83c38
+                  _visual_id: 42d01b1a-8e0b-4369-bd4a-bbf5046368c8
+                - type: links
+                  enabled: true
+                  links:
+                    - type: link
+                      text: 'Læs mere'
+                      url: '#'
+                      outline: false
+                      icon_placement: right
+                      enabled: true
+                      _visual_id: 102ee37e-641a-4141-835a-26792232deae
+                  _visual_id: d38fba6b-7b42-4626-aea1-cad6671669cf
+              spacing:
+                - sides:
+                    - top
+                  value: 0
+                  custom: false
+              border_radius:
+                unit: px
+                rows:
+                  - corners:
+                      - top-left
+                    value: 0
+                    custom: false
+              _visual_id: 88804c64-21d7-4460-a134-f5e458c7c5a8
+            - type: item
+              enabled: true
+              blocks:
+                - type: media
+                  enabled: true
+                  media: dummy/ingenioer.jpg
+                  aspect_ratio: aspect-4/3
+                  show_caption: false
+                  max_width: none
+                  align: start
+                  frame_line: false
+                  tilt: false
+                  _visual_id: bd2d1a8b-e418-4307-98b8-d875fcab7ff3
+                - type: heading
+                  enabled: true
+                  blocks:
+                    - type: headline
+                      headline:
+                        - type: text
+                          text: 'Digitale løsninger'
+                      tag: h3
+                      enabled: true
+                      _visual_id: 0599b715-97c5-42e8-b694-7e944f6c41bd
+                    - type: richtext
+                      richtext:
+                        - type: paragraph
+                          content:
+                            - type: text
+                              text: 'Kort tekst om punktet. Et par linjer er nok til at give overblik.'
+                      enabled: true
+                      _visual_id: 797e4363-3d86-4355-a999-f492b0e479b2
+                  _visual_id: f6dbcb08-a987-477d-8709-f186edc7781b
+                - type: links
+                  enabled: true
+                  links:
+                    - type: link
+                      text: 'Læs mere'
+                      url: '#'
+                      outline: false
+                      icon_placement: right
+                      enabled: true
+                      _visual_id: b34f4cdd-a981-40a1-bc58-6a3da14f4b21
+                  _visual_id: b43a6e7c-d6ec-4bf6-ba3a-033fbbb0aeed
+              spacing:
+                - sides:
+                    - top
+                  value: 0
+                  custom: false
+              border_radius:
+                unit: px
+                rows:
+                  - corners:
+                      - top-left
+                    value: 0
+                    custom: false
+              _visual_id: be5ed709-6d1d-4774-b9ea-d7eec1e6ce13
+            - type: item
+              enabled: true
+              blocks:
+                - type: media
+                  enabled: true
+                  media: dummy/workshop.jpg
+                  aspect_ratio: aspect-4/3
+                  show_caption: false
+                  max_width: none
+                  align: start
+                  frame_line: false
+                  tilt: false
+                  _visual_id: b26e4b5f-ceb2-4c0d-ab2b-4800f3c02ba1
+                - type: heading
+                  enabled: true
+                  blocks:
+                    - type: headline
+                      headline:
+                        - type: text
+                          text: 'Uddannelse og kompetencer'
+                      tag: h3
+                      enabled: true
+                      _visual_id: dc2e6776-be16-4d32-bada-7cbb48b130d5
+                    - type: richtext
+                      richtext:
+                        - type: paragraph
+                          content:
+                            - type: text
+                              text: 'Kort tekst om punktet. Et par linjer er nok til at give overblik.'
+                      enabled: true
+                      _visual_id: 496e80ea-d26f-48e4-bbe6-4b4c9168da59
+                  _visual_id: 988278fd-ffd7-4f53-84eb-c2233ef5a10b
+                - type: links
+                  enabled: true
+                  links:
+                    - type: link
+                      text: 'Læs mere'
+                      url: '#'
+                      outline: false
+                      icon_placement: right
+                      enabled: true
+                      _visual_id: b1fdd5fd-d76f-40d9-a91e-e4375cfe1b5c
+                  _visual_id: 90924171-570b-4445-89d8-5a786a2ff717
+              spacing:
+                - sides:
+                    - top
+                  value: 0
+                  custom: false
+              border_radius:
+                unit: px
+                rows:
+                  - corners:
+                      - top-left
+                    value: 0
+                    custom: false
+              _visual_id: 21d40945-8db9-4d9f-8507-41b52ed2474f
+          gap:
+            - axes:
+                - y
+                - x
+              value: 8
+              custom: false
+          _visual_id: 0608b331-c263-4c7b-adce-05a64089d56d
+      collapse: accordion
+      # Section heading må bruges flere gange (fx en tekst over og en under
+      # kortene). Content boxes er stadig unik.
+      max_sets: 3
+      unique_sets:
+        - content_boxes
+      sets:
+        block:
+          display: 'Blok'
+          sets:
+            heading:
+              display: 'Sektionsoverskrift'
+              icon: add-circle
+              fields:
+                - handle: content
+                  field: common.content_tab
+                  config:
+                    display: 'Indhold'
+                - handle: blocks
+                  field:
+                    type: replicator
+                    display: 'Blokke'
+                    default:
+                      - type: headline
+                      - type: richtext
+                    sets:
+                      block:
+                        display: 'Blok'
+                        sets:
+                          title:
+                            display: 'Title (overtitel)'
+                            icon: text
+                            fields:
+                              - handle: title
+                                field:
+                                  type: text
+                                  display: 'Titel'
+                              - handle: flow_space
+                                field: common.flow_space
+                                config:
+                                  display: 'Mellemrum'
+                          headline:
+                            display: 'Overskrift'
+                            icon: fieldtype-text
+                            fields:
+                              - import: blocks.headline
+                          richtext:
+                            display: 'Brødtekst'
+                            icon: fieldtype-textarea
+                            fields:
+                              - handle: richtext
+                                field: blocks.richtext.richtext
+                - handle: style
+                  field: common.style_tab
+                  config:
+                    display: 'Stil'
+                - handle: text_aligment
+                  field:
+                    style: accordion
+                    tab_icon: 'fluent:scan-text-16-filled'
+                    type: tab
+                    display: 'Tekstjustering'
+                - handle: align_text
+                  field: common.align_text
+            content_boxes:
+              display: 'Indholdsbokse'
+              icon: add-entry
+              fields:
+                - handle: content
+                  field: common.content_tab
+                  config:
+                    display: 'Indhold'
+                - handle: content_boxes
+                  field:
+                    type: replicator
+                    display: 'Indholdsbokse'
+                    default:
+                      - type: item
+                      - type: item
+                    max_sets: 2
+                    sets:
+                      items:
+                        display: 'Punkter'
+                        sets:
+                          item:
+                            display: 'Punkt'
+                            fields:
+                              - handle: content_tab
+                                field: common.content_tab
+                                config:
+                                  display: 'Indhold'
+                              - handle: blocks
+                                field:
+                                  button_label: 'Add block'
+                                  type: replicator
+                                  display: 'Blokke'
+                                  default:
+                                    - type: media
+                                    - type: text
+                                    - type: text
+                                    - type: text
+                                    - type: heading
+                                    - type: list
+                                    - type: links
+                                  locked_rows: true
+                                  unique_sets:
+                                    - heading
+                                    - list
+                                    - links
+                                    - media
+                                  sets:
+                                    block:
+                                      display: 'Blok'
+                                      sets:
+                                        media:
+                                          display: 'Billede'
+                                          icon: media-image-photo-focus-frame
+                                          fields:
+                                            - import: builder.blocks.media
+                                        heading:
+                                          display: 'Overskrift'
+                                          fields:
+                                            - handle: blocks
+                                              field:
+                                                type: replicator
+                                                display: 'Blokke'
+                                                unique_sets:
+                                                  - icon
+                                                  - headline
+                                                  - richtext
+                                                default:
+                                                  - type: icon
+                                                  - type: headline
+                                                  - type: richtext
+                                                sets:
+                                                  block:
+                                                    display: 'Blok'
+                                                    sets:
+                                                      icon:
+                                                        display: 'Ikon'
+                                                        icon: edit-design-compare-ab-testing
+                                                        fields:
+                                                          - import: blocks.icon
+                                                      headline:
+                                                        display: 'Overskrift'
+                                                        icon: fieldtype-text
+                                                        fields:
+                                                          - import: blocks.headline
+                                                      richtext:
+                                                        display: 'Brødtekst'
+                                                        icon: fieldtype-textarea
+                                                        fields:
+                                                          - import: blocks.richtext
+                                        list:
+                                          display: 'Liste'
+                                          icon: fieldtype-list
+                                          fields:
+                                            - handle: blocks
+                                              field:
+                                                default:
+                                                  - type: text
+                                                  - type: text
+                                                  - type: text
+                                                type: replicator
+                                                display: 'Blokke'
+                                                sets:
+                                                  block:
+                                                    display: 'Blok'
+                                                    icon: add-bookmark
+                                                    sets:
+                                                      text:
+                                                        display: 'Tekst'
+                                                        icon: text-formatting-all-caps
+                                                        fields:
+                                                          - handle: text
+                                                            field:
+                                                              buttons:
+                                                                - bold
+                                                                - italic
+                                                                - removeformat
+                                                                - anchor
+                                                                - color
+                                                              toolbar_mode: floating
+                                                              container: assets
+                                                              remove_empty_nodes: false
+                                                              default:
+                                                                - type: paragraph
+                                                                  content:
+                                                                    - type: text
+                                                                      text: 'Indtast din tekst her …'
+                                                              type: bard
+                                                              display: 'Tekst'
+                                        links:
+                                          display: 'Links'
+                                          icon: add-link
+                                          fields:
+                                            - import: links
+                              - handle: style_tab
+                                field: common.style_tab
+                                config:
+                                  display: 'Stil'
+                              - handle: colors_tab
+                                field: common.colors_tab
+                                config:
+                                  display: 'Farver'
+                              - handle: bg_color
+                                field:
+                                  sve_sync_siblings: true
+                                  type: theme_color_picker
+                                  display: 'Baggrundsfarve'
+                                  width: 50
+                              - handle: icon_bg_color
+                                field:
+                                  sve_sync_siblings: true
+                                  type: theme_color_picker
+                                  display: 'Ikonets baggrundsfarve'
+                                  width: 50
+                              - handle: spacing_tab
+                                field: common.spacing_tab
+                                config:
+                                  display: 'Afstand'
+                              - handle: spacing
+                                field:
+                                  max: 8
+                                  sve_sync_siblings: true
+                                  type: spacing
+                                  display: 'Afstand'
+                              - handle: border_radius_tab
+                                field:
+                                  style: accordion
+                                  tab_icon: 'bx:border-radius'
+                                  type: tab
+                                  display: 'Hjørneradius'
+                              - handle: border_radius
+                                field:
+                                  sve_sync_siblings: true
+                                  type: border_radius
+                                  display: 'Hjørneradius'
+                - handle: style
+                  field: common.style_tab
+                  config:
+                    display: 'Stil'
+                - handle: gap_tab
+                  field:
+                    style: accordion
+                    tab_icon: 'icon-park-outline:horizontal-spacing-between-items'
+                    type: tab
+                    display: 'Mellemrum'
+                - handle: gap
+                  field: common.gap
+                  config:
+                    hide_display: true
+  - handle: style_tab
+    field: common.style_tab
+    config:
+      display: 'Stil'
+  - handle: colors_tab
+    field: common.colors_tab
+    config:
+      display: 'Farver'
+  - handle: bg_color
+    field:
+      type: theme_color_picker
+      display: 'Baggrundsfarve'
+  - handle: eyebrow_color
+    field:
+      type: theme_color_picker
+      display: 'Overtitel-farve'
+  - handle: marker_color
+    field:
+      type: theme_color_picker
+      display: 'Markør-farve'
+      if:
+        box_marker: 'equals dot'
+  - handle: marker_tab
+    field:
+      type: tab
+      style: accordion
+      tab_icon: 'lucide:circle-dot'
+      display: 'Markør i kort'
+  - handle: box_marker
+    field:
+      type: button_group
+      display: Markør
+      instructions: 'En lille prik øverst i hvert kort.'
+      options:
+        - key: none
+          value: Ingen
+        - key: dot
+          value: Prik
+      default: none
+      hide_display: true
+  - handle: spacing_tab
+    field: common.spacing_tab
+    config:
+      display: 'Afstand'
+  - handle: padding
+    field:
+      max: 12
+      step: 2
+      sve_responsive: true
+      type: spacing
+      display: 'Indre afstand'
+      default:
+        laptop:
+          padding:
+            - sides:
+                - top
+                - bottom
+              value: 8
+              custom: false
+  - handle: gap
+    field:
+      max: 12
+      step: 2
+      type: gap
+      display: 'Mellemrum'
+      default:
+        - axes:
+            - y
+            - x
+          value: 6
+          custom: false
+  - import: builder.section_anchor

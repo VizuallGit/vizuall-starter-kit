@@ -1,0 +1,420 @@
+{{# Menu-anker: sektionen skriver selv sit anker. #}}
+{{ if anchor }}<div id="{{ anchor | slugify }}" class="[ section-anchor ]" aria-hidden="true"></div>{{ /if }}
+{{ partial:builder/base_styles }}
+{{#
+    Oversigt fra en samling (Collection list). Fieldset: resources/fieldsets/collection_list/style_1.yaml
+    Kortet = components/entry_card, som tegner sektionens kortblokke (card_blocks/*)
+    for hver entry. Kolonner pr. breakpoint, kortstil og farver sættes som custom
+    properties på #id-{{ id }}. "Show more" er lidt vanilla JS nederst.
+#}}
+{{ _layout = heading_layout ?: 'stacked' }}
+{{ _list = list_layout ?: 'grid' }}
+{{ _look = card_look ?: 'plain' }}
+{{ _hover = card_hover ?: 'border' }}
+{{ _initial = initial_count ?: 0 }}
+{{ _limit = list_limit ?: null }}
+{{#
+    Preset ("Type"): en færdig opsætning for en bestemt samling. Presettet låser
+    samling, sortering, gruppering og filter til felter, der giver mening for typen,
+    og tegner et fast kort (partials/card_presets/{preset}). "Custom" = som før.
+#}}
+{{ _preset = preset:value ?: 'custom' }}
+{{ _sort = list_sort:value == 'custom' ? sort_custom : list_sort:value }}
+{{ _coll = list_collection }}
+{{ _when = time_filter:value }}
+{{ _grp = group_by }}
+{{ _flt = filter_by }}
+{{ _fstyle = filter_style:value }}
+{{ _ghead = group_heading_size ?? 'text-500' }}
+{{ _pf = '' }}
+{{ _only = '' }}
+{{ if _preset == 'medarbejdere' }}
+    {{ _coll = 'medarbejdere' }}
+    {{ _sort = (emp_sort:value ?: 'order') + ':asc' }}
+    {{ _when = '' }}
+    {{ _g = emp_group:value ?: 'afdelinger' }}
+    {{ _grp = _g == 'none' ? '' : _g }}
+    {{ _fl = emp_filter:value ?: 'funktioner' }}
+    {{ _flt = _fl == 'none' ? '' : (_fl == 'both' ? 'afdelinger,funktioner' : _fl) }}
+    {{ _fstyle = emp_filter_style:value ?: 'tabs' }}
+    {{ _ghead = 'text-500' }}
+    {{ _raw = emp_fields | pluck('value') | join(',') }}
+    {{ _pf = _raw ? (',' + _raw + ',') : ',image,job_title,email,phone_direct,link,' }}
+{{ elseif _preset == 'nyheder' }}
+    {{ _coll = 'nyheder' }}
+    {{ _sort = news_sort:value ?: 'date:desc' }}
+    {{ _when = '' }}
+    {{ _only = news_only_featured ? 'featured' : '' }}
+    {{ _g = news_group:value ?: 'none' }}
+    {{ _grp = _g == 'none' ? '' : (_g == 'month' ? '_month:date' : _g) }}
+    {{ _fl = news_filter:value ?: 'nyhedskategorier' }}
+    {{ _flt = _fl == 'none' ? '' : _fl }}
+    {{ _fstyle = news_filter_style:value ?: 'tabs' }}
+    {{ _ghead = 'text-500' }}
+    {{ _raw = news_fields | pluck('value') | join(',') }}
+    {{ _pf = _raw ? (',' + _raw + ',') : ',image,date,nyhedskategorier,teaser,link,' }}
+{{ elseif _preset == 'events' }}
+    {{ _coll = 'events' }}
+    {{ _when = event_when:value ?: 'upcoming' }}
+    {{ _sort = _when == 'past' ? 'start_date:desc' : 'start_date:asc' }}
+    {{ _g = event_group:value ?: 'month' }}
+    {{ _grp = _g == 'none' ? '' : (_g == 'month' ? '_month:start_date' : _g) }}
+    {{ _fl = event_filter:value ?: 'none' }}
+    {{ _flt = _fl == 'none' ? '' : _fl }}
+    {{ _fstyle = event_filter_style:value ?: 'tabs' }}
+    {{ _ghead = 'text-500' }}
+    {{ _raw = event_fields | pluck('value') | join(',') }}
+    {{ _pf = _raw ? (',' + _raw + ',') : ',image,when,location,status,link,' }}
+{{ /if }}
+<section id="id-{{ id }}" data-cl data-preset="{{ _preset }}" data-initial="{{ _initial }}" class="[ {{ _class }} ] wrapper relative is-{{ _layout }} is-{{ _list }} look-{{ _look }} hover-{{ _hover }}{{ if card_bleed }} is-bleed{{ /if }}{{ if feature_first && _list == 'grid' }} is-feature-first{{ /if }} row-img-{{ row_image ?: 'md' }}"{{ unless text_color }} data-auto-contrast{{ /unless }} {{ visual_edit outline_inside="true" section_orderable="true" }}>
+    {{ if content_block || intro_block }}
+    <header class="[ head ]">
+        <div class="[ head-main ] flow-y" {{ visual_edit field="content_block" outline_inside="true" insertable="true" }}>
+            {{ content_block }}
+                {{ partial src="builder/blocks/{type}" :blocks_cfg='[
+                    "headline" => ["tag" => "h2", "size" => "text-650", "flow_space" => "flow-space-400"],
+                ]' }}
+            {{ /content_block }}
+        </div>
+        {{ if intro_block }}
+        <div class="[ head-intro ] flow-y" {{ visual_edit field="intro_block" outline_inside="true" insertable="true" }}>
+            {{ intro_block }}
+                {{ partial src="builder/blocks/{type}" }}
+            {{ /intro_block }}
+        </div>
+        {{ /if }}
+    </header>
+    {{ /if }}
+
+    {{ entry_list :collection="_coll" :source="list_source:value" :entries="list_entries" :limit="_limit" :sort="_sort" :exclude="exclude_current ? page:id : ''" :when="_when" :only="_only" :group_by="_grp" :filter_by="_flt" :other_label="other_label ?: ('Øvrige' | trans)" }}
+        {{ if filter_groups || show_search }}
+            <div class="[ tools ]" role="search">
+                {{ if filter_groups }}
+                    <div class="[ tool-filters ]{{ if filter_multi }} is-multi{{ /if }}">
+                        {{ filter_groups }}
+                            {{ if _fstyle == 'select' }}
+                                <label class="[ tool-select ]">
+                                    <span class="{{ filter_multi ? 'tool-label' : 'sr-only' }}">{{ filter_multi ? tax_title : 'Filtrér' }}</span>
+                                    <select data-filter-select data-tax="{{ tax }}">
+                                        <option value="">{{ filter_multi ? ('All ' + (tax_title | lower)) : (filter_all_label ?: ('Alle' | trans)) }}</option>
+                                        {{ terms }}<option value="{{ tax }}:{{ slug }}">{{ title }}</option>{{ /terms }}
+                                    </select>
+                                </label>
+                            {{ else }}
+                                <div class="[ tool-tabs ]" role="group" aria-label="Filtrér på {{ tax_title | lower }}" data-tax="{{ tax }}">
+                                    {{ if filter_multi }}<span class="[ tool-label ]">{{ tax_title }}</span>{{ /if }}
+                                    <button type="button" data-filter-btn="" aria-pressed="true">{{ filter_all_label ?: ('Alle' | trans) }}</button>
+                                    {{ terms }}<button type="button" data-filter-btn="{{ tax }}:{{ slug }}" aria-pressed="false">{{ title }}</button>{{ /terms }}
+                                </div>
+                            {{ /if }}
+                        {{ /filter_groups }}
+                    </div>
+                {{ /if }}
+                {{ if show_search }}
+                    <label class="[ tool-search ]"><span class="sr-only">{{ 'Søg' | trans }}</span>
+                        <input type="search" placeholder="{{ search_placeholder ?: ('Søg …' | trans) }}" data-search autocomplete="off">
+                    </label>
+                {{ /if }}
+            </div>
+        {{ /if }}
+
+        {{ groups }}
+            <div class="[ cl-group ]" data-group="{{ group_slug }}">
+                {{ if group_title }}<h3 class="[ group-title ] {{ _ghead }}">{{ group_title }}</h3>{{ /if }}
+                <ul class="[ list ]" role="list">
+                    {{ items }}
+                        {{ partial:builder/components/entry_card :look="_look" :preset="_preset" :pf="_pf" }}
+                    {{ /items }}
+                </ul>
+            </div>
+        {{ /groups }}
+        {{ if total == 0 && live_preview }}<p class="opacity-60">{{ 'Ingen poster at vise endnu – vælg en samling.' | trans }}</p>{{ /if }}
+    {{ /entry_list }}
+    <p class="[ empty ]" hidden>{{ empty_text ?: ('Ingen resultater.' | trans) }}</p>
+
+    {{ if _initial > 0 }}
+        <div class="[ more ]" hidden>
+            <button type="button" class="btn ring-1 ring-current" data-more>{{ more_label ?: ('Vis flere' | trans) }}</button>
+        </div>
+    {{ /if }}
+</section>
+
+{{ style_push }}
+<style>
+  #id-{{ id }} {
+    --color-bg: {{ bg_color ?? 'transparent' }};
+    --color-text: {{ text_color ?? 'inherit' }};
+    --card-bg: {{ card_bg ?? 'transparent' }};
+    --card-border: {{ card_border ?? 'transparent' }};
+    --card-hover: {{ card_hover_color ?? 'var(--color-primary)' }};
+    --accent: {{ accent_color ?? 'var(--color-primary)' }};
+    --eyebrow-color: var(--accent);
+    --eyebrow-opacity: 1;
+    --cols: {{ cols_laptop ?: 3 }};
+    --cols-t: {{ cols_tablet ?: 2 }};
+    --cols-m: {{ cols_mobile ?: 1 }};
+    --gap: {{ switch((list_gap == 'sm') => 'var(--size-200)', (list_gap == 'lg') => 'var(--size-600)', () => 'var(--size-300)') }};
+    --card-pad: {{ switch((card_padding == 'none') => '0px', (card_padding == 'sm') => 'var(--size-300)', (card_padding == 'lg') => 'var(--size-700)', () => 'var(--size-500)') }};
+    {{# Auto: ingen indre afstand ved "Ren" uden kortbaggrund – ellers mellem. #}}
+    {{ _pad_auto = ! card_padding || card_padding == 'auto' }}
+    {{ if _pad_auto && (card_look ?: 'plain') == 'plain' && ! card_bg }}--card-pad: 0px;{{ /if }}
+
+    {{ partial:cms_styles/spacing_sides_css :padding="padding.laptop.padding" }}
+  }
+
+  @media (width < 64em) {
+    #id-{{ id }} {
+      --cols: var(--cols-t);
+      {{ partial:cms_styles/spacing_sides_css :padding="padding.tablet.padding" }}
+    }
+  }
+
+  @media (width < 48em) {
+    #id-{{ id }} {
+      --cols: var(--cols-m);
+      {{ partial:cms_styles/spacing_sides_css :padding="padding.mobile.padding" }}
+    }
+  }
+
+  @scope(.{{ _class }}) {
+    :scope {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+    }
+
+    .head {
+      display: grid;
+      gap: var(--size-400) var(--size-700);
+      margin-block-end: var(--size-700);
+    }
+    :scope.is-split .head {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      align-items: end;
+    }
+    .head-intro p { opacity: .7; max-inline-size: 48ch; }
+
+    .list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      gap: var(--gap);
+    }
+    :scope.is-slider .list {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      padding-block-end: var(--size-200);
+    }
+    :scope.is-slider .entry-card { scroll-snap-align: start; }
+
+    .entry-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--size-200);
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      transition: border-color .25s ease, background-color .25s ease, transform .25s ease;
+    }
+    .entry-card[hidden] { display: none; }
+    /* Kortets tekstdel (alt undtagen billedet). */
+    .card-body { display: flex; flex-direction: column; gap: var(--size-200); flex: 1; min-inline-size: 0; }
+    :scope.look-tile .card-body { align-items: center; }
+    .card-meta { display: flex; flex-wrap: wrap; gap: .25rem .8rem; align-items: baseline; }
+    .card-meta:not(:has(*)) { display: none; }
+    .card-facts { list-style: none; padding: 0; margin: 0; display: grid; gap: .2rem; }
+    .card-facts span { display: inline-block; min-inline-size: 4.5rem; font-size: var(--size-xxs); }
+    .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; margin-block-start: auto; padding-block-start: var(--size-200); }
+    .card-actions .card-link.is-arrow { margin-block-start: 0; padding-block-start: 0; }
+    .card-status { position: absolute; inset-block-start: .75rem; inset-inline-start: .75rem; z-index: 1; padding: .3rem .6rem; font-size: var(--size-xxs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; background: var(--accent); color: var(--color-cream, #fff); }
+    .card-status.is-inline { position: static; align-self: flex-start; }
+    .card-status.is-past { background: color-mix(in srgb, currentColor 18%, transparent); color: inherit; }
+    .card-status.is-cancelled { text-decoration: line-through; }
+
+    /* Liste: ét kort pr. række, billedet til venstre og teksten til højre. */
+    :scope.row-img-sm { --row-img: 24%; }
+    :scope.row-img-md { --row-img: 33%; }
+    :scope.row-img-lg { --row-img: 42%; }
+    :scope.is-rows .list { grid-template-columns: minmax(0, 1fr); }
+    :scope.is-rows .entry-card:has(> .card-media),
+    :scope.is-feature-first .list > .entry-card:first-child:has(> .card-media) {
+      display: grid;
+      grid-template-columns: var(--row-img, 33%) minmax(0, 1fr);
+      gap: var(--size-300) var(--size-600);
+      align-items: start;
+    }
+    :scope.is-feature-first .list > .entry-card:first-child { grid-column: 1 / -1; --row-img: 50%; }
+    :scope.is-feature-first .list > .entry-card:first-child .card-title { font-size: var(--size-600); }
+    :scope.is-rows .entry-card > .card-media.is-round { justify-self: center; }
+    :scope.is-rows.is-bleed .entry-card > .card-media:first-child:not(.is-logo) { margin: calc(var(--card-pad) * -1) 0 calc(var(--card-pad) * -1) calc(var(--card-pad) * -1); align-self: stretch; aspect-ratio: auto !important; min-block-size: 100%; }
+    :scope.is-rows.is-bleed .entry-card > .card-media + .card-body { margin-block-start: 0; }
+    @media (width < 48em) {
+      :scope.is-rows .entry-card:has(> .card-media),
+      :scope.is-feature-first .list > .entry-card:first-child:has(> .card-media) { grid-template-columns: minmax(0, 1fr); }
+      :scope.is-rows.is-bleed .entry-card > .card-media:first-child:not(.is-logo) { margin: calc(var(--card-pad) * -1) calc(var(--card-pad) * -1) 0; aspect-ratio: 16 / 9 !important; min-block-size: 0; }
+    }
+    :scope.look-plain .entry-card { border: 0; }
+    .entry-card { padding: var(--card-pad); }
+    :scope.is-bleed .entry-card > .card-media:first-child:not(.is-logo) { margin: calc(var(--card-pad) * -1) calc(var(--card-pad) * -1) 0; max-inline-size: none; }
+    :scope.is-bleed .entry-card > .card-media:first-child:not(.is-logo) + * { margin-block-start: var(--size-200); }
+    :scope.look-tile .entry-card {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-block-size: 6rem;
+    }
+
+    :scope.hover-border .entry-card:has(.link-parent):hover { border-color: var(--card-hover); }
+    :scope.hover-lift .entry-card:has(.link-parent):hover { transform: translateY(-4px); }
+
+    .card-label.is-eyebrow,
+    .card-link.is-arrow { color: var(--accent); }
+
+    .card-link { position: relative; z-index: 1; }
+    .card-link.is-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .5em;
+      align-self: flex-start;
+      margin-block-start: auto;
+      padding-block-start: var(--size-200);
+      font-size: var(--size-xs);
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .card-link.is-arrow::after { content: "→"; position: static; inset: auto; inline-size: auto; block-size: auto; background: none; transition: transform .2s ease; }
+    .entry-card:hover .card-link.is-arrow::after { transform: translateX(4px); }
+    .card-link.is-button { margin-block-start: auto; align-self: flex-start; }
+    {{# Runde billeder fylder kortets bredde (minus indre afstand); størrelsen styres
+        af kolonner, "Afstand mellem kort" og "Indre afstand". #}}
+    .card-media.is-round { inline-size: 100%; }
+    :scope[data-preset] .card-contact { margin-block-start: var(--size-200); }
+
+    .link-parent::before { content: ""; position: absolute; inset: 0; z-index: 2; }
+
+    .more { margin-block-start: var(--size-600); display: flex; justify-content: center; }
+
+    .tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--size-300); margin-block-end: var(--size-600); }
+    .tool-tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .tool-filters { display: flex; flex-wrap: wrap; gap: var(--size-300) var(--size-500); align-items: center; }
+    .tool-filters.is-multi { flex-direction: column; align-items: flex-start; }
+    .tool-filters.is-multi:has(.tool-select) { flex-direction: row; align-items: flex-end; }
+    .tool-tabs { align-items: center; }
+    .tool-label { display: block; font-size: var(--size-xxs); letter-spacing: .08em; text-transform: uppercase; opacity: .65; margin-inline-end: .4rem; }
+    .tool-select { display: flex; flex-direction: column; gap: .3rem; }
+    .tool-tabs button { padding: .55rem 1rem; font-size: var(--size-xs); font-weight: 500; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); background: transparent; color: inherit; cursor: pointer; }
+    .tool-tabs button:hover { border-color: currentColor; }
+    .tool-tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--color-cream, #fff); }
+    .tool-search input, .tool-select select { font: inherit; font-size: var(--size-xs); color: inherit; background: transparent; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); padding: .6rem .9rem; min-inline-size: 15rem; }
+    .tool-select option { color: #111; }
+    {{# Pladsholderen arver feltets farve, så den skifter med sektionens kontrast.
+        Chrome genberegner ellers ikke ::placeholder, når auto-contrast skifter farven. #}}
+    .tool-search input::placeholder { color: inherit; opacity: .65; }
+    .cl-group + .cl-group { margin-block-start: var(--size-800); }
+    .cl-group[hidden] { display: none; }
+    .group-title { margin-block-end: var(--size-400); padding-block-end: var(--size-200); border-block-end: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+    .empty { opacity: .65; }
+    .entry-card.is-filtered { display: none; }
+
+    .card-media.rounded-full { border-radius: 999px; }
+    .card-terms.is-chips { display: flex; flex-wrap: wrap; gap: .35rem; font-size: var(--size-xxs); }
+    .card-terms.is-chips span { padding: .2rem .55rem; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+    .card-datebadge { display: inline-flex; flex-direction: column; align-items: center; align-self: flex-start; padding: .5rem .8rem; background: var(--accent); color: var(--color-cream, #fff); line-height: 1; }
+    .card-datebadge .d { font-size: var(--size-600); font-weight: 700; }
+    .card-datebadge .m { font-size: var(--size-xxs); text-transform: uppercase; letter-spacing: .08em; margin-block-start: .3rem; }
+    .card-daterange { color: var(--accent); font-weight: 500; }
+
+    @media (width < 64em) {
+      :scope.is-split .head { grid-template-columns: 1fr; }
+    }
+  }
+</style>
+{{ /style_push }}
+
+{{ script_push }}
+<script>
+  /* Filter (én eller flere taksonomier, OG imellem), søgning og "Show more".
+     Klik/ændringer fanges med delegering på sektionen, og Visual Editor (som
+     morpher sektionen ved hver ændring) får en ny beregning via MutationObserver. */
+  /* Logikken bor i én fælles funktion, og en fælles observer starter den på
+     sektioner, der dukker op uden at deres <script> kører — fx når Visual
+     Editor efter et gem erstatter sektionen med ny HTML. Uden den mistede en
+     oversigt sin "Vis først" efter gem og viste alle kort. */
+  (() => {
+    const init = window.sveCollectionList ||= (root) => {
+    if (root._cl) { root._cl.refresh(); return; }
+    const norm = s => (s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+    const step = () => parseInt(root.dataset.initial, 10) || 0;
+    const state = { filters: {}, query: '', shown: step() };
+    const apply = () => {
+      const cards = [...root.querySelectorAll('.entry-card')];
+      const groups = [...root.querySelectorAll('.cl-group')];
+      const empty = root.querySelector('.empty');
+      const more = root.querySelector('.more');
+      const active = Object.values(state.filters).filter(Boolean);
+      const q = norm(state.query).trim();
+      const s = step();
+      const paging = s > 0 && !active.length && !q;
+      let matched = 0;
+      cards.forEach(li => {
+        const tokens = ' ' + (li.dataset.filter || '') + ' ';
+        const okF = active.every(v => tokens.includes(' ' + v + ' '));
+        const okS = !q || norm((li.dataset.search || '') + ' ' + li.textContent).includes(q);
+        const match = okF && okS;
+        li.classList.toggle('is-filtered', !match);
+        li.hidden = match && paging && matched >= state.shown;
+        if (match) matched++;
+      });
+      groups.forEach(g => { g.hidden = !g.querySelector('.entry-card:not(.is-filtered):not([hidden])'); });
+      if (empty) empty.hidden = matched > 0;
+      if (more) more.hidden = !(paging && matched > state.shown);
+    };
+    root.addEventListener('click', e => {
+      const b = e.target.closest('[data-filter-btn]');
+      if (b) {
+        const wrap = b.closest('[data-tax]');
+        state.filters[wrap.dataset.tax] = b.dataset.filterBtn;
+        wrap.querySelectorAll('[data-filter-btn]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+        apply();
+        return;
+      }
+      if (e.target.closest('[data-more]')) { state.shown += step(); apply(); }
+    });
+    root.addEventListener('change', e => {
+      const sel = e.target.closest('[data-filter-select]');
+      if (sel) { state.filters[sel.dataset.tax] = sel.value; apply(); }
+    });
+    root.addEventListener('input', e => {
+      if (e.target.matches('[data-search]')) { state.query = e.target.value; apply(); }
+    });
+    const refresh = () => { state.shown = step(); apply(); };
+    new MutationObserver(muts => {
+      if (muts.some(m => m.type === 'childList' || m.attributeName === 'data-initial')) refresh();
+    }).observe(root, { attributes: true, attributeFilter: ['data-initial'], childList: true, subtree: true });
+    root._cl = { refresh };
+    apply();
+    };
+    const root = document.getElementById('id-{{ id }}');
+    if (root) init(root);
+    if (!window.sveCollectionListObserver) {
+      let queued = false;
+      window.sveCollectionListObserver = new MutationObserver(() => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => {
+          queued = false;
+          document.querySelectorAll('[data-cl]').forEach(el => { if (!el._cl) init(el); });
+        });
+      });
+      window.sveCollectionListObserver.observe(document.body, { childList: true, subtree: true });
+    }
+  })();
+</script>
+{{ /script_push }}

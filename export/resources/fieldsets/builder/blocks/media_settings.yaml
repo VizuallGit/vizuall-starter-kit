@@ -1,0 +1,45 @@
+title: 'Block media settings'
+# Importeres af settings-fanen i blocks/media.yaml.
+# CSS-output til nye felter tilføjes ét sted:
+# partials/blocks/media_settings_css.antlers.html
+fields:
+  -
+    handle: main
+    field:
+      type: tab
+      display: 'Hoved'
+      localizable: false
+  - handle: animations
+    field: common.animations
+  -
+    handle: auto_height
+    field:
+      type: toggle
+      display: 'Auto height'
+      instructions: 'Billedes højde bliver sat ud fra sektionens højde'
+      localizable: false
+  -
+    handle: aspect_ratio
+    field: common.aspect_ratio
+    config:
+      options:
+        - key: aspect-1/1
+          value: '1/1 - Kvadratisk'
+        - key: aspect-4/3
+          value: 4/3
+        - key: aspect-16/9
+          value: '16/9 - Video format'
+        - key: aspect-3/4
+          value: 3/4
+        - key: aspect-4/5
+          value: '4/5 - Portræt'
+        - key: original
+          value: Orginal
+      unless:
+        auto_height: 'equals true'
+  -
+    handle: border_radius
+    field:
+      type: border_radius
+      display: 'Hjørneradius'
+      localizable: false

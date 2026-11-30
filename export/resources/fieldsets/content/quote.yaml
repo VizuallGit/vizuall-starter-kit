@@ -1,0 +1,124 @@
+title: 'Citat'
+# Stort citat med navn/kilde og valgfri note. Valgfri dekoration (SVG) i siden.
+# Partial: views/partials/page_sections/quote/style_1.antlers.html
+fields:
+  - handle: content_tab
+    field: common.content_tab
+    config:
+      display: 'Indhold'
+  - handle: quote
+    field:
+      type: textarea
+      display: Citat
+      default: 'Et kort og rammende citat fra en kunde, en samarbejdspartner eller en medarbejder – gerne et, der siger noget konkret.'
+  - handle: author
+    field:
+      type: text
+      display: 'Navn og titel'
+      default: 'Fornavn Efternavn, direktør'
+  - handle: note
+    field:
+      type: text
+      display: 'Kilde / note'
+      instructions: 'Lille tekst under navnet.'
+      default: 'Virksomhed A/S'
+  - handle: decor
+    field:
+      type: assets
+      container: assets
+      max_files: 1
+      display: 'Dekoration (SVG)'
+  - handle: style_tab
+    field: common.style_tab
+    config:
+      display: 'Stil'
+  - handle: h_align
+    field:
+      type: button_group
+      display: Placering
+      instructions: 'Hvor citatet står i sektionen.'
+      options:
+        start: Venstre
+        center: Midt
+        end: Højre
+      default: center
+      width: 50
+  - handle: text_align
+    field:
+      type: button_group
+      display: Tekstjustering
+      options:
+        start: Venstre
+        center: Midt
+        end: Højre
+      default: start
+      width: 50
+  - handle: content_max_width
+    field:
+      type: button_group
+      display: Tekstbredde
+      options:
+        32rem: Smal
+        40rem: Mellem
+        46rem: Bred
+        60rem: 'Ekstra bred'
+        none: Fuld
+      default: 46rem
+      width: 50
+  - handle: quote_size
+    field:
+      type: button_group
+      display: Tekststørrelse
+      options:
+        sm: S
+        md: M
+        lg: L
+      default: md
+      width: 50
+  - handle: decor_side
+    field:
+      type: button_group
+      display: 'Dekoration i siden'
+      options:
+        start: Venstre
+        end: Højre
+      default: start
+      width: 50
+  - handle: colors_tab
+    field: common.colors_tab
+    config:
+      display: Farver
+  - handle: bg_color
+    field:
+      type: theme_color_picker
+      display: Baggrund
+  - handle: text_color
+    field:
+      type: theme_color_picker
+      display: Tekst
+  - handle: accent_color
+    field:
+      type: theme_color_picker
+      display: 'Navn og note'
+  - handle: decor_color
+    field:
+      type: theme_color_picker
+      display: 'Dekorationens farve'
+  - handle: spacing_tab
+    field: common.spacing_tab
+    config:
+      display: 'Afstand'
+  - handle: padding
+    field: common.section_spacing
+    config:
+      display: 'Indre afstand'
+      sve_responsive: true
+      default:
+        laptop:
+          padding:
+            - sides:
+                - top
+                - bottom
+              value: 9
+              custom: false
+  - import: builder.section_anchor

@@ -1,0 +1,1057 @@
+title: Oversigt fra samling
+fields:
+  - handle: content
+    field:
+      type: tab
+      display: 'Indhold'
+      tab_icon: text
+  - handle: content_block
+    field: builder.content_block.content_block
+    config:
+      display: Overskrift
+      default:
+        - type: title
+          title: Oversigt
+          title_style: eyebrow
+          enabled: false
+          flow_space: flow-space-auto
+        - type: headline
+          headline:
+            - type: text
+              text: 'Overskrift over oversigten'
+          tag: h2
+          enabled: false
+          flow_space: flow-space-auto
+  - handle: intro_block
+    field: builder.content_block.content_block
+    config:
+      display: Tekst ved siden af / under overskriften
+      instructions: Valgfri. Med layoutet "Overskrift til venstre" står den til højre for overskriften.
+      default: []
+  - handle: preset
+    field:
+      type: button_group
+      display: 'Type'
+      instructions: 'Vælg en færdig opsætning – så ser du kun de valg, der passer til typen. "Custom" = vælg selv samling og byg kortet af blokke.'
+      options:
+        medarbejdere: Medarbejdere
+        nyheder: Nyheder
+        events: Events
+        custom: Custom
+      default: custom
+  - handle: emp_sort
+    field:
+      type: button_group
+      display: Rækkefølge
+      options:
+        order: Manuel
+        last_name: Efternavn
+        first_name: Fornavn
+      default: order
+      width: 50
+      if:
+        preset: equals medarbejdere
+        list_source: equals collection
+  - handle: news_sort
+    field:
+      type: button_group
+      display: Rækkefølge
+      options:
+        date:desc: Nyeste først
+        date:asc: Ældste først
+        title:asc: Titel A–Å
+      default: date:desc
+      width: 50
+      if:
+        preset: equals nyheder
+        list_source: equals collection
+  - handle: news_only_featured
+    field:
+      type: toggle
+      display: Kun fremhævede
+      instructions: 'Viser kun nyheder, hvor "Fremhævet" er slået til.'
+      default: false
+      width: 50
+      if:
+        preset: equals nyheder
+        list_source: equals collection
+  - handle: event_when
+    field:
+      type: button_group
+      display: Vis
+      instructions: 'Kommende vises med det første først, afholdte med det seneste først.'
+      options:
+        upcoming: Kommende
+        past: Afholdte
+        all: Alle
+      default: upcoming
+      width: 50
+      if:
+        preset: equals events
+        list_source: equals collection
+  - handle: list_collection
+    field:
+      type: collections
+      display: Samling
+      max_items: 1
+      mode: select
+      instructions: Kortblokkene henter deres felter fra denne samling.
+      if:
+        preset: equals custom
+  - handle: list_source
+    field:
+      type: button_group
+      display: Vis
+      options:
+        collection: Fra samlingen
+        picked: Håndplukkede
+      default: collection
+  - handle: list_limit
+    field:
+      type: integer
+      display: Antal
+      instructions: 0 = alle.
+      default: 0
+      width: 50
+      if:
+        list_source: equals collection
+  - handle: list_sort
+    field:
+      type: select
+      display: Rækkefølge
+      placeholder: Samlingens egen
+      clearable: true
+      width: 50
+      options:
+        order:asc: Manuel rækkefølge
+        title:asc: Titel A–Å
+        title:desc: Titel Å–A
+        date:desc: Nyeste først (dato)
+        date:asc: Ældste først (dato)
+        start_date:asc: 'Event: første først'
+        start_date:desc: 'Event: seneste først'
+        last_name:asc: Efternavn A–Å
+        first_name:asc: Fornavn A–Å
+        random: Tilfældig
+        custom: Andet felt …
+      if:
+        preset: equals custom
+        list_source: equals collection
+  - handle: sort_custom
+    field:
+      type: text
+      display: Sortér efter felt
+      instructions: Felt og retning, fx "job_title:asc" eller "price:desc".
+      width: 50
+      if:
+        preset: equals custom
+        list_sort: equals custom
+  - handle: time_filter
+    field:
+      type: button_group
+      display: Tidspunkt (events)
+      instructions: Læser start_date / end_date.
+      options:
+        all: Alle
+        upcoming: Kommende
+        past: Afholdte
+      default: all
+      width: 50
+      if:
+        preset: equals custom
+        list_source: equals collection
+  - handle: exclude_current
+    field:
+      type: toggle
+      display: Udelad den aktuelle side
+      instructions: Fx "Andre virksomheder" på en lejers egen side.
+      default: false
+      width: 50
+      if:
+        list_source: equals collection
+  - handle: list_entries
+    field:
+      type: entries
+      display: 'Poster'
+      instructions: Vælg entries fra samlingen ovenfor.
+      if:
+        list_source: equals picked
+  - handle: initial_count
+    field:
+      type: integer
+      display: Vis først
+      instructions: Antal kort før knappen "Vis flere". 0 = vis alle.
+      default: 0
+      width: 50
+  - handle: more_label
+    field:
+      type: text
+      display: Tekst på "Vis flere"
+      default: 'Vis flere'
+      width: 50
+  - handle: filter_tab
+    field:
+      type: tab
+      display: Filtre og grupper
+      tab_icon: lucide:filter
+  - handle: emp_group
+    field:
+      type: button_group
+      display: Inddel i grupper efter
+      options:
+        none: Ingen
+        afdelinger: Afdeling
+        funktioner: Funktion
+      default: afdelinger
+      width: 50
+      if:
+        preset: equals medarbejdere
+  - handle: emp_filter
+    field:
+      type: button_group
+      display: Filtrér på
+      options:
+        none: Intet filter
+        afdelinger: Afdeling
+        funktioner: Funktion
+        both: Afdeling + funktion
+      default: funktioner
+      width: 50
+      if:
+        preset: equals medarbejdere
+  - handle: emp_filter_style
+    field:
+      type: button_group
+      display: Filtrets udseende
+      options:
+        tabs: Knapper
+        select: Rullemenu
+      default: tabs
+      width: 50
+      if:
+        preset: equals medarbejdere
+        emp_filter: not none
+  - handle: news_group
+    field:
+      type: button_group
+      display: Inddel i grupper efter
+      options:
+        none: Ingen
+        nyhedskategorier: Kategori
+        month: Måned
+      default: none
+      width: 50
+      if:
+        preset: equals nyheder
+  - handle: news_filter
+    field:
+      type: button_group
+      display: Filtrér på
+      options:
+        none: Intet filter
+        nyhedskategorier: Kategori
+      default: nyhedskategorier
+      width: 50
+      if:
+        preset: equals nyheder
+  - handle: news_filter_style
+    field:
+      type: button_group
+      display: Filtrets udseende
+      options:
+        tabs: Knapper
+        select: Rullemenu
+      default: tabs
+      width: 50
+      if:
+        preset: equals nyheder
+        news_filter: not none
+  - handle: event_group
+    field:
+      type: button_group
+      display: Inddel i grupper efter
+      options:
+        none: Ingen
+        month: Måned
+        eventkategorier: Kategori
+      default: month
+      width: 50
+      if:
+        preset: equals events
+  - handle: event_filter
+    field:
+      type: button_group
+      display: Filtrér på
+      options:
+        none: Intet filter
+        eventkategorier: Kategori
+      default: none
+      width: 50
+      if:
+        preset: equals events
+  - handle: event_filter_style
+    field:
+      type: button_group
+      display: Filtrets udseende
+      options:
+        tabs: Knapper
+        select: Rullemenu
+      default: tabs
+      width: 50
+      if:
+        preset: equals events
+        event_filter: not none
+  - handle: group_by
+    field:
+      type: taxonomies
+      display: Inddel i grupper efter
+      instructions: Fx Afdeling → en overskrift og et gitter pr. afdeling (Direktion, Økonomi …). Tom = ingen inddeling.
+      max_items: 1
+      mode: select
+      if:
+        preset: equals custom
+  - handle: group_heading_size
+    field:
+      type: button_group
+      display: Gruppeoverskrift
+      options:
+        text-400: S
+        text-500: M
+        text-600: L
+      default: text-500
+      width: 50
+      if:
+        preset: equals custom
+        group_by: not empty
+  - handle: other_label
+    field:
+      type: text
+      display: Navn på gruppen uden kategori
+      default: 'Øvrige'
+      width: 50
+      if:
+        preset: equals custom
+        group_by: not empty
+  - handle: filter_by
+    field:
+      type: taxonomies
+      display: Filtrér på
+      instructions: Viser knapper (eller en vælger) med kategorierne. Vælg flere taksonomier for et filter pr. taksonomi (de kombineres). Tom = intet filter.
+      max_items: 3
+      mode: select
+      if:
+        preset: equals custom
+  - handle: filter_style
+    field:
+      type: button_group
+      display: Filtrets udseende
+      options:
+        tabs: Knapper
+        select: Rullemenu
+      default: tabs
+      width: 50
+      if:
+        preset: equals custom
+        filter_by: not empty
+  - handle: filter_all_label
+    field:
+      type: text
+      display: Tekst for "alle"
+      default: 'Alle'
+      width: 50
+      if:
+        preset: equals custom
+        filter_by: not empty
+  - handle: show_search
+    field:
+      type: toggle
+      display: Vis søgefelt
+      default: false
+      width: 50
+  - handle: search_placeholder
+    field:
+      type: text
+      display: Tekst i søgefeltet
+      default: 'Søg …'
+      width: 50
+      if:
+        show_search: equals true
+  - handle: empty_text
+    field:
+      type: text
+      display: Tekst når intet matcher
+      default: 'Ingen resultater.'
+  - handle: card
+    field:
+      type: tab
+      display: Kort
+      tab_icon: lucide:layout-grid
+  - handle: emp_fields
+    field:
+      type: checkboxes
+      display: Vis på kortet
+      inline: true
+      options:
+        image: Billede
+        afdelinger: Afdeling
+        job_title: Stilling
+        funktioner: Funktion
+        teaser: Kort tekst
+        email: Mail
+        phone_direct: Direkte nr.
+        phone_mobile: Mobil
+        socials: Sociale medier
+        link: Link til profil
+      default:
+        - image
+        - job_title
+        - email
+        - phone_direct
+        - link
+      if:
+        preset: equals medarbejdere
+  - handle: emp_image
+    field:
+      type: button_group
+      display: Billede
+      options:
+        portrait: 'Portræt 4:5'
+        square: 'Kvadrat 1:1'
+        round: Rundt
+      default: portrait
+      width: 50
+      if:
+        preset: equals medarbejdere
+  - handle: emp_link_label
+    field:
+      type: text
+      display: Tekst på link
+      default: 'Se profil'
+      width: 50
+      if:
+        preset: equals medarbejdere
+  - handle: news_fields
+    field:
+      type: checkboxes
+      display: Vis på kortet
+      inline: true
+      options:
+        image: Billede
+        date: Dato
+        time: Klokkeslæt
+        nyhedskategorier: Kategori
+        teaser: Indledning
+        author: Forfatter
+        link: Link til nyheden
+      default:
+        - image
+        - date
+        - nyhedskategorier
+        - teaser
+        - link
+      if:
+        preset: equals nyheder
+  - handle: news_date_style
+    field:
+      type: button_group
+      display: Dato
+      options:
+        long: 18. oktober 2026
+        short: 18.10.2026
+        badge: Datoboks
+      default: long
+      width: 50
+      if:
+        preset: equals nyheder
+  - handle: news_image_ratio
+    field:
+      type: button_group
+      display: Billedformat
+      options:
+        '16/9': '16:9'
+        '3/2': '3:2'
+        '4/3': '4:3'
+        '1/1': '1:1'
+      default: '16/9'
+      width: 50
+      if:
+        preset: equals nyheder
+  - handle: news_link_label
+    field:
+      type: text
+      display: Tekst på link
+      default: 'Læs nyheden'
+      width: 50
+      if:
+        preset: equals nyheder
+  - handle: event_fields
+    field:
+      type: checkboxes
+      display: Vis på kortet
+      inline: true
+      options:
+        image: Billede
+        when: Dato og tid
+        location: Sted
+        price: Pris
+        eventkategorier: Kategori
+        teaser: Kort tekst
+        status: Status (fx Udsolgt)
+        organizer: Arrangør
+        ticket: Billetknap
+        link: Link til eventet
+      default:
+        - image
+        - when
+        - location
+        - status
+        - link
+      if:
+        preset: equals events
+  - handle: event_date_style
+    field:
+      type: button_group
+      display: Dato
+      options:
+        line: Linje
+        badge: Datoboks
+      default: line
+      width: 50
+      if:
+        preset: equals events
+  - handle: event_image_ratio
+    field:
+      type: button_group
+      display: Billedformat
+      options:
+        '16/9': '16:9'
+        '3/2': '3:2'
+        '4/3': '4:3'
+        '1/1': '1:1'
+      default: '16/9'
+      width: 50
+      if:
+        preset: equals events
+  - handle: event_link_label
+    field:
+      type: text
+      display: Tekst på link
+      default: 'Se arrangement'
+      width: 50
+      if:
+        preset: equals events
+  - handle: card_blocks
+    field:
+      type: replicator
+      display: Kortblokke
+      instructions: Hvad hvert kort viser, oppefra og ned. Træk for at ændre rækkefølgen.
+      collapse: true
+      button_label: Tilføj blok
+      if:
+        preset: equals custom
+      default:
+        - type: image
+          card_ratio: 16/9
+          card_fit: contain
+          _visual_id: f8dd454f-e5ed-4e03-a286-16d371c9787e
+          enabled: true
+          card_height: sm
+          card_source: logo
+        - type: headline
+          card_source: title
+          card_tag: h3
+          card_size: text-400
+          _visual_id: eff38d76-7f08-4898-92e9-2de5bb9356fb
+          enabled: false
+      sets:
+        card:
+          display: Kort
+          sets:
+            image:
+              display: Billede
+              icon: lucide:image
+              fields:
+                - handle: card_source
+                  field:
+                    type: sve_entry_field
+                    display: Hent fra felt
+                    accepts:
+                      - assets
+                - handle: card_image
+                  field:
+                    type: assets
+                    container: assets
+                    display: Billede
+                    instructions: Bruges når der ikke er valgt et felt, eller entryen ikke har et billede.
+                    max_files: 1
+                - handle: card_ratio
+                  field:
+                    type: button_group
+                    display: 'Format'
+                    options:
+                      auto: Original
+                      16/9: '16:9'
+                      4/3: '4:3'
+                      3/2: '3:2'
+                      1/1: '1:1'
+                      4/5: '4:5'
+                      3/4: '3:4'
+                    default: 16/9
+                - handle: card_fit
+                  field:
+                    type: button_group
+                    display: Tilpasning
+                    instructions: '"Hele billedet" til logoer.'
+                    options:
+                      cover: Beskær
+                      contain: Hele billedet
+                    default: cover
+                    width: 50
+                - handle: card_height
+                  field:
+                    type: button_group
+                    display: Højde (logo)
+                    options:
+                      auto: Auto
+                      sm: Lille
+                      md: Mellem
+                      lg: Stor
+                    default: auto
+                    width: 50
+                    if:
+                      card_fit: equals contain
+                - handle: card_round
+                  field:
+                    type: toggle
+                    display: Rundt (portræt)
+                    default: false
+                    width: 50
+                    if:
+                      card_fit: equals cover
+                - handle: card_placeholder
+                  field:
+                    type: toggle
+                    display: Pladsholder ("Billede kommer")
+                    instructions: Når entryen og blokken mangler billede. Billederne vælges i globalen Visninger.
+                    default: true
+                    width: 50
+                    if:
+                      card_fit: equals cover
+            headline:
+              display: Overskrift
+              icon: lucide:heading
+              fields:
+                - handle: card_source
+                  field:
+                    type: sve_entry_field
+                    display: Hent fra felt
+                    accepts:
+                      - text
+                      - textarea
+                - handle: card_text
+                  field:
+                    type: text
+                    display: Tekst
+                    instructions: Bruges når der ikke er valgt et felt, eller feltet er tomt.
+                - handle: card_tag
+                  field:
+                    type: button_group
+                    display: 'Tag'
+                    options:
+                      h2: H2
+                      h3: H3
+                      h4: H4
+                      p: Tekst
+                    default: h3
+                    width: 50
+                - handle: card_size
+                  field:
+                    type: button_group
+                    display: Størrelse
+                    options:
+                      text-300: S
+                      text-400: M
+                      text-500: L
+                      text-600: XL
+                    default: text-400
+                    width: 50
+            text:
+              display: Tekst
+              icon: lucide:text
+              fields:
+                - handle: card_source
+                  field:
+                    type: sve_entry_field
+                    display: Hent fra felt
+                    accepts:
+                      - text
+                      - textarea
+                      - bard
+                      - markdown
+                - handle: card_text
+                  field:
+                    type: textarea
+                    display: Tekst
+                    instructions: Bruges når der ikke er valgt et felt, eller feltet er tomt.
+            label:
+              display: Etiket
+              icon: lucide:tag
+              fields:
+                - handle: card_source
+                  field:
+                    type: sve_entry_field
+                    display: Hent fra felt
+                    accepts:
+                      - text
+                      - textarea
+                - handle: card_text
+                  field:
+                    type: text
+                    display: Tekst
+                    instructions: Bruges når der ikke er valgt et felt, eller feltet er tomt.
+                - handle: card_style
+                  field:
+                    type: button_group
+                    display: Stil
+                    options:
+                      muted: Dæmpet
+                      eyebrow: Overtitel
+                    default: muted
+            field:
+              display: Felt med label
+              icon: lucide:list-plus
+              instructions: Ét felt fra entryen, fx telefon, e-mail eller titel — med en lille label over.
+              fields:
+                - handle: card_source
+                  field:
+                    type: sve_entry_field
+                    display: Hent fra felt
+                    accepts:
+                      - text
+                      - textarea
+                - handle: card_label
+                  field:
+                    type: text
+                    display: 'Etiket'
+                    width: 50
+                - handle: card_link
+                  field:
+                    type: button_group
+                    display: Gør til link
+                    options:
+                      none: Nej
+                      tel: Telefon
+                      mail: E-mail
+                      url: Web
+                    default: none
+                    width: 50
+            list:
+              display: Liste
+              icon: lucide:list
+              instructions: Et liste-felt fra entryen (fx ydelser), punkt for punkt.
+              fields:
+                - handle: card_source
+                  field:
+                    type: sve_entry_field
+                    display: Hent fra felt
+                    accepts:
+                      - list
+                - handle: card_limit
+                  field:
+                    type: integer
+                    display: Maks. antal punkter
+                    instructions: 0 = alle.
+                    default: 0
+            date:
+              display: Dato
+              icon: lucide:calendar
+              fields:
+                - handle: card_source
+                  field:
+                    type: sve_entry_field
+                    display: Hent fra felt
+                    accepts:
+                      - date
+                - handle: card_format
+                  field:
+                    type: button_group
+                    display: 'Format'
+                    options:
+                      long: 14. oktober 2026
+                      short: 14.10.2026
+                      month: oktober 2026
+                    default: long
+            link:
+              display: 'Link'
+              icon: lucide:link
+              fields:
+                - handle: card_source
+                  field:
+                    type: sve_entry_field
+                    display: Hent fra felt
+                    accepts:
+                      - entry_url
+                      - link
+                - handle: card_text
+                  field:
+                    type: text
+                    display: Tekst
+                    default: 'Læs mere'
+                - handle: card_style
+                  field:
+                    type: button_group
+                    display: Udseende
+                    options:
+                      link: Link
+                      arrow: Tekst med pil
+                      button: Knap
+                    default: arrow
+                - handle: card_whole
+                  field:
+                    type: toggle
+                    display: Hele kortet er klikbart
+                    default: true
+            terms:
+              display: Kategorier
+              icon: lucide:tags
+              instructions: Kategorier fra en taksonomi, fx afdeling eller nyhedskategori.
+              fields:
+                - handle: card_source
+                  field:
+                    type: sve_entry_field
+                    display: Hent fra felt
+                    accepts:
+                      - terms
+                - handle: card_style
+                  field:
+                    type: button_group
+                    display: Udseende
+                    options:
+                      text: Tekst
+                      eyebrow: Overtitel
+                      chips: Mærker
+                    default: eyebrow
+            social:
+              display: Sociale medier
+              icon: lucide:share-2
+              fields:
+                - handle: card_source
+                  field:
+                    type: sve_entry_field
+                    display: Hent fra felt
+                    accepts:
+                      - grid
+            daterange:
+              display: Tidspunkt (event)
+              icon: lucide:calendar-clock
+              instructions: Fra–til fra felterne start_date og end_date.
+              fields:
+                - handle: card_style
+                  field:
+                    type: button_group
+                    display: Udseende
+                    options:
+                      line: Linje
+                      badge: Datoblok
+                    default: line
+                - handle: show_time
+                  field:
+                    type: toggle
+                    display: Vis klokkeslæt
+                    default: true
+  - handle: style_tab
+    field: common.style_tab
+    config:
+      display: 'Stil'
+  - handle: layout_tab
+    field:
+      type: tab
+      display: Layout
+      style: accordion
+      tab_icon: material-symbols:view-quilt-outline
+  - handle: heading_layout
+    field:
+      type: button_group
+      display: Overskrift
+      options:
+        stacked: Over listen
+        split: Til venstre, tekst til højre
+      default: stacked
+  - handle: list_layout
+    field:
+      type: button_group
+      display: Visning
+      options:
+        grid: Gitter
+        rows: 'Liste (billede til venstre)'
+        slider: Slider
+      default: grid
+  - handle: row_image
+    field:
+      type: button_group
+      display: Billedbredde i listen
+      options:
+        sm: Smal
+        md: Mellem
+        lg: Bred
+      default: md
+      width: 50
+      if:
+        list_layout: equals rows
+  - handle: feature_first
+    field:
+      type: toggle
+      display: Fremhæv første kort
+      instructions: 'Første kort fylder hele bredden med billedet til venstre – fx den seneste nyhed.'
+      default: false
+      width: 50
+      if:
+        list_layout: equals grid
+  - handle: cols_laptop
+    field:
+      type: button_group
+      display: Kolonner (desktop)
+      options:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+        - '5'
+        - '6'
+        - '8'
+      default: '5'
+      width: 33
+      unless:
+        list_layout: equals rows
+  - handle: cols_tablet
+    field:
+      type: button_group
+      display: Kolonner (tablet)
+      options:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+      default: '2'
+      width: 33
+      unless:
+        list_layout: equals rows
+  - handle: cols_mobile
+    field:
+      type: button_group
+      display: Kolonner (mobil)
+      options:
+        - '1'
+        - '2'
+      default: '1'
+      width: 33
+      unless:
+        list_layout: equals rows
+  - handle: list_gap
+    field:
+      type: button_group
+      display: 'Afstand mellem kort'
+      instructions: 'Mellemrummet mellem kortene i gitteret (gap).'
+      options:
+        sm: Lille
+        md: Mellem
+        lg: Stor
+      default: md
+      width: 50
+  - handle: card_tab
+    field:
+      type: tab
+      display: Kortets udseende
+      style: accordion
+      tab_icon: lucide:square
+  - handle: card_look
+    field:
+      type: button_group
+      display: Kortstil
+      options:
+        plain: Ren
+        box: Boks
+        tile: Flise (centreret, fx logoer)
+      default: tile
+  - handle: card_padding
+    field:
+      type: button_group
+      display: Indre afstand
+      instructions: 'Auto = ingen ved "Ren" uden baggrund, ellers mellem.'
+      options:
+        auto: Auto
+        none: Ingen
+        sm: Lille
+        md: Mellem
+        lg: Stor
+      default: auto
+      width: 50
+  - handle: card_bleed
+    field:
+      type: toggle
+      display: Billede til kanten
+      instructions: Billedet øverst i kortet går helt ud til kortets kanter; teksten beholder den indre afstand.
+      default: false
+      width: 50
+  - handle: card_hover
+    field:
+      type: button_group
+      display: Hover
+      options:
+        none: Ingen
+        lift: Løft
+        border: Kant
+        zoom: Zoom billede
+      default: border
+      width: 50
+  - handle: farver
+    field:
+      type: tab
+      display: Farver
+      style: accordion
+      tab_icon: material-symbols:invert-colors-outline
+  - handle: bg_color
+    field:
+      type: theme_color_picker
+      display: Baggrund
+      default: var(--secondary-400)
+  - handle: text_color
+    field:
+      type: theme_color_picker
+      display: Tekst
+  - handle: card_bg
+    field:
+      type: theme_color_picker
+      display: Kortets baggrund
+  - handle: card_border
+    field:
+      type: theme_color_picker
+      display: Kortets kant
+  - handle: card_hover_color
+    field:
+      type: theme_color_picker
+      display: Kant/baggrund ved hover
+  - handle: accent_color
+    field:
+      type: theme_color_picker
+      display: Accent (links, overtitler)
+  - handle: spacing
+    field:
+      type: tab
+      display: 'Afstand'
+      style: accordion
+      tab_icon: spacing
+  - handle: padding
+    field: common.section_spacing
+    config:
+      display: 'Indre afstand'
+      sve_responsive: true
+      default:
+        laptop:
+          padding:
+            - sides:
+                - top
+                - bottom
+              value: 9
+              custom: false
+  - import: builder.section_anchor

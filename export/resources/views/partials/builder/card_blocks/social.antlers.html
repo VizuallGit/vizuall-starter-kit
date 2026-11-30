@@ -1,0 +1,9 @@
+{{# Sociale medier: et grid-felt med platform + url (fx feltet socials på medarbejdere). #}}
+{{ _rows = {sve_prop:field prop='card_source' fallback=''} }}
+{{ if _rows }}
+    <ul class="[ card-social ] flex flex-wrap gap-2 relative z-[3]" role="list" {{ visual_edit }}>
+        {{ _rows }}
+            {{ if url }}<li><a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ platform:label ?? platform }}" class="inline-flex p-1 opacity-70 hover:opacity-100">{{ partial:builder/components/social_icon :platform="platform:value ?? platform" }}</a></li>{{ /if }}
+        {{ /_rows }}
+    </ul>
+{{ /if }}

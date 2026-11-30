@@ -1,0 +1,87 @@
+{{#
+    Én nyhed (collection: nyheder). Felter styres i globalen "Visninger" → Nyheder.
+    Forfatter = medarbejder (entries-felt) eller fritekst.
+#}}
+{{ partial:builder/base_styles }}
+{{ _raw = visninger:news_fields | pluck('value') | join(',') }}
+{{ _f = _raw ? (',' + _raw + ',') : ',image,teaser,date,nyhedskategorier,author,files,external_link,related,share,' }}
+<article class="[ detail detail-news ] wrapper">
+    <div class="detail-narrow">
+        {{ if visninger:news_back }}<a class="[ detail-back ]" href="{{ visninger:news_back }}">← {{ visninger:news_back_label ?: ('Alle nyheder' | trans) }}</a>{{ /if }}
+        {{ if nyhedskategorier && (_f | contains(',nyhedskategorier,')) }}<p class="eyebrow" {{ visual_edit field="nyhedskategorier" }}>{{ nyhedskategorier }}{{ title }}{{ unless last }} · {{ /unless }}{{ /nyhedskategorier }}</p>{{ /if }}
+        <h1 class="text-700" {{ visual_edit field="title" inline_edit="true" }}>{{ title }}</h1>
+        <p class="[ detail-meta ]">
+            {{ if _f | contains(',date,') }}<time datetime="{{ date | format('c') }}" {{ visual_edit field="date" }}>{{ date | iso_format('D MMMM YYYY') }}, {{ 'kl.' | trans }} {{ date | format('H:i') }}</time>{{ /if }}
+            {{ if _f | contains(',author,') }}
+                {{ if author }}{{ author }}<span>Af <a href="{{ url }}">{{ title }}</a>{{ if job_title }}, {{ job_title }}{{ /if }}</span>{{ /author }}
+                {{ elseif author_name }}<span>Af {{ author_name }}</span>{{ /if }}
+            {{ /if }}
+        </p>
+        {{ if (teaser || live_preview) && (_f | contains(',teaser,')) }}<p class="[ detail-lead ]" {{ visual_edit field="teaser" inline_edit="true" placeholder="Kort manchet til nyheden" }}>{{ teaser }}</p>{{ /if }}
+    </div>
+
+    {{ if _f | contains(',image,') }}
+        {{ if image }}
+            <figure class="[ detail-hero ] detail-narrow" {{ visual_edit field="image" }}>
+                {{ partial:builder/components/image :imagePath="image" props_width="1400" props_height="840" class="w-full h-auto" loading="eager" blur_load="false" }}
+                {{ if image_caption }}<figcaption {{ visual_edit field="image_caption" inline_edit="true" }}>{{ image_caption }}</figcaption>{{ /if }}
+            </figure>
+        {{ elseif visninger:placeholders_on !== false }}
+            <figure class="[ detail-hero ] detail-narrow" {{ visual_edit field="image" }}>{{ partial:builder/components/placeholder_image collection="nyheder" props_width="1400" props_height="840" class="w-full h-auto" }}</figure>
+        {{ /if }}
+    {{ /if }}
+
+    <div class="detail-narrow flow-y">
+        {{ if body || live_preview }}<div class="[ detail-body ] flow-y" {{ visual_edit field="body" }}>{{ body }}</div>{{ /if }}
+
+        {{ if files && (_f | contains(',files,')) }}
+            <p class="eyebrow">{{ 'Filer' | trans }}</p>
+            <ul class="[ detail-files ]" role="list" {{ visual_edit field="files" }}>
+                {{ files }}{{ if file }}{{ file }}<li><a href="{{ url }}" download>{{ label ?: basename }} <small>{{ extension }} · {{ size }}</small></a></li>{{ /file }}{{ /if }}{{ /files }}
+            </ul>
+        {{ /if }}
+
+        {{ if external_link && (_f | contains(',external_link,')) }}<p><a href="{{ external_link }}" target="_blank" rel="noopener" {{ visual_edit field="external_link" }}>{{ 'Læs mere hos kilden' | trans }} →</a></p>{{ /if }}
+
+        {{ if _f | contains(',share,') }}
+            <div class="[ detail-share ]">
+                <span>{{ 'Del' | trans }}:</span>
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ permalink | urlencode }}" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://www.facebook.com/sharer/sharer.php?u={{ permalink | urlencode }}" target="_blank" rel="noopener">Facebook</a>
+                <a href="mailto:?subject={{ title | urlencode }}&body={{ permalink | urlencode }}">E-mail</a>
+                <button type="button" onclick="navigator.clipboard?.writeText('{{ permalink }}'); this.textContent = '{{ 'Link kopieret' | trans }}';">{{ 'Kopiér link' | trans }}</button>
+            </div>
+        {{ /if }}
+    </div>
+
+    {{ if _f | contains(',related,') }}
+        {{ _cat = nyhedskategorier | pluck('slug') | first }}
+        {{ _count = visninger:news_related_count ?: 3 }}
+        {{ if _cat }}
+            {{ collection:nyheder :taxonomy:nyhedskategorier="_cat" :id:not="id" :limit="_count" as="related" }}
+                {{ if related }}
+                    <aside class="[ detail-related ]">
+                        <h2 class="text-500">{{ 'Flere nyheder' | trans }}</h2>
+                        <ul role="list">
+                            {{ related }}
+                                <li><a href="{{ url }}">
+                                    {{ if image }}{{ partial:builder/components/image :imagePath="image" props_width="600" props_height="375" class="w-full" }}{{ else }}{{ partial:builder/components/placeholder_image collection="nyheder" props_width="600" props_height="375" class="w-full" }}{{ /if }}
+                                    <span class="detail-meta">{{ date | iso_format('D MMMM YYYY') }}</span>
+                                    <h3 class="text-300">{{ title }}</h3>
+                                </a></li>
+                            {{ /related }}
+                        </ul>
+                    </aside>
+                {{ /if }}
+            {{ /collection:nyheder }}
+        {{ /if }}
+    {{ /if }}
+</article>
+
+{{ page_sections }}
+    {{ _class = type | replace('/', '-') | replace('_', '-') }}
+    {{ if anchor }}<div id="{{ anchor | slugify }}" class="[ section-anchor ]" aria-hidden="true"></div>{{ /if }}
+    {{ partial src="partials/page_sections/{ type }" id="{{ id }}" :class="_class" :_class="_class" }}
+{{ /page_sections }}
+
+{{ partial:builder/components/detail_styles }}

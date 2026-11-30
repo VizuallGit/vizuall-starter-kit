@@ -1,0 +1,15 @@
+{{# Tidspunkt for et event: læser start_date / end_date (og all_day) fra entryen. #}}
+{{ if start_date }}
+    {{ _same = ! end_date || (start_date | format('Y-m-d')) == (end_date | format('Y-m-d')) }}
+    {{ _time = show_time !== false && ! all_day }}
+    {{ if card_style == 'badge' }}
+        <p class="[ card-datebadge ]" {{ visual_edit }}>
+            <span class="d">{{ start_date | format('j') }}</span>
+            <span class="m">{{ start_date | iso_format('MMM YYYY') }}</span>
+        </p>
+    {{ else }}
+        <p class="[ card-daterange ] text-sm" {{ visual_edit }}>
+            <time datetime="{{ start_date | format('c') }}">{{ start_date | iso_format('D MMMM YYYY') }}{{ if _time }} kl. {{ start_date | format('H:i') }}{{ /if }}</time>{{ if end_date }}{{ if _same }}{{ if _time }}–{{ end_date | format('H:i') }}{{ /if }}{{ else }} – <time datetime="{{ end_date | format('c') }}">{{ end_date | iso_format('D MMMM YYYY') }}{{ if _time }} kl. {{ end_date | format('H:i') }}{{ /if }}</time>{{ /if }}{{ /if }}
+        </p>
+    {{ /if }}
+{{ /if }}

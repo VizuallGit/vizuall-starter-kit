@@ -1,0 +1,16 @@
+{{#
+    Pladsholderbillede ("Billede kommer") til indlæg uden billede.
+    Kald: {{ partial:builder/components/placeholder_image :collection="_collection" props_width="900" :aspect="..." class="..." }}
+    collection: medarbejdere | events | nyheder | andet (= generelt).
+    Billederne vælges i globalen Visninger → Pladsholderbilleder; ellers bruges
+    filerne i public/assets/placeholders/. Slås fra med placeholders_on.
+#}}
+{{ if visninger:placeholders_on !== false }}
+    {{ _ph = switch(
+        (collection == 'medarbejdere') => (visninger:placeholder_employee:url ?? '/assets/placeholders/billede-kommer-medarbejder.jpg'),
+        (collection == 'events') => (visninger:placeholder_event:url ?? '/assets/placeholders/billede-kommer-event.jpg'),
+        (collection == 'nyheder') => (visninger:placeholder_news:url ?? '/assets/placeholders/billede-kommer-nyhed.jpg'),
+        () => (visninger:placeholder_general:url ?? '/assets/placeholders/billede-kommer-generelt.jpg')
+    ) }}
+    {{ partial:builder/components/image :imagePath="_ph" :props_width="props_width ?: 900" :props_height="props_height ?: 600" :aspect="aspect" :class="class" blur_load="false" }}
+{{ /if }}

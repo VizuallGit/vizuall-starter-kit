@@ -1,0 +1,19 @@
+{{#
+    Ét kort for en entry fra en hvilken som helst samling. Kortet er sektionens
+    kortblokke (card_blocks), oppefra og ned; hver blok henter sit felt fra entryen
+    med {{ sve_prop prop="card_source" }} og falder tilbage på blokkens egen
+    tekst/billede. Arver løkkens scope — `look` kommer fra sektionen.
+    Med et preset (preset ≠ custom) tegnes partials/card_presets/{preset} i stedet.
+#}}
+<li class="[ entry-card ] group is-{{ look ?? 'plain' }}" data-filter="{{ _filter }}" data-search="{{ _search | entities }}">
+    {{ if preset && preset != 'custom' }}
+        {{# Preset: fast kort for typen. pf = de valgte felter som ",image,email,". #}}
+        {{ partial src="builder/card_presets/{preset}" :pf="pf" }}
+    {{ else }}
+        {{# Billedblokke først, resten i .card-body – så listelayoutet kan stille billede og tekst side om side. #}}
+        {{ card_blocks }}{{ if type == 'image' }}{{ partial src="builder/card_blocks/{type}" }}{{ /if }}{{ /card_blocks }}
+        <div class="[ card-body ]">
+            {{ card_blocks }}{{ if type != 'image' }}{{ partial src="builder/card_blocks/{type}" }}{{ /if }}{{ /card_blocks }}
+        </div>
+    {{ /if }}
+</li>

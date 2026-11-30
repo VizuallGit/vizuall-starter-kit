@@ -1,0 +1,7 @@
+{{# Kategorier: termer fra et taksonomi-felt (fx afdelinger). #}}
+{{ _terms = {sve_prop:field prop='card_source' fallback=''} }}
+{{ if _terms }}
+    <p class="[ card-terms ] is-{{ card_style ?? 'eyebrow' }} {{ card_style == 'eyebrow' ? 'eyebrow' : (card_style == 'text' ? 'text-sm opacity-70' : '') }}" {{ visual_edit }}>
+        {{ _terms }}<span>{{ title }}</span>{{ unless last }}{{ if card_style != 'chips' }}<span aria-hidden="true"> · </span>{{ /if }}{{ /unless }}{{ /_terms }}
+    </p>
+{{ /if }}

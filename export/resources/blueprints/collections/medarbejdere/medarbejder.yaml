@@ -1,0 +1,163 @@
+title: Medarbejder
+tabs:
+  sections:
+    display: Ekstra sektioner
+    sections:
+    - fields:
+      - import: page_sections
+  main:
+    display: Profil
+    sections:
+    - display: Person
+      fields:
+      - handle: title
+        field:
+          type: hidden
+          display: Titel
+      - handle: first_name
+        field:
+          type: text
+          display: Fornavn
+          width: 50
+          validate:
+          - required
+      - handle: last_name
+        field:
+          type: text
+          display: Efternavn
+          width: 50
+      - handle: image
+        field:
+          type: assets
+          display: Portræt
+          container: assets
+          max_files: 1
+          instructions: Helst 4:5 eller 1:1.
+      - handle: job_title
+        field:
+          type: text
+          display: Stilling
+          width: 50
+      - handle: teaser
+        field:
+          type: text
+          display: Kort intro
+          instructions: Én linje til oversigten, fx "Hjælper med budgetter og regnskab".
+          width: 50
+      - handle: afdelinger
+        field:
+          type: terms
+          display: Afdeling
+          taxonomies:
+          - afdelinger
+          mode: select
+          create: true
+          width: 50
+      - handle: funktioner
+        field:
+          type: terms
+          display: Funktion
+          taxonomies:
+          - funktioner
+          mode: select
+          create: true
+          width: 50
+    - display: Kontakt
+      fields:
+      - handle: email
+        field:
+          type: text
+          display: E-mail
+          input_type: email
+          width: 33
+      - handle: phone_direct
+        field:
+          type: text
+          display: Direkte nr.
+          input_type: tel
+          width: 33
+      - handle: phone_mobile
+        field:
+          type: text
+          display: Mobil
+          input_type: tel
+          width: 33
+      - handle: socials
+        field:
+          type: grid
+          display: Sociale medier
+          mode: table
+          add_row: Tilføj profil
+          fields:
+          - handle: platform
+            field:
+              type: select
+              display: Platform
+              options:
+                linkedin: LinkedIn
+                facebook: Facebook
+                instagram: Instagram
+                x: X
+                youtube: YouTube
+                tiktok: TikTok
+                web: Hjemmeside
+              default: linkedin
+              width: 33
+          - handle: url
+            field:
+              type: text
+              display: Link
+              width: 66
+    - display: Om
+      fields:
+      - handle: bio
+        field:
+          type: bard
+          display: Profiltekst
+          buttons:
+          - h2
+          - h3
+          - bold
+          - italic
+          - unorderedlist
+          - orderedlist
+          - quote
+          - anchor
+          - image
+          - removeformat
+          container: assets
+          remove_empty_nodes: false
+          save_html: false
+      - handle: responsibilities
+        field:
+          type: list
+          display: Ansvarsområder
+          instructions: Valgfri punktliste på profilen.
+      - handle: languages
+        field:
+          type: text
+          display: Sprog
+          instructions: Fx "Dansk, engelsk, tysk".
+          width: 50
+      - handle: hide_in_lists
+        field:
+          type: toggle
+          display: Skjul i oversigter
+          instructions: Profilen findes stadig, men vises ikke i lister.
+          width: 50
+  sidebar:
+    display: Sidebar
+    sections:
+    - fields:
+      - handle: slug
+        field:
+          type: slug
+          display: Slug
+          localizable: true
+          validate: max:200
+  seo:
+    display: SEO
+    sections:
+    - fields:
+      - import: meta
+        prefix: meta_

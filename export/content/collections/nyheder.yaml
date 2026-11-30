@@ -1,0 +1,18 @@
+title: Nyheder
+icon: lucide:newspaper
+template: nyheder/show
+layout: layout
+route: '/nyheder/{slug}'
+date: true
+sort_dir: desc
+default_status: published
+revisions: true
+date_behavior:
+  past: public
+  future: private
+taxonomies:
+- nyhedskategorier
+preview_targets:
+- label: Entry
+  url: '{permalink}'
+  refresh: false

@@ -1,0 +1,31 @@
+{{# Billede: entryens assets-felt (card_source), ellers blokkens eget (card_image).
+    Format "Original" (auto) bevarer billedets forhold; "Hele billedet" (contain)
+    er til logoer og kan få en fast højde. #}}
+{{ _ratio = card_ratio ?? '16/9' }}
+{{ _fit = card_fit ?? 'cover' }}
+{{ _h = switch((card_height == 'sm') => '2.5rem', (card_height == 'md') => '4rem', (card_height == 'lg') => '5.5rem', () => 'auto') }}
+{{# sve_prop:field giver feltets navn; sve_prop giver værdien (tom, hvis entryen mangler billedet). #}}
+{{ _val = card_source ? {sve_prop prop="card_source" fallback=""} : '' }}
+{{# Værdien (URL'en) sendes videre – ikke feltnavnet, som components/image ellers sender til Glide som "/image". #}}
+{{ _img = _val ?: card_image }}
+{{ _ph = ! _img && card_source && _fit != 'contain' && card_placeholder !== false }}
+{{ if _ph }}
+    <div class="[ card-media is-placeholder ] overflow-clip{{ if card_round }} rounded-full{{ /if }}" style="aspect-ratio: {{ _ratio == 'auto' ? '4/3' : _ratio }}" {{ visual_edit }}>
+        {{ partial:builder/components/placeholder_image :collection="_collection" props_width="900" :aspect="_ratio == 'auto' ? null : _ratio" class="w-full h-full object-cover" }}
+    </div>
+{{ elseif _img }}
+    {{ if _fit == 'contain' }}
+        <div class="[ card-media is-logo ] flex items-center" style="block-size: {{ _h == 'auto' ? 'auto' : _h }}; min-block-size: {{ _h }};" {{ visual_edit }}>
+            {{ _url = _val ?: (card_image:url ?? card_image) }}
+            {{ if _url | ends_with('.svg') }}
+                <img src="{{ _url }}" alt="{{ title }}" loading="lazy" style="block-size: {{ _h == 'auto' ? 'auto' : '100%' }}; max-block-size: 100%; inline-size: auto; max-inline-size: 100%; object-fit: contain;">
+            {{ else }}
+                <img src="{{ glide :src="_url" width="600" fit="max" }}" alt="{{ title }}" loading="lazy" style="block-size: {{ _h == 'auto' ? 'auto' : '100%' }}; max-block-size: 100%; inline-size: auto; max-inline-size: 100%; object-fit: contain;">
+            {{ /if }}
+        </div>
+    {{ else }}
+        <div class="[ card-media ] overflow-clip{{ if card_round }} rounded-full{{ /if }}" style="aspect-ratio: {{ _ratio == 'auto' ? 'auto' : _ratio }}" {{ visual_edit }}>
+            {{ partial:builder/components/image :imagePath="_img" props_width="900" :aspect="_ratio == 'auto' ? null : _ratio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" }}
+        </div>
+    {{ /if }}
+{{ /if }}

@@ -1,0 +1,72 @@
+title: 'Sektionskatalog'
+# Viser alle eller udvalgte sektionstyper med deres standardindhold og navn.
+# Partial: views/partials/page_sections/section_catalog.antlers.html
+fields:
+  -
+    handle: content_tab
+    field: common.content_tab
+    config:
+      display: 'Indhold'
+  -
+    handle: content_block
+    field: builder.content_block.content_block
+    config:
+      display: Intro
+      default:
+        -
+          type: title
+          title: Sektioner
+          title_style: eyebrow
+          enabled: true
+        -
+          type: headline
+          headline:
+            -
+              type: text
+              text: Sektionskatalog
+          tag: h1
+          enabled: true
+        -
+          type: richtext
+          richtext:
+            -
+              type: paragraph
+              content:
+                -
+                  type: text
+                  text: 'Alle sektioner vist med deres standardindhold. Navnet i hjørnet er det, du finder sektionen under i Patterns.'
+          enabled: true
+  -
+    handle: mode
+    field:
+      type: button_group
+      display: Vis
+      options:
+        all: 'Alle sektioner'
+        groups: 'Udvalgte kategorier'
+        types: 'Udvalgte sektioner'
+      default: all
+  -
+    handle: groups
+    field:
+      type: dictionary
+      dictionary: section_groups
+      display: Kategorier
+      instructions: 'Kategorierne fra Patterns, fx "Content".'
+      if:
+        mode: 'equals groups'
+  -
+    handle: types
+    field:
+      type: dictionary
+      dictionary: section_types
+      display: Sektioner
+      instructions: 'Vises i den valgte rækkefølge.'
+      if:
+        mode: 'equals types'
+  -
+    handle: show_labels
+    field:
+      type: toggle
+      display: 'Vis sektionsnavne'
+      default: true

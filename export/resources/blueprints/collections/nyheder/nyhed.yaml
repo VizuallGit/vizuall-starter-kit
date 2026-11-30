@@ -1,0 +1,128 @@
+title: Nyhed
+tabs:
+  sections:
+    display: Ekstra sektioner
+    sections:
+    - fields:
+      - import: page_sections
+  main:
+    display: Indhold
+    sections:
+    - fields:
+      - handle: title
+        field:
+          type: text
+          display: Overskrift
+          required: true
+          validate:
+          - required
+      - handle: teaser
+        field:
+          type: textarea
+          display: Indledning
+          instructions: Manchet — vises i oversigten og øverst i nyheden.
+      - handle: image
+        field:
+          type: assets
+          display: Billede
+          container: assets
+          max_files: 1
+          width: 66
+      - handle: image_caption
+        field:
+          type: text
+          display: Billedtekst / foto
+          width: 33
+      - handle: body
+        field:
+          type: bard
+          display: Hovedtekst
+          buttons:
+          - h2
+          - h3
+          - bold
+          - italic
+          - unorderedlist
+          - orderedlist
+          - quote
+          - anchor
+          - image
+          - removeformat
+          container: assets
+          remove_empty_nodes: false
+          save_html: false
+      - handle: files
+        field:
+          type: grid
+          display: Filer til download
+          instructions: Fx pressebilleder, PDF eller program.
+          mode: stacked
+          add_row: Tilføj fil
+          fields:
+          - handle: file
+            field:
+              type: assets
+              display: Fil
+              container: assets
+              max_files: 1
+              width: 50
+          - handle: label
+            field:
+              type: text
+              display: Linktekst
+              instructions: Tom = filnavnet.
+              width: 50
+      - handle: external_link
+        field:
+          type: link
+          display: Ekstern kilde
+          instructions: Valgfri — fx artikel i lokalavisen.
+  sidebar:
+    display: Sidebar
+    sections:
+    - fields:
+      - handle: slug
+        field:
+          type: slug
+          display: Slug
+          localizable: true
+          validate: max:200
+      - handle: date
+        field:
+          type: date
+          display: Publiceringsdato og -tid
+          time_enabled: true
+          required: true
+          instructions: En fremtidig dato udgiver nyheden automatisk på tidspunktet.
+      - handle: nyhedskategorier
+        field:
+          type: terms
+          display: Kategori
+          taxonomies:
+          - nyhedskategorier
+          mode: select
+          create: true
+      - handle: author
+        field:
+          type: entries
+          display: Forfatter (medarbejder)
+          collections:
+          - medarbejdere
+          max_items: 1
+          mode: select
+      - handle: author_name
+        field:
+          type: text
+          display: Forfatter (fritekst)
+          instructions: Bruges hvis forfatteren ikke er medarbejder.
+      - handle: featured
+        field:
+          type: toggle
+          display: Fremhævet
+          instructions: Kan bruges til at vise nyheden øverst / stort.
+  seo:
+    display: SEO
+    sections:
+    - fields:
+      - import: meta
+        prefix: meta_

@@ -1,0 +1,42 @@
+{{#
+    Nyhedskort (preset "Nyheder" i Oversigt fra samling).
+    pf = de valgte felter (",image,date,…"). Dato: news_date_style (long | short | badge).
+#}}
+{{ _ratio = news_image_ratio:value ?: '16/9' }}
+{{ _ds = news_date_style:value ?: 'long' }}
+{{ if pf | contains(',image,') }}
+    <div class="[ card-media ] overflow-clip" style="aspect-ratio: {{ _ratio }}">
+        {{ if image }}
+            {{ partial:builder/components/image :imagePath="image" props_width="900" :aspect="_ratio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" }}
+        {{ else }}
+            {{ partial:builder/components/placeholder_image collection="nyheder" props_width="900" :aspect="_ratio" class="w-full h-full object-cover" }}
+        {{ /if }}
+    </div>
+{{ /if }}
+<div class="[ card-body ]">
+    {{ _show_date = pf | contains(',date,') }}
+    {{ _show_time = pf | contains(',time,') }}
+    {{ _show_cat = pf | contains(',nyhedskategorier,') }}
+    {{ if _show_date && _ds == 'badge' && _date }}
+        <p class="[ card-datebadge ]"><span class="d">{{ _date | format('j') }}</span><span class="m">{{ _date | iso_format('MMM YYYY') }}</span></p>
+    {{ /if }}
+    <p class="[ card-meta ] text-sm">
+        {{ if _show_cat && nyhedskategorier }}<span class="[ card-label ] is-eyebrow">{{ nyhedskategorier }}{{ title }}{{ unless last }} · {{ /unless }}{{ /nyhedskategorier }}</span>{{ /if }}
+        {{ if _date }}
+            {{ if _show_date && _ds == 'short' }}<time class="opacity-70" datetime="{{ _date | format('c') }}">{{ _date | format('d.m.Y') }}{{ if _show_time }}, {{ 'kl.' | trans }} {{ _date | format('H:i') }}{{ /if }}</time>
+            {{ elseif _show_date && _ds == 'long' }}<time class="opacity-70" datetime="{{ _date | format('c') }}">{{ _date | iso_format('D MMMM YYYY') }}{{ if _show_time }}, {{ 'kl.' | trans }} {{ _date | format('H:i') }}{{ /if }}</time>
+            {{ elseif _show_time }}<time class="opacity-70" datetime="{{ _date | format('c') }}">kl. {{ _date | format('H:i') }}</time>{{ /if }}
+        {{ /if }}
+    </p>
+    <h3 class="[ card-title ] text-400 leading-tight">{{ title }}</h3>
+    {{ if (pf | contains(',teaser,')) && teaser }}
+        <div class="[ card-text ] text-sm opacity-70">{{ teaser }}</div>
+    {{ /if }}
+    {{ if pf | contains(',author,') }}
+        {{ if author }}{{ author }}<p class="[ card-author ] text-sm opacity-70">Af {{ title }}{{ if job_title }}, {{ job_title }}{{ /if }}</p>{{ /author }}
+        {{ elseif author_name }}<p class="[ card-author ] text-sm opacity-70">Af {{ author_name }}</p>{{ /if }}
+    {{ /if }}
+    {{ if (pf | contains(',link,')) && url }}
+        <a class="[ card-link ] is-arrow {{ live_preview ? '' : 'link-parent' }}" href="{{ url }}">{{ news_link_label ?: ('Læs nyheden' | trans) }}</a>
+    {{ /if }}
+</div>

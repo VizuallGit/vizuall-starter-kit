@@ -1,0 +1,37 @@
+{{# Fælles styles for detaljesiderne (medarbejder, nyhed, event). Kun tokens — ingen sitefarver. #}}
+{{ style_push }}
+<style>
+    .detail { padding-block: var(--size-800) var(--size-1000); }
+    .detail .eyebrow { color: var(--eyebrow-color, var(--color-primary)); opacity: 1; }
+    .detail-back { display: inline-block; margin-block-end: var(--size-600); font-size: var(--size-xs); color: inherit; opacity: .7; text-decoration: none; }
+    .detail-back:hover { opacity: 1; text-decoration: underline; }
+    .detail-narrow { max-inline-size: 46rem; margin-inline: auto; }
+    .detail-lead { font-size: var(--size-400); line-height: 1.45; opacity: .9; }
+    .detail-meta { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: var(--size-xs); opacity: .75; }
+    .detail-hero { margin-block: var(--size-600); }
+    .detail-hero figcaption { margin-block-start: .5rem; font-size: var(--size-xxs); opacity: .6; }
+    .detail-body { font-size: var(--size-200); line-height: 1.65; }
+    .detail-body :is(h2, h3) { margin-block-start: 1.6em; }
+    .detail-body img { max-inline-size: 100%; block-size: auto; }
+    .detail-body blockquote { margin: 1.5em 0; padding-inline-start: 1.2em; border-inline-start: 3px solid var(--color-primary); font-size: var(--size-300); }
+    .detail-body ul { padding-inline-start: 1.2em; }
+    .dp-list, .detail-files { list-style: none; padding: 0; margin: 0; }
+    .dp-list li { display: flex; gap: .8rem; align-items: baseline; padding-block: .5rem; border-block-end: 1px solid color-mix(in srgb, currentColor 10%, transparent); }
+    .dp-list li::before { content: ""; flex: none; inline-size: .45rem; block-size: .45rem; background: var(--color-primary); transform: rotate(45deg); }
+    .detail-files li a { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); color: inherit; text-decoration: none; }
+    .detail-files li + li { margin-block-start: .5rem; }
+    .detail-files li a:hover { border-color: var(--color-primary); }
+    .detail-files small { opacity: .6; text-transform: uppercase; }
+    .detail-share { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: var(--size-xs); }
+    .detail-share a, .detail-share button { display: inline-flex; padding: .45rem .8rem; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: none; }
+    .detail-related { margin-block-start: var(--size-900); padding-block-start: var(--size-700); border-block-start: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+    .detail-related ul { list-style: none; padding: 0; margin: var(--size-400) 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--size-400); }
+    .detail-related a { display: flex; flex-direction: column; gap: .5rem; color: inherit; text-decoration: none; }
+    .detail-related a:hover h3 { text-decoration: underline; }
+    .detail-related img { aspect-ratio: 16 / 10; object-fit: cover; inline-size: 100%; }
+    .detail-facts { display: grid; gap: .8rem; padding: var(--size-500); border: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+    .detail-facts dt { font-size: var(--size-xxs); opacity: .6; }
+    .detail-facts dd { margin: 0; font-weight: 500; }
+    .detail-status { display: inline-block; padding: .25rem .6rem; font-size: var(--size-xxs); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; background: var(--color-primary); color: var(--color-cream, #fff); }
+</style>
+{{ /style_push }}

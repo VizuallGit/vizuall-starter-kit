@@ -1,0 +1,39 @@
+{{# Media-blok. Billedets Glide-størrelse følger det valgte format
+    (aspect_ratio), så et portræt ikke beskæres til et kvadrat først.
+    Ekstra (blocks/media.yaml → "Størrelse og ramme"): max_width, align,
+    frame_line (+ frame_color), tilt og caption. CSS i custom-classes.css (.media-box). #}}
+{{ _ar = aspect_ratio ?: 'aspect-1/1' }}
+{{ _w = switch(
+    (_ar == 'aspect-4/3') => 1200,
+    (_ar == 'aspect-16/9') => 1400,
+    (_ar == 'aspect-3/4') => 900,
+    (_ar == 'aspect-4/5') => 960,
+    (_ar == 'original') => 1200,
+    () => 1000
+) }}
+{{ _h = switch(
+    (_ar == 'aspect-4/3') => 900,
+    (_ar == 'aspect-16/9') => 788,
+    (_ar == 'aspect-3/4') => 1200,
+    (_ar == 'aspect-4/5') => 1200,
+    (_ar == 'original' && media:width) => ((1200 * media:height / media:width) | round),
+    () => 1000
+) }}
+{{ _mw = max_width ?: 'none' }}
+{{ _extras = frame_line || tilt || (show_caption && caption) || _mw != 'none' }}
+
+{{ if ! media }}
+    <figure class="[ media ] {{ _ar }}" {{ visual_edit }}>{{ partial:builder/components/placeholder_image :props_width="_w" :props_height="_h" class="w-full h-full object-cover" }}</figure>
+{{ elseif media | ends_with('.mp4') }}
+{{ elseif _extras }}
+    <div class="[ media-box ]{{ if frame_line }} has-frame{{ /if }}{{ if tilt }} is-tilted{{ /if }}" data-align="{{ align ?: 'start' }}" style="--media-max: {{ _mw == 'none' ? '100%' : _mw }};{{ if frame_color }} --frame-color: {{ frame_color }};{{ /if }}" {{ visual_edit }}>
+        <figure class="[ media ] {{ _ar }}">
+            {{ partial:builder/components/image :imagePath="media" :props_width="_w" :props_height="_h" class="w-full h-full object-cover" }}
+        </figure>
+        {{ if show_caption && caption }}<p class="[ media-caption ]">{{ caption | nl2br }}</p>{{ /if }}
+    </div>
+{{ else }}
+    <figure class="[ media ] {{ aspect_ratio }}" {{ visual_edit }}>
+        {{ partial:builder/components/image :imagePath="media" :props_width="_w" :props_height="_h" class="w-full h-full object-cover" }}
+    </figure>
+{{ endif }}

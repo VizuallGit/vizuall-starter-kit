@@ -1,0 +1,228 @@
+{{# Menu-anker: sektionen skriver selv sit anker. #}}
+{{ if anchor }}<div id="{{ anchor | slugify }}" class="[ section-anchor ]" aria-hidden="true"></div>{{ /if }}
+{{ partial:builder/base_styles }}
+{{# Hero brand. Fieldset: resources/fieldsets/hero/brand.yaml
+    Billedet går ud til sidens kant i sin side; farveblokken ligger over
+    billedets nederste hjørne mod tekstspalten. #}}
+{{ _right = media_position == 'right' }}
+<section id="id-{{ id }}" class="[ {{ _class }} ] wrapper relative{{ if _right }} is-media-right{{ /if }}{{ if cta_style != 'button' }} is-cta-text{{ /if }}{{ if show_dash !== false }} has-dash{{ /if }}"{{ unless text_color }} data-auto-contrast{{ /unless }} {{ visual_edit outline_inside="true" section_orderable="true" }}>
+    <div class="[ inner ]">
+        <div class="[ h-media ]">
+            <div class="[ art ]" {{ visual_edit field="media" inline_edit="true" }}>
+                {{ if media }}
+                    {{ glide :src="media" width="1600" fit="max" format="webp" quality="78" }}
+                        <img src="{{ url }}" width="{{ width }}" height="{{ height }}" alt="{{ media:alt }}" fetchpriority="high" loading="eager">
+                    {{ /glide }}
+                {{ else }}
+                    {{ partial:builder/components/placeholder_image class="w-full h-full object-cover" }}
+                {{ /if }}
+            </div>
+            {{ if panel_text }}
+                <div class="[ panel ]" {{ visual_edit field="panel_text" inline_edit="true" }}>{{ panel_text | nl2br }}</div>
+            {{ /if }}
+        </div>
+
+        <div class="[ h-content ]" {{ visual_edit field="content_block" outline_inside="true" insertable="true" }}>
+            {{ if logo }}
+                <div class="[ h-logo ]" {{ visual_edit field="logo" inline_edit="true" }}>
+                    {{ if (logo | ends_with('.svg')) }}
+                        {{ svg :src="logo" class="w-full h-auto" }}
+                    {{ else }}
+                        {{ glide :src="logo" width="1200" fit="max" }}
+                            <img src="{{ url }}" width="{{ width }}" height="{{ height }}" alt="{{ site_settings:site_name ?? 'Logo' }}">
+                        {{ /glide }}
+                    {{ /if }}
+                </div>
+            {{ /if }}
+            {{ content_block }}
+                {{ partial src="builder/blocks/{type}" :blocks_cfg='[
+                    "headline" => ["tag" => "h1", "size" => "text-600"],
+                    "richtext" => ["placeholder" => "Short text about what you offer."],
+                ]' }}
+            {{ /content_block }}
+        </div>
+    </div>
+</section>
+
+{{ style_push }}
+<style>
+    #id-{{ id }} {
+        --color-bg: {{ bg_color ?? 'var(--color-white)' }};
+        {{ if text_color }}--color-text: {{ text_color }};{{ /if }}
+        --panel-bg: {{ panel_bg ?? 'var(--tertiary)' }};
+        --panel-text: {{ panel_text_color ?? 'var(--secondary)' }};
+        --accent: {{ accent_color ?? 'var(--primary)' }};
+        --logo-w: {{ logo_width ?? '26rem' }};
+
+        {{ partial:cms_styles/spacing_sides_css :padding="padding.laptop.padding" }}
+    }
+
+    @media (width < 64em) {
+        #id-{{ id }} {
+            {{ partial:cms_styles/spacing_sides_css :padding="padding.tablet.padding" }}
+        }
+    }
+
+    @media (width < 48em) {
+        #id-{{ id }} {
+            {{ partial:cms_styles/spacing_sides_css :padding="padding.mobile.padding" }}
+        }
+    }
+
+    {{# Teksten som tekstlink med pil. Id + klasse, så den slår knappens egen #id-farve. #}}
+    #id-{{ id }}.is-cta-text .h-content .btn {
+        background-color: transparent;
+        color: currentColor;
+        box-shadow: none;
+        padding-inline: 0;
+    }
+
+    @scope(.{{ _class }}) {
+        :scope {
+            background-color: var(--color-bg);
+            color: var(--color-text, inherit);
+            overflow-x: clip;
+        }
+
+        .inner {
+            display: grid;
+            grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+            gap: clamp(2rem, 6vw, 6rem);
+            align-items: center;
+        }
+
+        .h-media {
+            position: relative;
+            padding-block-end: 3.5rem;
+            {{# Ud til sidens kant: wrapperens padding + gutter. #}}
+            margin-inline-start: calc(-1 * (max(var(--container-padding), 0px) + var(--gutter)));
+        }
+
+        .art img {
+            display: block;
+            inline-size: 100%;
+            block-size: auto;
+        }
+
+        .panel {
+            position: absolute;
+            inset-inline-end: clamp(1rem, 4vw, 4rem);
+            inset-block-end: 0;
+            inline-size: min(15rem, 62%);
+            padding: 1.6rem 1.6rem 1.8rem;
+            background-color: var(--panel-bg);
+            color: var(--panel-text);
+            font-size: var(--size-xs);
+            font-weight: 500;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            line-height: 1.9;
+        }
+
+        .h-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .h-content > * + * {
+            margin-block-start: var(--flow-space, 1.4rem);
+        }
+
+        .h-logo {
+            inline-size: min(var(--logo-w), 90%);
+        }
+
+        .h-logo img {
+            inline-size: 100%;
+            block-size: auto;
+        }
+
+        .h-logo + * {
+            margin-block-start: clamp(2.2rem, 4vw, 3.2rem);
+        }
+
+        .h-content :is(h1, h2) {
+            max-inline-size: 18ch;
+            text-wrap: balance;
+        }
+
+        .h-content p {
+            max-inline-size: 44ch;
+        }
+
+        .h-content > :has(> .btn) {
+            justify-content: center;
+            margin-block-start: 2.4rem;
+        }
+
+        {{# Kort streg i accentfarven over knappen (has-dash). #}}
+        :scope.has-dash .h-content > :has(> .btn)::before {
+            content: "";
+            flex-basis: 100%;
+            block-size: 2px;
+            margin-block-end: 1.4rem;
+            background: linear-gradient(var(--accent), var(--accent)) center / 2.5rem 2px no-repeat;
+        }
+
+        :scope.is-cta-text .btn::after {
+            content: "";
+            inline-size: 1.4em;
+            block-size: .7em;
+            margin-inline-start: .4em;
+            background-color: currentColor;
+            -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath d='M0 5h20M16 1l4 4-4 4' fill='none' stroke='black' stroke-width='1.2'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath d='M0 5h20M16 1l4 4-4 4' fill='none' stroke='black' stroke-width='1.2'/%3E%3C/svg%3E") center / contain no-repeat;
+            transition: transform .2s ease;
+        }
+
+        :scope.is-cta-text .btn:hover::after {
+            transform: translateX(.3em);
+        }
+
+        :scope.is-media-right .inner {
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        }
+
+        :scope.is-media-right .h-media {
+            order: 2;
+            margin-inline-start: 0;
+            margin-inline-end: calc(-1 * (max(var(--container-padding), 0px) + var(--gutter)));
+        }
+
+        :scope.is-media-right .panel {
+            inset-inline-end: auto;
+            inset-inline-start: clamp(1rem, 4vw, 4rem);
+        }
+
+        @media (width < 64em) {
+            .inner {
+                grid-template-columns: 1fr;
+            }
+
+            :scope.is-media-right .inner {
+                grid-template-columns: 1fr;
+            }
+
+            .h-content {
+                order: -1;
+            }
+        }
+
+        @media (width < 48em) {
+            .h-media,
+            :scope.is-media-right .h-media {
+                margin-inline: calc(-1 * var(--gutter));
+            }
+
+            .panel,
+            :scope.is-media-right .panel {
+                inset-inline: auto var(--gutter);
+                inline-size: min(13rem, 60%);
+                padding: 1.2rem 1.3rem;
+            }
+        }
+    }
+</style>
+{{ /style_push }}

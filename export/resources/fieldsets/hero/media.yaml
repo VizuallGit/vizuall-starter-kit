@@ -1,0 +1,566 @@
+title: 'Hero med billede og ikoner'
+fields:
+  - handle: content_tab
+    field: common.content_tab
+    config:
+      display: 'Indhold'
+  - handle: blocks
+    field:
+      collapse: true
+      type: replicator
+      display: 'Blokke'
+      unique_sets:
+        - content
+        - list
+      default:
+        - type: content
+          enabled: true
+          content_block:
+            - type: title
+              title: Overtitel
+              title_style: eyebrow
+              enabled: true
+              flow_space: flow-space-auto
+            - type: headline
+              headline:
+                - type: text
+                  text: Overskrift
+              tag: h1
+              enabled: true
+            - type: richtext
+              richtext:
+                - type: paragraph
+                  content:
+                    - type: text
+                      text: 'En kort introduktion til emnet. Teksten er dummyindhold og erstattes med det rigtige indhold, når siden bygges.'
+              enabled: true
+            - type: links
+              enabled: true
+              links:
+                - type: link
+                  text: 'Kontakt os'
+                  url: '#'
+                  outline: false
+                  icon_placement: right
+                  enabled: true
+                  _visual_id: b76767d2-f732-4365-a926-3fddfaa84b6a
+                - type: link
+                  text: 'Se vores ydelser'
+                  url: '#'
+                  outline: true
+                  icon_placement: right
+                  enabled: true
+                  _visual_id: dcd145e3-31d3-4563-8a87-68eab76d9669
+          _visual_id: ffd2cb02-a770-4f0c-9da7-57867959af97
+        - type: list
+          enabled: true
+          list:
+            - type: item
+              enabled: true
+              blocks:
+                - type: icon
+                  enabled: true
+                  icon: ant-design:plus-circle-outlined
+                  size:
+                    laptop:
+                      size: md
+                  border_radius:
+                    unit: px
+                    rows:
+                      - corners:
+                          - top-left
+                        value: 0
+                        custom: false
+                  _visual_id: 1040047a-5ba1-4291-8938-223014e75d08
+                - type: title
+                  title: 'Erfarne medarbejdere'
+                  enabled: true
+                  font_size:
+                    laptop:
+                      font_size: text-300
+                  _visual_id: 6fd6312c-037f-4a13-bcf2-6167760f9df7
+              flex_direction:
+                laptop:
+                  flex_direction: flex-row
+              align_items:
+                laptop:
+                  align_items: center
+              _visual_id: 524070f3-340c-41ab-bb47-6bf6c0e632f0
+            - type: item
+              enabled: true
+              blocks:
+                - type: icon
+                  enabled: true
+                  icon: ant-design:plus-circle-outlined
+                  size:
+                    laptop:
+                      size: md
+                  border_radius:
+                    unit: px
+                    rows:
+                      - corners:
+                          - top-left
+                        value: 0
+                        custom: false
+                  _visual_id: a2aa8577-d6cf-45ea-944f-bda2dd6bb7a0
+                - type: title
+                  title: 'Kvalitet i hvert led'
+                  enabled: true
+                  font_size:
+                    laptop:
+                      font_size: text-300
+                  _visual_id: d340c5fe-2670-47bd-91ea-32582f0e079f
+              flex_direction:
+                laptop:
+                  flex_direction: flex-row
+              align_items:
+                laptop:
+                  align_items: center
+              _visual_id: 2a7a4232-ac6e-4a00-9d9b-cbdd4556f1b7
+            - type: item
+              enabled: true
+              blocks:
+                - type: icon
+                  enabled: true
+                  icon: ant-design:plus-circle-outlined
+                  size:
+                    laptop:
+                      size: md
+                  border_radius:
+                    unit: px
+                    rows:
+                      - corners:
+                          - top-left
+                        value: 0
+                        custom: false
+                  _visual_id: ba3d270d-7334-47ec-8d4d-99d560959109
+                - type: title
+                  title: 'Hurtig levering'
+                  enabled: true
+                  font_size:
+                    laptop:
+                      font_size: text-300
+                  _visual_id: 38920afc-ed2c-4e99-b207-71e0ead63831
+              flex_direction:
+                laptop:
+                  flex_direction: flex-row
+              align_items:
+                laptop:
+                  align_items: center
+              _visual_id: 8eab95ae-3e91-4f2d-9507-1800772b5a60
+          bg_color: var(--gray-400)
+          bg_opacity:
+            laptop:
+              bg_opacity: 50%
+          padding:
+            laptop:
+              padding:
+                - sides:
+                    - top
+                    - bottom
+                  value: 6
+                  custom: false
+          gap:
+            laptop:
+              gap:
+                - axes:
+                    - y
+                    - x
+                  value: 0
+                  custom: false
+          _visual_id: 13694a41-e819-4ffe-b223-9fa827de39f5
+      max_sets: 2
+      sets:
+        block:
+          display: 'Blok'
+          sets:
+            content:
+              display: 'Indhold'
+              icon: text-formatting-image-bottom
+              fields:
+                - handle: content_block
+                  field: builder.content_block.content_block
+                  config:
+                    sets:
+                      items:
+                        display: 'Punkter'
+                        instructions:
+                        icon:
+                        sets:
+                          title:
+                            display: 'Title (overtitel)'
+                            icon: text
+                            fields:
+                              - handle: title
+                                field:
+                                  type: text
+                                  display: 'Titel'
+                              - handle: flow_space
+                                field: common.flow_space
+                                config:
+                                  display: 'Mellemrum'
+                          headline:
+                            display: 'Overskrift'
+                            instructions:
+                            icon: fieldtype-text
+                            image:
+                            hide:
+                            fields:
+                              - import: blocks.headline
+                          richtext:
+                            display: 'Brødtekst'
+                            instructions:
+                            icon: fieldtype-bard
+                            image:
+                            hide:
+                            fields:
+                              - import: blocks.richtext
+                          links:
+                            display: 'Links'
+                            instructions:
+                            icon: 'lucide:square-stack'
+                            image:
+                            hide:
+                            fields:
+                              - import: links
+            list:
+              display: 'Liste'
+              icon: add-list
+              fields:
+                - handle: content_tab
+                  field: common.content_tab
+                  config:
+                    display: 'Indhold'
+                - handle: list
+                  field:
+                    type: replicator
+                    display: 'Liste'
+                    collapse: true
+                    default:
+                      - type: item
+                      - type: item
+                      - type: item
+                    max_sets: 4
+                    sets:
+                      item:
+                        display: 'Punkt'
+                        sets:
+                          item:
+                            display: 'Punkt'
+                            icon: add-item
+                            fields:
+                              - handle: content_tab
+                                field: common.content_tab
+                                config:
+                                  display: 'Indhold'
+                              - handle: blocks
+                                field:
+                                  type: replicator
+                                  display: 'Blokke'
+                                  collapse: true
+                                  button_label: 'Add block'
+                                  unique_sets:
+                                    - icon
+                                    - title
+                                    - text
+                                  default:
+                                    - type: icon
+                                    - type: title
+                                  sets:
+                                    block:
+                                      display: block
+                                      sets:
+                                        icon:
+                                          display: 'Ikon'
+                                          icon: edit-design-compare-ab-testing
+                                          fields:
+                                            - import: blocks.icon
+                                            - handle: border_radius_tab
+                                              field:
+                                                style: accordion
+                                                type: tab
+                                                display: 'Hjørneradius'
+                                                tab_icon: 'mdi:border-radius'
+                                            - handle: border_radius
+                                              field:
+                                                step: 10
+                                                type: border_radius
+                                                display: 'Hjørneradius'
+                                                hide_display: true
+                                                sve_sync_siblings: true
+                                        title:
+                                          display: 'Titel'
+                                          icon: text-formatting-layer-style
+                                          fields:
+                                            - handle: title
+                                              field:
+                                                type: text
+                                                display: 'Titel'
+                                                default: 'Indtast din titel her …'
+                                            - handle: font_size
+                                              field: common.font_size
+                                              config:
+                                                default: text-300
+                                                sve_responsive: true
+                                                sve_sync_siblings: true
+                                        text:
+                                          display: 'Tekst'
+                                          icon: fieldtype-text
+                                          fields:
+                                            - handle: text
+                                              field:
+                                                buttons:
+                                                  - bold
+                                                  - italic
+                                                  - removeformat
+                                                  - anchor
+                                                  - color
+                                                container: assets
+                                                remove_empty_nodes: false
+                                                type: bard
+                                                display: 'Tekst'
+                                                default:
+                                                  - type: paragraph
+                                                    content:
+                                                      - type: text
+                                                        text: 'Indtast din tekst her …'
+                              - handle: style_tab
+                                field: common.style_tab
+                                config:
+                                  display: 'Stil'
+                              - handle: flex_direction_tab
+                                field:
+                                  style: accordion
+                                  tab_icon: 'fa7-solid:arrows-up-down-left-right'
+                                  type: tab
+                                  display: 'Retning'
+                              - handle: flex_direction
+                                field:
+                                  options:
+                                    - id: 4gadgOp8GlejDEYDKYFI7
+                                      key: flex-row
+                                      iconify: 'fa6-solid:arrows-left-right'
+                                    - id: 3448le1o2-O2SKWk4AbP4
+                                      key: flex-col
+                                      iconify: 'boxicons:move-vertical-filled'
+                                  type: icon_button_group
+                                  display: 'Retning'
+                                  hide_display: true
+                                  default: flex-row
+                                  sve_responsive: true
+                                  sve_sync_siblings: true
+                              - handle: flex_wrap
+                                field:
+                                  options:
+                                    - key: wrap
+                                      label: Wrap
+                                      iconify: 'mdi:wrap'
+                                  clearable: true
+                                  type: icon_button_group
+                                  display: 'Ombrydning'
+                                  sve_sync_siblings: true
+                                  if:
+                                    flex_direction: 'equals flex-row'
+                              - handle: align_items
+                                field:
+                                  options:
+                                    - key: start
+                                      value: Start
+                                    - key: center
+                                      value: Center
+                                    - key: end
+                                      value: End
+                                  default: center
+                                  type: button_group
+                                  display: 'Lodret justering'
+                                  sve_responsive: true
+                                  sve_sync_siblings: true
+                                  if:
+                                    flex_direction: 'equals flex-row'
+                              - handle: justify_content
+                                field:
+                                  options:
+                                    - key: start
+                                      value: Start
+                                    - key: center
+                                      value: Center
+                                    - key: end
+                                      value: End
+                                  default: center
+                                  type: button_group
+                                  display: 'Vandret justering'
+                                  sve_responsive: true
+                                  sve_sync_siblings: true
+                                  if:
+                                    flex_direction: 'equals flex-col'
+                - handle: style_tab
+                  field: common.style_tab
+                  config:
+                    display: 'Stil'
+                - handle: colors_tab
+                  field: common.colors_tab
+                  config:
+                    display: 'Farver'
+                - handle: bg_color
+                  field:
+                    type: theme_color_picker
+                    display: 'Baggrundsfarve'
+                    width: 50
+                    default: var(--gray-400)
+                - handle: bg_opacity
+                  field: common.opacity
+                  config:
+                    display: 'Baggrundens gennemsigtighed'
+                    width: 50
+                    sve_responsive: true
+                - handle: spacing_tab
+                  field: common.spacing_tab
+                  config:
+                    display: 'Afstand'
+                - handle: padding
+                  field:
+                    max: 10
+                    step: 2
+                    sve_responsive: true
+                    type: spacing
+                    display: 'Indre afstand'
+                    default:
+                      - sides:
+                          - top
+                          - bottom
+                        value: 6
+                        custom: false
+                - handle: gap
+                  field:
+                    max: 10
+                    step: 2
+                    sve_responsive: true
+                    type: gap
+                    display: 'Mellemrum'
+                - handle: media_tab
+                  field:
+                    style: accordion
+                    tab_icon: 'pajamas:media'
+                    type: tab
+                    display: 'Medie'
+                - handle: background_opacity
+                  field:
+                    type: grid
+                    display: 'Baggrundens gennemsigtighed'
+                - handle: position
+                  field:
+                    options:
+                      - id: zPh42Z8RPc09FRyRj__JN
+                        key: v
+                        label: Vertical
+                        icon_source: iconify
+                        iconify: 'solar:flip-vertical-bold'
+                      - id: NxWfy2jB_6tHjIGhUnDs4
+                        key: h
+                        label: Horizontal
+                        icon_source: iconify
+                        iconify: 'solar:flip-horizontal-bold'
+                    type: icon_button_group
+                    display: 'Placering'
+  - handle: media
+    field:
+      container: assets
+      max_files: 1
+      type: assets
+      display: 'Medie'
+      default: dummy/moede.jpg
+  - handle: style_tab
+    field: common.style_tab
+    config:
+      display: 'Stil'
+  - handle: colors_tab
+    field: common.colors_tab
+    config:
+      display: 'Farver'
+  - handle: bg_color
+    field:
+      type: theme_color_picker
+      display: 'Baggrundsfarve'
+      default: var(--gray-300)
+  - handle: content_width_tab
+    field:
+      type: tab
+      style: accordion
+      display: 'Tekstbredde'
+      tab_icon: 'fluent:auto-fit-width-20-filled'
+  - handle: content_max_width
+    field:
+      type: button_group
+      display: 'Maks. tekstbredde'
+      instructions: 'Hvor bred tekstspalten må blive. Smal = overskriften brydes over flere linjer og holder sig fri af billedet.'
+      options:
+        - key: none
+          value: Fri
+        - key: 32rem
+          value: Smal
+        - key: 40rem
+          value: Mellem
+        - key: 52rem
+          value: Bred
+      default: none
+      hide_display: true
+  - handle: spacing_tab
+    field: common.spacing_tab
+    config:
+      display: 'Afstand'
+  - handle: padding
+    field: common.section_spacing
+    config:
+      display: 'Indre afstand'
+      default:
+        laptop:
+          padding:
+            - sides:
+                - top
+                - bottom
+              value: 9
+              custom: false
+      sve_responsive: true
+  - handle: media_settings_tab
+    field:
+      style: accordion
+      tab_icon: 'codicon:settings'
+      type: tab
+      display: 'Medieindstillinger'
+  - handle: media_width
+    field:
+      type: width
+      display: 'Mediebredde'
+      sve_responsive: true
+  - handle: position
+    field:
+      options:
+        - id: nXruYZBOryEg58AM-fnew
+          key: h
+          label: Horizontal
+          icon_source: iconify
+          iconify: 'solar:flip-horizontal-bold'
+        - id: xlYyml1xtSZfzc3xl_75x
+          key: v
+          label: Vertical
+          icon_source: iconify
+          iconify: 'solar:flip-vertical-bold'
+      type: icon_button_group
+      display: 'Placering'
+      sve_responsive: true
+  - handle: background_opacity
+    field:
+      add_row: 'Add opacity'
+      max_rows: 3
+      min_rows: 1
+      type: grid
+      display: 'Baggrundens gennemsigtighed'
+      sve_responsive: true
+      fields:
+        - handle: opacity
+          field: common.opacity
+      default:
+        laptop:
+          background_opacity:
+            - opacity: 50%
+  - import: builder.section_anchor

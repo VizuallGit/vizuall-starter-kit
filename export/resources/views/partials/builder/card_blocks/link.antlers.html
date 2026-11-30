@@ -1,0 +1,10 @@
+{{#
+    Link: entryens egen side eller et link-felt. "Hele kortet er klikbart" lægger
+    link-parent på linket (kortet får et usynligt klikfelt) — ikke i Live Preview,
+    hvor hver blok skal kunne klikkes.
+#}}
+{{ _href = card_source ? {sve_prop prop="card_source" fallback=""} : '' }}
+{{ if _href }}
+    {{ _look = card_style ?? 'arrow' }}
+    <a class="[ card-link ] is-{{ _look }} {{ (card_whole !== false && ! live_preview) ? 'link-parent' : '' }} {{ _look == 'button' ? 'btn bg-(--color-button-one) text-(--color-button-one-text)' : '' }} {{ _look == 'link' ? 'underline' : '' }}" href="{{ _href }}" {{ visual_edit }}>{{ card_text or ('Læs mere' | trans) }}</a>
+{{ /if }}

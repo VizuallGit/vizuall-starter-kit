@@ -1,0 +1,117 @@
+{{#
+    Ét event (collection: events). Felter styres i globalen "Visninger" → Events.
+    Tidspunkt: start_date / end_date (+ all_day). "Tilføj til kalender" giver en
+    .ics-fil (data-URL) og et Google Kalender-link.
+#}}
+{{ partial:builder/base_styles }}
+{{ _raw = visninger:event_fields | pluck('value') | join(',') }}
+{{ _f = _raw ? (',' + _raw + ',') : ',image,teaser,when,location,price,organizer,capacity,event_status,ticket,eventkategorier,contact,files,calendar,related,' }}
+{{ _same = ! end_date || (start_date | format('Y-m-d')) == (end_date | format('Y-m-d')) }}
+{{ _past = (end_date ?: start_date) && ((end_date ?: start_date) | is_past) }}
+{{ _st = event_status:value ?? event_status }}
+<article class="[ detail detail-event ] wrapper">
+    {{ if visninger:event_back }}<a class="[ detail-back ]" href="{{ visninger:event_back }}">← {{ visninger:event_back_label ?: ('Alle arrangementer' | trans) }}</a>{{ /if }}
+    <div class="[ de-grid ]">
+        <div class="[ de-main ] flow-y">
+            {{ if eventkategorier && (_f | contains(',eventkategorier,')) }}<p class="eyebrow" {{ visual_edit field="eventkategorier" }}>{{ eventkategorier }}{{ title }}{{ unless last }} · {{ /unless }}{{ /eventkategorier }}</p>{{ /if }}
+            <h1 class="text-700" {{ visual_edit field="title" inline_edit="true" }}>{{ title }}</h1>
+            {{ if (_f | contains(',event_status,')) && _st && _st != 'planned' }}<p><span class="[ detail-status ]">{{ event_status:label }}</span></p>{{ /if }}
+            {{ if _past }}<p><span class="[ detail-status ]">{{ 'Afholdt' | trans }}</span></p>{{ /if }}
+            {{ if (teaser || live_preview) && (_f | contains(',teaser,')) }}<p class="[ detail-lead ]" {{ visual_edit field="teaser" inline_edit="true" placeholder="Kort beskrivelse af arrangementet" }}>{{ teaser }}</p>{{ /if }}
+            {{ if _f | contains(',image,') }}
+                {{ if image }}
+                    <figure class="[ detail-hero ]" {{ visual_edit field="image" }}>{{ partial:builder/components/image :imagePath="image" props_width="1400" props_height="840" class="w-full h-auto" loading="eager" blur_load="false" }}</figure>
+                {{ elseif visninger:placeholders_on !== false }}
+                    <figure class="[ detail-hero ]" {{ visual_edit field="image" }}>{{ partial:builder/components/placeholder_image collection="events" props_width="1400" props_height="840" class="w-full h-auto" }}</figure>
+                {{ /if }}
+            {{ /if }}
+            {{ if body || live_preview }}<div class="[ detail-body ] flow-y" {{ visual_edit field="body" }}>{{ body }}</div>{{ /if }}
+            {{ if files && (_f | contains(',files,')) }}
+                <p class="eyebrow">{{ 'Filer' | trans }}</p>
+                <ul class="[ detail-files ]" role="list" {{ visual_edit field="files" }}>
+                    {{ files }}{{ if file }}{{ file }}<li><a href="{{ url }}" download>{{ label ?: basename }} <small>{{ extension }} · {{ size }}</small></a></li>{{ /file }}{{ /if }}{{ /files }}
+                </ul>
+            {{ /if }}
+        </div>
+
+        <aside class="[ de-side ] flow-y">
+            <dl class="[ detail-facts ]">
+                {{ if start_date && (_f | contains(',when,')) }}
+                    <div {{ visual_edit field="start_date" }}><dt>{{ 'Hvornår' | trans }}</dt><dd>
+                        {{ start_date | iso_format('dddd D MMMM YYYY') }}{{ unless all_day }}, {{ 'kl.' | trans }} {{ start_date | format('H:i') }}{{ /unless }}
+                        {{ if end_date }}{{ if _same }}{{ unless all_day }}–{{ end_date | format('H:i') }}{{ /unless }}{{ else }}<br>{{ 'til' | trans }} {{ end_date | iso_format('dddd D MMMM YYYY') }}{{ unless all_day }}, {{ 'kl.' | trans }} {{ end_date | format('H:i') }}{{ /unless }}{{ /if }}{{ /if }}
+                    </dd></div>
+                {{ /if }}
+                {{ if (location || address || live_preview) && (_f | contains(',location,')) }}<div {{ visual_edit field="location" }}><dt>{{ 'Hvor' | trans }}</dt><dd>{{ location }}{{ if location && address }}<br>{{ /if }}{{ if address }}<a href="https://www.google.com/maps/search/?api=1&query={{ address | urlencode }}" target="_blank" rel="noopener">{{ address }}</a>{{ /if }}</dd></div>{{ /if }}
+                {{ if (price || live_preview) && (_f | contains(',price,')) }}<div {{ visual_edit field="price" }}><dt>{{ 'Pris' | trans }}</dt><dd>{{ price }}</dd></div>{{ /if }}
+                {{ if (organizer || live_preview) && (_f | contains(',organizer,')) }}<div {{ visual_edit field="organizer" }}><dt>{{ 'Arrangør' | trans }}</dt><dd>{{ organizer }}</dd></div>{{ /if }}
+                {{ if (capacity || live_preview) && (_f | contains(',capacity,')) }}<div {{ visual_edit field="capacity" }}><dt>{{ 'Pladser' | trans }}</dt><dd>{{ capacity }}</dd></div>{{ /if }}
+                {{ if signup_deadline && (_f | contains(',ticket,')) }}<div {{ visual_edit field="signup_deadline" }}><dt>{{ 'Tilmeldingsfrist' | trans }}</dt><dd>{{ signup_deadline | iso_format('D MMMM YYYY') }}, {{ 'kl.' | trans }} {{ signup_deadline | format('H:i') }}</dd></div>{{ /if }}
+                {{ if contact && (_f | contains(',contact,')) }}{{ contact }}<div {{ visual_edit field="contact" }}><dt>{{ 'Kontakt' | trans }}</dt><dd><a href="{{ url }}">{{ title }}</a>{{ if email }}<br><a href="mailto:{{ email }}">{{ email }}</a>{{ /if }}{{ if phone_direct }}<br>{{ phone_direct }}{{ /if }}</dd></div>{{ /contact }}{{ /if }}
+            </dl>
+
+            {{ if ticket_url && (_f | contains(',ticket,')) && ! _past && _st != 'cancelled' && _st != 'soldout' }}
+                <p><a class="btn bg-(--color-button-one) text-(--color-button-one-text)" href="{{ ticket_url }}" target="_blank" rel="noopener" {{ visual_edit field="ticket_url" }}>{{ ticket_label ?: ('Tilmeld dig' | trans) }}</a></p>
+            {{ /if }}
+
+            {{ if start_date && (_f | contains(',calendar,')) && ! _past }}
+                {{ _end = end_date ?: start_date }}
+                {{ _dates = (start_date | format('Ymd')) + 'T' + (start_date | format('His')) + '/' + (_end | format('Ymd')) + 'T' + (_end | format('His')) }}
+                <div class="[ detail-share ]">
+                    <button type="button" data-ics data-uid="{{ id }}" data-title="{{ title | entities }}" data-loc="{{ (address ?: location ?: '') | entities }}" data-url="{{ permalink }}"
+                        data-start="{{ start_date | format('Ymd') }}T{{ start_date | format('His') }}" data-end="{{ _end | format('Ymd') }}T{{ _end | format('His') }}" data-file="{{ slug }}.ics">{{ 'Føj til kalender (.ics)' | trans }}</button>
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text={{ title | urlencode }}&dates={{ _dates }}&ctz=Europe/Copenhagen&location={{ (address ?: location ?: '') | urlencode }}" target="_blank" rel="noopener">{{ 'Google Kalender' | trans }}</a>
+                </div>
+            {{ /if }}
+        </aside>
+    </div>
+
+    {{ if _f | contains(',related,') }}
+        {{ entry_list collection="events" when="upcoming" sort="start_date:asc" :exclude="id" :limit="visninger:event_related_count ?: 3" }}
+            {{ if total > 0 }}
+                <aside class="[ detail-related ]">
+                    <h2 class="text-500">{{ 'Andre kommende arrangementer' | trans }}</h2>
+                    <ul role="list">
+                        {{ groups }}{{ items }}
+                            <li><a href="{{ url }}">
+                                {{ if image }}{{ partial:builder/components/image :imagePath="image" props_width="600" props_height="375" class="w-full" }}{{ else }}{{ partial:builder/components/placeholder_image collection="events" props_width="600" props_height="375" class="w-full" }}{{ /if }}
+                                <span class="detail-meta">{{ start_date | iso_format('D MMMM YYYY') }}</span>
+                                <h3 class="text-300">{{ title }}</h3>
+                            </a></li>
+                        {{ /items }}{{ /groups }}
+                    </ul>
+                </aside>
+            {{ /if }}
+        {{ /entry_list }}
+    {{ /if }}
+</article>
+
+{{ page_sections }}
+    {{ _class = type | replace('/', '-') | replace('_', '-') }}
+    {{ if anchor }}<div id="{{ anchor | slugify }}" class="[ section-anchor ]" aria-hidden="true"></div>{{ /if }}
+    {{ partial src="partials/page_sections/{ type }" id="{{ id }}" :class="_class" :_class="_class" }}
+{{ /page_sections }}
+
+{{ partial:builder/components/detail_styles }}
+{{ script_push }}
+<script>
+document.querySelectorAll('[data-ics]').forEach(btn => btn.addEventListener('click', () => {
+  const d = btn.dataset, esc = s => (s || '').replace(/[,;\\]/g, m => '\\' + m);
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//vizuall//events//DA', 'BEGIN:VEVENT',
+    'UID:' + d.uid, 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
+    'DTSTART;TZID=Europe/Copenhagen:' + d.start, 'DTEND;TZID=Europe/Copenhagen:' + d.end,
+    'SUMMARY:' + esc(d.title), 'LOCATION:' + esc(d.loc), 'URL:' + d.url, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  a.download = d.file; a.click();
+}));
+</script>
+{{ /script_push }}
+{{ style_push }}
+<style>
+    .de-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--size-900); align-items: start; }
+    .de-side { position: sticky; top: calc(var(--site-head-height, 5rem) + 1rem); }
+    .de-side a { color: inherit; }
+    @media (width < 64em) { .de-grid { grid-template-columns: 1fr; gap: var(--size-600); } .de-side { position: static; } }
+</style>
+{{ /style_push }}

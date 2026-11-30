@@ -1,0 +1,265 @@
+title: 'Galleri'
+# Billedgalleri med fem visninger (masonry, rækker, gitter, mosaik, karrusel),
+# billeder fra et udvalg eller en hel mappe, valgfri filterfaner (én pr. gruppe),
+# "Vis flere", billedtekster, scroll-animation og stor visning (lightbox).
+# Bygget på galleriet fra detnykastet.dk. Billeder: app/Tags/GalleryImages.php
+# Partial: views/partials/page_sections/gallery/style_2.antlers.html
+fields:
+  - handle: content_tab
+    field: common.content_tab
+    config:
+      display: 'Indhold'
+  - handle: content_block
+    field: builder.content_block.content_block
+    config:
+      display: Overskrift
+      default:
+        - type: title
+          title: Galleri
+          title_style: eyebrow
+          enabled: true
+          flow_space: flow-space-auto
+        - type: headline
+          headline:
+            - type: text
+              text: 'Billeder fra hverdagen'
+          tag: h2
+          enabled: true
+          flow_space: flow-space-auto
+  - handle: groups
+    field:
+      type: replicator
+      display: Billedgrupper
+      instructions: 'Én gruppe = én filterfane. Med kun én gruppe vises ingen faner.'
+      collapse: true
+      button_label: 'Tilføj gruppe'
+      default:
+        - type: group
+          enabled: true
+          source: select
+          images:
+            - dummy/moede.jpg
+            - dummy/produktion-medarbejdere.jpg
+            - dummy/samarbejde.jpg
+            - dummy/lager.jpg
+            - dummy/event-workshop.jpg
+            - dummy/kontor-indretning.jpg
+      sets:
+        groups:
+          display: Grupper
+          sets:
+            group:
+              display: Gruppe
+              icon: 'lucide:images'
+              fields:
+                - handle: label
+                  field:
+                    type: text
+                    display: 'Navn på fanen'
+                    instructions: 'Fx "Julefrokost". Tom = ingen fane.'
+                - handle: source
+                  field:
+                    type: button_group
+                    display: Billeder
+                    default: select
+                    options:
+                      select: 'Vælg billeder'
+                      folder: 'Alle billeder i en mappe'
+                - handle: images
+                  field:
+                    type: assets
+                    container: assets
+                    mode: grid
+                    display: 'Vælg billeder'
+                    if:
+                      source: 'equals select'
+                - handle: folder
+                  field:
+                    type: dictionary
+                    dictionary: asset_folders
+                    max_items: 1
+                    display: Mappe
+                    instructions: 'Alle billeder i mappen (ikke undermapper). Nye billeder kommer automatisk med.'
+                    if:
+                      source: 'equals folder'
+  - handle: show_all_tab
+    field:
+      type: text
+      display: 'Tekst på "alle"-fanen'
+      default: 'Alle'
+      width: 50
+  - handle: style_tab
+    field: common.style_tab
+    config:
+      display: 'Stil'
+  - handle: layout_tab
+    field:
+      type: tab
+      display: Layout
+      style: accordion
+      tab_icon: 'material-symbols:view-quilt-outline'
+  - handle: heading_layout
+    field:
+      type: button_group
+      display: 'Overskrift og faner'
+      options:
+        split: 'Faner til højre'
+        stacked: 'Faner under'
+      default: split
+  - handle: layout
+    field:
+      type: select
+      display: Visning
+      default: masonry
+      options:
+        masonry: 'Masonry – billeder i fuld højde, som en mur'
+        justified: 'Rækker – lige høje rækker, formatet bevares'
+        grid: 'Gitter – ens felter'
+        mosaic: 'Mosaik – store og små felter'
+        carousel: 'Karrusel – swipe vandret'
+  - handle: columns
+    field:
+      type: button_group
+      display: 'Kolonner (desktop)'
+      default: '3'
+      width: 50
+      options: ['2', '3', '4', '5', '6']
+      unless:
+        layout: 'contains_any justified, carousel'
+  - handle: columns_mobile
+    field:
+      type: button_group
+      display: 'Kolonner (mobil)'
+      default: '2'
+      width: 50
+      options: ['1', '2']
+      unless:
+        layout: 'contains_any justified, carousel'
+  - handle: aspect
+    field:
+      type: button_group
+      display: 'Format'
+      default: landscape
+      width: 50
+      options:
+        square: '1:1'
+        landscape: '4:3'
+        wide: '3:2'
+        portrait: '3:4'
+      if:
+        layout: 'contains_any grid, mosaic'
+  - handle: row_height
+    field:
+      type: button_group
+      display: Rækkehøjde
+      default: medium
+      width: 50
+      options:
+        small: Lav
+        medium: Mellem
+        large: Høj
+      if:
+        layout: 'contains_any justified, carousel'
+  - handle: gap
+    field:
+      type: button_group
+      display: Afstand
+      default: medium
+      width: 50
+      options:
+        none: Ingen
+        small: Lille
+        medium: Mellem
+        large: Stor
+  - handle: sort
+    field:
+      type: select
+      display: Rækkefølge
+      default: default
+      width: 50
+      options:
+        default: 'Valgt rækkefølge / filnavn'
+        name: Filnavn
+        newest: 'Nyeste først'
+        oldest: 'Ældste først'
+        random: Tilfældig
+  - handle: initial_count
+    field:
+      type: integer
+      display: 'Vis først'
+      instructions: 'Antal billeder før "Vis flere" (kun på "alle"). 0 = vis alle.'
+      default: 0
+      width: 50
+      unless:
+        layout: 'equals carousel'
+  - handle: lightbox
+    field:
+      type: toggle
+      display: 'Åbn stort ved klik'
+      default: true
+      width: 33
+  - handle: captions
+    field:
+      type: toggle
+      display: 'Vis billedtekst'
+      instructions: 'Feltet Caption på billedet i Assets.'
+      default: false
+      width: 33
+  - handle: caption_use_alt
+    field:
+      type: toggle
+      display: 'Alt-tekst som billedtekst'
+      default: false
+      width: 33
+      if:
+        captions: 'equals true'
+  - handle: animate
+    field:
+      type: toggle
+      display: 'Animer ind ved scroll'
+      default: true
+      width: 33
+  - handle: farver
+    field:
+      type: tab
+      display: Farver
+      style: accordion
+      tab_icon: 'material-symbols:invert-colors-outline'
+  - handle: bg_color
+    field:
+      type: theme_color_picker
+      display: Baggrund
+  - handle: text_color
+    field:
+      type: theme_color_picker
+      display: Tekst
+  - handle: accent_color
+    field:
+      type: theme_color_picker
+      display: 'Overtitel og fokus'
+  - handle: tab_active_bg
+    field:
+      type: theme_color_picker
+      display: 'Aktiv fane – baggrund'
+  - handle: tab_active_text
+    field:
+      type: theme_color_picker
+      display: 'Aktiv fane – tekst'
+  - handle: spacing_tab
+    field: common.spacing_tab
+    config:
+      display: 'Afstand'
+  - handle: padding
+    field: common.section_spacing
+    config:
+      display: 'Indre afstand'
+      sve_responsive: true
+      default:
+        laptop:
+          padding:
+            - sides:
+                - top
+                - bottom
+              value: 9
+              custom: false
+  - import: builder.section_anchor

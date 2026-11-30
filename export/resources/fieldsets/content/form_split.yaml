@@ -1,0 +1,130 @@
+title: 'Formular med tekst'
+# Tekst i venstre spalte, formular i højre. Felterne styles efter sektionens
+# farver (felt-baggrund og -kant), så formularen også fungerer på mørk baggrund.
+# Partial: views/partials/page_sections/form_section/split.antlers.html
+fields:
+  - handle: content_tab
+    field: common.content_tab
+    config:
+      display: 'Indhold'
+  - handle: side
+    field:
+      type: button_group
+      display: 'Ved siden af formularen'
+      options:
+        text: Tekst
+        image: Billede
+      default: text
+  - handle: media
+    field:
+      type: assets
+      container: assets
+      max_files: 1
+      mode: list
+      display: Billede
+      if:
+        side: equals image
+  - handle: caption
+    field:
+      type: text
+      display: Billedtekst
+      instructions: 'Valgfri. Vises under billedet.'
+      if:
+        side: equals image
+  - handle: image_ratio
+    field:
+      type: button_group
+      display: Billedformat
+      options:
+        auto: Original
+        '4/5': '4:5'
+        '1/1': '1:1'
+        '4/3': '4:3'
+      default: auto
+      if:
+        side: equals image
+  - handle: content_block
+    field: builder.content_block.content_block
+    config:
+      display: Tekst
+      instructions: 'Med billede vises teksten over formularen.'
+      default:
+        - type: title
+          title: 'Skriv til os'
+          title_style: eyebrow
+          enabled: true
+          flow_space: flow-space-auto
+        - type: headline
+          headline:
+            - type: text
+              text: 'Send os en besked'
+          tag: h2
+          enabled: true
+          flow_space: flow-space-auto
+        - type: richtext
+          richtext:
+            - type: paragraph
+              content:
+                - type: text
+                  text: 'Udfyld formularen, så vender vi tilbage hurtigst muligt.'
+          enabled: true
+          flow_space: flow-space-auto
+  - handle: form_picker
+    field:
+      type: form
+      max_items: 1
+      display: Formular
+      default: contact_form
+  - handle: button_text
+    field:
+      type: text
+      display: 'Tekst på knap'
+      default: 'Send'
+  - handle: success_text
+    field:
+      type: text
+      display: 'Tak-besked'
+      default: 'Tak! Vi vender tilbage hurtigst muligt.'
+  - handle: colors_tab
+    field: common.colors_tab
+    config:
+      display: Farver
+  - handle: bg_color
+    field:
+      type: theme_color_picker
+      display: Baggrund
+      default: var(--secondary-100)
+  - handle: text_color
+    field:
+      type: theme_color_picker
+      display: Tekst
+  - handle: field_bg
+    field:
+      type: theme_color_picker
+      display: 'Felternes baggrund'
+  - handle: field_border
+    field:
+      type: theme_color_picker
+      display: 'Felternes kant'
+  - handle: accent_color
+    field:
+      type: theme_color_picker
+      display: Overtitel
+  - handle: spacing_tab
+    field: common.spacing_tab
+    config:
+      display: 'Afstand'
+  - handle: padding
+    field: common.section_spacing
+    config:
+      display: 'Indre afstand'
+      sve_responsive: true
+      default:
+        laptop:
+          padding:
+            - sides:
+                - top
+                - bottom
+              value: 9
+              custom: false
+  - import: builder.section_anchor

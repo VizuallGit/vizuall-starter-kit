@@ -1,0 +1,104 @@
+{{# Menu-anker: sektionen skriver selv sit anker. #}}
+{{ if anchor }}<div id="{{ anchor | slugify }}" class="[ section-anchor ]" aria-hidden="true"></div>{{ /if }}
+{{ partial:builder/base_styles }}
+{{# Formular med tekst. Fieldset: resources/fieldsets/form_section/split.yaml #}}
+<section id="id-{{ id }}" class="[ {{ _class }} ] wrapper relative"{{ unless text_color }} data-auto-contrast{{ /unless }} {{ visual_edit outline_inside="true" section_orderable="true" }}>
+    <div class="[ cols ]">
+        {{ if side == 'image' }}
+            <figure class="[ side-media ]" {{ visual_edit field="media" outline_inside="true" }}>
+                {{ if media }}
+                    <div class="[ media-frame ]"{{ if image_ratio && image_ratio != 'auto' }} style="aspect-ratio: {{ image_ratio }}"{{ /if }}>
+                        {{ partial:builder/components/image :imagePath="media" props_width="1200" props_height="1200" class="w-full h-full object-cover" }}
+                    </div>
+                    {{ if caption }}<figcaption class="[ caption ]">{{ caption }}</figcaption>{{ /if }}
+                {{ else }}
+                    {{ partial:builder/components/placeholder_image }}
+                {{ /if }}
+            </figure>
+        {{ else }}
+        <div class="[ intro ] flow-y" {{ visual_edit field="content_block" outline_inside="true" insertable="true" }}>
+            {{ content_block }}
+                {{ partial src="builder/blocks/{type}" :blocks_cfg='[
+                    "headline" => ["tag" => "h2", "size" => "text-650", "flow_space" => "flow-space-400"],
+                ]' }}
+            {{ /content_block }}
+        </div>
+        {{ /if }}
+        <div class="[ form ] flow-y">
+            {{ if side == 'image' && content_block }}
+            <div class="[ intro form-intro ] flow-y" {{ visual_edit field="content_block" outline_inside="true" insertable="true" }}>
+            {{ content_block }}
+                {{ partial src="builder/blocks/{type}" :blocks_cfg='[
+                    "headline" => ["tag" => "h2", "size" => "text-650", "flow_space" => "flow-space-400"],
+                ]' }}
+            {{ /content_block }}
+        </div>
+            {{ /if }}
+            {{ if form_picker }}
+                {{ form:create :in="form_picker" class="[ cub-form ]" }}
+                    {{ if success }}<p class="[ ok ]" role="status">{{ success_text ?: ('Tak! Vi vender tilbage hurtigst muligt.' | trans) }}</p>{{ /if }}
+                    {{ if errors }}<ul class="[ errors ]" role="alert">{{ errors }}<li>{{ value }}</li>{{ /errors }}</ul>{{ /if }}
+                    {{ fields }}
+                        <label class="[ field ] w-{{ width ?: 100 }}">
+                            <span>{{ display }}{{ if validate | contains('required') }} *{{ /if }}</span>
+                            {{ field }}
+                        </label>
+                    {{ /fields }}
+                    <input type="text" name="adresse" class="hidden" tabindex="-1" autocomplete="off">
+                    <div class="w-100"><button class="btn bg-(--color-button-one) text-(--color-button-one-text)" type="submit">{{ button_text ?: ('Send' | trans) }}</button></div>
+                {{ /form:create }}
+            {{ elseif live_preview }}
+                <p class="opacity-60">{{ 'Vælg en formular i sektionens felter.' | trans }}</p>
+            {{ /if }}
+        </div>
+    </div>
+</section>
+
+{{ style_push }}
+<style>
+  #id-{{ id }} {
+    --color-bg: {{ bg_color ?? 'transparent' }};
+    --color-text: {{ text_color ?? 'inherit' }};
+    --field-bg: {{ field_bg ?? 'transparent' }};
+    --field-border: {{ field_border ?? 'color-mix(in srgb, currentColor 25%, transparent)' }};
+    {{ if accent_color }}--eyebrow-color: {{ accent_color }}; --eyebrow-opacity: 1;{{ /if }}
+
+    {{ partial:cms_styles/spacing_sides_css :padding="padding.laptop.padding" }}
+  }
+
+  @media (width < 64em) {
+    #id-{{ id }} {
+      {{ partial:cms_styles/spacing_sides_css :padding="padding.tablet.padding" }}
+    }
+  }
+
+  @media (width < 48em) {
+    #id-{{ id }} {
+      {{ partial:cms_styles/spacing_sides_css :padding="padding.mobile.padding" }}
+    }
+  }
+
+  @scope(.{{ _class }}) {
+    :scope { background-color: var(--color-bg); color: var(--color-text); }
+    .cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--size-700) var(--size-1000); }
+    .intro p:not(.eyebrow) { opacity: .8; max-inline-size: 40ch; }
+    .side-media { margin: 0; display: flex; flex-direction: column; gap: var(--size-200); }
+    .media-frame { overflow: hidden; }
+    .media-frame :is(img, picture) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+    .caption { font-size: var(--size-xxs); opacity: .7; }
+    .cub-form { display: flex; flex-wrap: wrap; gap: var(--size-400) var(--size-300); }
+    .field { display: flex; flex-direction: column; gap: .5rem; flex: 1 1 100%; font-size: var(--size-xxs); }
+    .field.w-50 { flex-basis: calc(50% - var(--size-300) / 2); }
+    .field span { opacity: .7; }
+    .field :is(input, textarea, select) { inline-size: 100%; font: inherit; font-size: var(--size-100); color: inherit; background: var(--field-bg); border: 1px solid var(--field-border); border-radius: 0; padding: .9rem 1rem; }
+    .field textarea { min-block-size: 8rem; resize: vertical; }
+    .field :is(input, textarea):focus { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+    .w-100 { flex-basis: 100%; }
+    .hidden { display: none; }
+    .ok { flex-basis: 100%; padding: 1rem; border: 1px solid currentColor; }
+    .errors { flex-basis: 100%; margin: 0; padding-inline-start: 1.2rem; }
+    @media (width < 64em) { .cols { grid-template-columns: 1fr; } }
+    @media (width < 48em) { .field.w-50 { flex-basis: 100%; } }
+  }
+</style>
+{{ /style_push }}

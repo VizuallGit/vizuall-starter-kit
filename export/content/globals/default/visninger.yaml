@@ -1,0 +1,50 @@
+employee_fields:
+- image
+- job_title
+- afdelinger
+- funktioner
+- email
+- phone_direct
+- phone_mobile
+- socials
+- bio
+- responsibilities
+- languages
+employee_back_label: Kontakt
+news_fields:
+- image
+- teaser
+- date
+- nyhedskategorier
+- author
+- files
+- external_link
+- related
+- share
+news_related_count: 3
+news_back_label: Alle nyheder
+event_fields:
+- image
+- teaser
+- when
+- location
+- price
+- organizer
+- capacity
+- event_status
+- ticket
+- eventkategorier
+- contact
+- files
+- calendar
+- related
+event_related_count: 3
+event_back_label: Alle events
+employee_back: ''
+news_back: /nyheder
+event_back: /events
+placeholders_on: true
+placeholder_employee: placeholders/billede-kommer-medarbejder.jpg
+placeholder_event: placeholders/billede-kommer-event.jpg
+placeholder_news: placeholders/billede-kommer-nyhed.jpg
+placeholder_general: placeholders/billede-kommer-generelt.jpg

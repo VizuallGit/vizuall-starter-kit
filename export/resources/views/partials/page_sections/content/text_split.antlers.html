@@ -1,0 +1,83 @@
+{{# Menu-anker: sektionen skriver selv sit anker. #}}
+{{ if anchor }}<div id="{{ anchor | slugify }}" class="[ section-anchor ]" aria-hidden="true"></div>{{ /if }}
+{{ partial:builder/base_styles }}
+{{# Tekst i to spalter + nøgletal. Fieldset: resources/fieldsets/content_section/split.yaml #}}
+{{ _ratio = columns_ratio ?: '1-1' }}
+<section id="id-{{ id }}" class="[ {{ _class }} ] wrapper relative ratio-{{ _ratio }} is-v-{{ v_align ?: 'start' }}{{ if side_muted !== false }} is-muted{{ /if }}"{{ unless text_color }} data-auto-contrast{{ /unless }} {{ visual_edit outline_inside="true" section_orderable="true" }}>
+    <div class="[ cols ]{{ unless side_block }} is-single{{ /unless }}">
+        <div class="[ main ] flow-y" {{ visual_edit field="content_block" outline_inside="true" insertable="true" }}>
+            {{ content_block }}
+                {{ partial src="builder/blocks/{type}" :blocks_cfg='[
+                    "headline" => ["tag" => "h2", "size" => "text-650", "flow_space" => "flow-space-400"],
+                ]' }}
+            {{ /content_block }}
+        </div>
+        {{ if side_block }}
+        <div class="[ side ] flow-y" {{ visual_edit field="side_block" outline_inside="true" insertable="true" }}>
+            {{ side_block }}
+                {{ partial src="builder/blocks/{type}" }}
+            {{ /side_block }}
+        </div>
+        {{ /if }}
+    </div>
+    {{ if stats }}
+        <dl class="[ stats ]" {{ visual_edit field="stats" insertable="true" outline_inside="true" }}>
+            {{ stats }}
+                <div class="[ stat ]" {{ visual_edit orderable="true" }}>
+                    <dt class="[ stat-value ]">{{ value }}</dt>
+                    <dd class="[ stat-label ]">{{ label }}</dd>
+                </div>
+            {{ /stats }}
+        </dl>
+    {{ /if }}
+</section>
+
+{{ style_push }}
+<style>
+  #id-{{ id }} {
+    --color-bg: {{ bg_color ?? 'transparent' }};
+    --color-text: {{ text_color ?? 'inherit' }};
+    --accent: {{ accent_color ?? 'var(--color-primary)' }};
+    --eyebrow-color: var(--accent);
+    --eyebrow-opacity: 1;
+
+    {{ partial:cms_styles/spacing_sides_css :padding="padding.laptop.padding" }}
+  }
+
+  @media (width < 64em) {
+    #id-{{ id }} {
+      {{ partial:cms_styles/spacing_sides_css :padding="padding.tablet.padding" }}
+    }
+  }
+
+  @media (width < 48em) {
+    #id-{{ id }} {
+      {{ partial:cms_styles/spacing_sides_css :padding="padding.mobile.padding" }}
+    }
+  }
+
+  @scope(.{{ _class }}) {
+    :scope { background-color: var(--color-bg); color: var(--color-text); }
+    .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--size-500) var(--size-1000); }
+    :scope.ratio-5-7 .cols { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    :scope.ratio-7-5 .cols { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .cols.is-single { grid-template-columns: minmax(0, 1fr); }
+    :scope.is-v-center .cols { align-items: center; }
+    :scope.is-v-end .cols { align-items: end; }
+    .main :is(h1, h2, h3) { text-wrap: balance; max-inline-size: 22ch; }
+    .side { font-size: var(--size-300); line-height: 1.55; }
+    .side p { opacity: .85; max-inline-size: 62ch; }
+    :scope.is-muted .side p:last-of-type:not(:first-of-type) { opacity: .6; }
+
+    .stats { margin: var(--size-900) 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--size-400); }
+    .stat { border-block-start: 1px solid color-mix(in srgb, currentColor 15%, transparent); padding-block-start: var(--size-500); }
+    .stat-value { font-size: var(--size-800); font-weight: 700; line-height: 1; letter-spacing: -.02em; color: var(--accent); }
+    .stat-label { margin: .5rem 0 0; font-size: var(--size-100); opacity: .7; }
+
+    @media (width < 64em) {
+      .cols, :scope:is(.ratio-5-7, .ratio-7-5) .cols { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  }
+</style>
+{{ /style_push }}

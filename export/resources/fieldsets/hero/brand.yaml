@@ -1,0 +1,156 @@
+title: 'Hero brand (billede + tekstpanel)'
+# Logo-hero: billede/illustration i den ene side (går ud til kanten), en farvet
+# tekstblok over billedets hjørne, og logo + payoff + tekst + knap i den anden.
+# Partial: views/partials/page_sections/hero/brand.antlers.html
+fields:
+  - handle: content_tab
+    field: common.content_tab
+    config:
+      display: 'Indhold'
+  - handle: logo
+    field:
+      container: assets
+      max_files: 1
+      type: assets
+      display: Logo
+      instructions: 'Vises øverst i tekstspalten. Tom = intet logo.'
+  - handle: content_block
+    field: builder.content_block.content_block
+    config:
+      display: Indhold
+      default:
+        - type: headline
+          headline:
+            - type: text
+              text: 'Overskrift i herosektionen'
+          tag: h1
+          enabled: true
+          flow_space: flow-space-auto
+        - type: richtext
+          richtext:
+            - type: paragraph
+              content:
+                - type: text
+                  text: 'En kort introduktion til emnet. Teksten er dummyindhold og erstattes med det rigtige indhold, når siden bygges.'
+          enabled: true
+          flow_space: flow-space-auto
+        - type: links
+          enabled: true
+          links:
+            - type: link
+              text: 'Læs mere'
+              url: '#'
+              outline: false
+              icon_placement: right
+              enabled: true
+              _visual_id: 91277d3c-c19f-4908-97e7-821137b6bf6c
+  - handle: media
+    field:
+      container: assets
+      max_files: 1
+      type: assets
+      display: Billede
+      instructions: 'Illustration eller foto. Vises i fuld bredde af spalten i sit eget format.'
+      default: dummy/samarbejde.jpg
+  - handle: panel_text
+    field:
+      type: textarea
+      display: 'Tekst i farveblok'
+      instructions: 'Kort tekst i blokken over billedets hjørne. Ny linje = linjeskift. Tom = ingen blok.'
+      default: 'Kort tekst i det farvede panel'
+  - handle: style_tab
+    field: common.style_tab
+    config:
+      display: 'Stil'
+  - handle: layout_tab
+    field:
+      type: tab
+      style: accordion
+      tab_icon: 'lucide:columns-2'
+      display: Layout
+  - handle: media_position
+    field:
+      type: button_group
+      display: 'Billedets placering'
+      options:
+        - key: left
+          value: Venstre
+        - key: right
+          value: Højre
+      default: left
+  - handle: cta_style
+    field:
+      type: button_group
+      display: Knapstil
+      options:
+        - key: button
+          value: Knap
+        - key: text
+          value: 'Tekstlink med pil'
+      default: text
+  - handle: show_dash
+    field:
+      type: toggle
+      display: 'Kort streg over knappen'
+      default: true
+  - handle: logo_width
+    field:
+      type: button_group
+      display: Logobredde
+      options:
+        - key: 18rem
+          value: S
+        - key: 26rem
+          value: M
+        - key: 34rem
+          value: L
+      default: 26rem
+  - handle: colors_tab
+    field: common.colors_tab
+    config:
+      display: 'Farver'
+  - handle: bg_color
+    field:
+      type: theme_color_picker
+      display: Baggrund
+      default: var(--color-white)
+  - handle: text_color
+    field:
+      type: theme_color_picker
+      display: Tekst
+  - handle: panel_bg
+    field:
+      type: theme_color_picker
+      display: 'Farveblok'
+      default: var(--tertiary)
+  - handle: panel_text_color
+    field:
+      type: theme_color_picker
+      display: 'Tekst i farveblok'
+      default: var(--white)
+  - handle: accent_color
+    field:
+      type: theme_color_picker
+      display: 'Accent (streg)'
+      default: var(--primary)
+  - handle: spacing_tab
+    field: common.spacing_tab
+    config:
+      display: 'Afstand'
+  - handle: padding
+    field: common.section_spacing
+    config:
+      display: 'Indre afstand'
+      default:
+        laptop:
+          padding:
+            - sides:
+                - top
+              value: 5
+              custom: false
+            - sides:
+                - bottom
+              value: 6
+              custom: false
+      sve_responsive: true
+  - import: builder.section_anchor

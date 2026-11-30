@@ -1,0 +1,141 @@
+{{# Menu-anker: sektionen skriver selv sit anker. #}}
+{{ if anchor }}<div id="{{ anchor | slugify }}" class="[ section-anchor ]" aria-hidden="true"></div>{{ /if }}
+{{ partial:builder/base_styles }}
+{{# Kort i gitter. Fieldset: resources/fieldsets/cards/grid.yaml #}}
+<section id="id-{{ id }}" class="[ {{ _class }} ] wrapper relative look-{{ card_look ?: 'box' }} marker-{{ marker ?: 'none' }} icon-{{ icon_position ?: 'top' }} icon-{{ icon_size ?: 'md' }} icon-style-{{ icon_style ?: 'plain' }}"{{ unless text_color }} data-auto-contrast{{ /unless }} {{ visual_edit outline_inside="true" section_orderable="true" }}>
+    {{ if content_block }}
+        <header class="[ head ] flow-y" {{ visual_edit field="content_block" outline_inside="true" insertable="true" }}>
+            {{ content_block }}
+                {{ partial src="builder/blocks/{type}" :blocks_cfg='[
+                    "headline" => ["tag" => "h2", "size" => "text-650", "flow_space" => "flow-space-400"],
+                ]' }}
+            {{ /content_block }}
+        </header>
+    {{ /if }}
+    <ul class="[ cards ]" role="list" {{ visual_edit field="cards" insertable="true" outline_inside="true" }}>
+        {{ cards }}
+            <li class="[ cg-card ]{{ if card_bg }} has-bg{{ /if }}" style="{{ if card_bg }}--card-bg: {{ card_bg }};{{ /if }}{{ if card_text }} --card-text: {{ card_text }};{{ /if }}" {{ visual_edit orderable="true" }}>
+                {{ if media }}
+                    <div class="[ card-media ]" {{ visual_edit field="media" inline_edit="true" }}>
+                        {{ partial:builder/components/image :imagePath="media" props_width="900" :aspect="media_ratio ?? '16/9'" class="w-full h-full object-cover" }}
+                    </div>
+                {{ /if }}
+                <div class="[ card-body ]{{ if icon }} has-icon{{ /if }}">
+                    {{ if icon }}
+                        <span class="[ card-icon ]" aria-hidden="true" {{ visual_edit field="icon" }}>{{ iconify:icon class="w-full h-full" }}</span>
+                    {{ /if }}
+                    <div class="[ card-content ] flow-y" {{ visual_edit field="content_block" outline_inside="true" insertable="true" }}>
+                        {{ content_block }}
+                            {{ partial src="builder/blocks/{type}" :blocks_cfg='[
+                                "headline" => ["tag" => "h3", "size" => "text-400", "flow_space" => "flow-space-300"],
+                            ]' }}
+                        {{ /content_block }}
+                    </div>
+                    {{ if panel_block }}
+                        <div class="[ card-panel ] flow-y" {{ visual_edit field="panel_block" outline_inside="true" insertable="true" }}>
+                            {{ panel_block }}
+                                {{ partial src="builder/blocks/{type}" :blocks_cfg='[
+                                    "headline" => ["tag" => "p", "size" => "text-400", "flow_space" => "flow-space-200"],
+                                ]' }}
+                            {{ /panel_block }}
+                        </div>
+                    {{ /if }}
+                    {{ if after_block }}
+                        <div class="[ card-after ] flow-y" {{ visual_edit field="after_block" outline_inside="true" insertable="true" }}>
+                            {{ after_block }}
+                                {{ partial src="builder/blocks/{type}" }}
+                            {{ /after_block }}
+                        </div>
+                    {{ /if }}
+                </div>
+            </li>
+        {{ /cards }}
+    </ul>
+</section>
+
+{{ style_push }}
+<style>
+  #id-{{ id }} {
+    --color-bg: {{ bg_color ?? 'transparent' }};
+    --color-text: {{ text_color ?? 'inherit' }};
+    --card-bg-default: {{ card_bg_default ?? 'color-mix(in srgb, currentColor 4%, transparent)' }};
+    --card-border: {{ card_border ?? 'color-mix(in srgb, currentColor 10%, transparent)' }};
+    --panel-bg: {{ panel_bg ?? 'color-mix(in srgb, black 25%, transparent)' }};
+    --accent: {{ accent_color ?? 'var(--color-primary)' }};
+    --icon-color: {{ icon_color ?? 'var(--accent)' }};
+    --icon-bg: {{ icon_bg ?? 'color-mix(in srgb, var(--accent) 12%, transparent)' }};
+    --eyebrow-color: var(--accent);
+    --eyebrow-opacity: 1;
+    --cols: {{ cols_laptop ?: 3 }};
+    --cols-t: {{ cols_tablet ?: 2 }};
+    --cols-m: {{ cols_mobile ?: 1 }};
+    --gap: {{ switch((list_gap == 'none') => '0px', (list_gap == 'sm') => 'var(--size-200)', (list_gap == 'lg') => 'var(--size-600)', () => 'var(--size-300)') }};
+    --card-pad: {{ switch((card_padding == 'sm') => 'var(--size-400)', (card_padding == 'lg') => 'clamp(1.75rem, 3.2vw, 3rem)', () => 'var(--size-500)') }};
+
+    {{ partial:cms_styles/spacing_sides_css :padding="padding.laptop.padding" }}
+  }
+
+  @media (width < 64em) {
+    #id-{{ id }} {
+      --cols: var(--cols-t);
+      {{ partial:cms_styles/spacing_sides_css :padding="padding.tablet.padding" }}
+    }
+  }
+
+  @media (width < 48em) {
+    #id-{{ id }} {
+      --cols: var(--cols-m);
+      {{ partial:cms_styles/spacing_sides_css :padding="padding.mobile.padding" }}
+    }
+  }
+
+  @scope(.{{ _class }}) {
+    :scope { background-color: var(--color-bg); color: var(--color-text); }
+    .head { margin-block-end: var(--size-700); }
+    .head :is(h2, h3) { max-inline-size: 24ch; }
+    .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--gap); }
+    .cg-card { display: flex; flex-direction: column; min-inline-size: 0; color: var(--card-text, inherit); }
+    :scope.look-box .cg-card { background-color: var(--card-bg, var(--card-bg-default)); border: 1px solid var(--card-border); }
+    :scope.look-box .cg-card.has-bg { border-color: transparent; }
+    .cg-card.has-bg { --eyebrow-color: currentColor; --eyebrow-opacity: .8; }
+    :scope.look-line .cg-card { border-block-start: 1px solid var(--card-border); background-color: var(--card-bg, transparent); }
+    :scope.look-plain .cg-card { background-color: var(--card-bg, transparent); }
+    .card-media { overflow: clip; }
+    .card-body { display: flex; flex-direction: column; gap: var(--size-400); flex: 1; }
+    :scope.look-box .card-body { padding: var(--card-pad); }
+    :scope.look-line .card-body { padding-block: var(--size-500) var(--size-400); padding-inline-end: var(--size-500); }
+    :scope.look-plain .card-body { padding-block-start: var(--size-400); }
+    .cg-card.has-bg .card-body { padding: var(--card-pad); }
+
+    :scope:is(.marker-dot, .marker-diamond) .card-content::before {
+      content: ""; display: block; inline-size: .55rem; block-size: .55rem; margin-block-end: var(--size-300);
+      background-color: var(--accent);
+    }
+    :scope.marker-dot .card-content::before { border-radius: 50%; }
+    :scope.marker-diamond .card-content::before { transform: rotate(45deg); }
+    :scope:is(.marker-dot, .marker-diamond) .card-content:has(> .eyebrow:first-child)::before { display: inline-block; margin-inline-end: .8rem; margin-block-end: 0; vertical-align: middle; }
+    :scope:is(.marker-dot, .marker-diamond) .card-content:has(> .eyebrow:first-child) > .eyebrow:first-child { display: inline-block; }
+
+    .card-content p:not(.eyebrow) { opacity: .8; }
+    .card-content ul { list-style: none; padding: 0; display: grid; gap: .45rem; }
+    .card-content ul li { display: flex; gap: .8rem; align-items: baseline; }
+    .card-content ul li::before { content: ""; flex: none; inline-size: .45rem; block-size: .45rem; background: currentColor; transform: rotate(45deg) translateY(-.1rem); }
+    .card-panel { background-color: var(--panel-bg); padding: var(--size-500); }
+    .card-panel p { font-size: var(--size-100); }
+    .card-after { margin-block-start: auto; }
+
+    /* Ikon pr. kort */
+    :scope { --icon-box: 2.5rem; }
+    :scope.icon-sm { --icon-box: 1.75rem; }
+    :scope.icon-lg { --icon-box: 3.5rem; }
+    .card-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; inline-size: var(--icon-box); block-size: var(--icon-box); color: var(--icon-color); }
+    :scope:is(.icon-style-circle, .icon-style-square) .card-icon { background-color: var(--icon-bg); padding: calc(var(--icon-box) * .22); inline-size: calc(var(--icon-box) * 1.5); block-size: calc(var(--icon-box) * 1.5); }
+    :scope.icon-style-circle .card-icon { border-radius: 50%; }
+    :scope.icon-style-square .card-icon { border-radius: var(--radius, .5rem); }
+    .card-icon svg { inline-size: 100%; block-size: 100%; }
+    :scope.icon-left .card-body.has-icon { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--size-400); align-content: start; }
+    :scope.icon-left .card-body.has-icon > :not(.card-icon) { grid-column: 2; }
+    :scope.icon-left .card-body.has-icon > .card-icon { grid-row: 1 / span 3; }
+  }
+</style>
+{{ /style_push }}

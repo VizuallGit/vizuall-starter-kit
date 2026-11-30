@@ -1,0 +1,35 @@
+{{#
+    Fælles CSS for builder-sektionerne (overtitel/mærke, media-boks, menu-anker).
+    Inkluderes af hver af dem; {{ once }} sørger for, at den kun skrives én gang.
+#}}
+{{ once }}
+{{ style_push }}
+<style>
+.section-anchor { display: block; block-size: 0; scroll-margin-top: var(--site-head-height, 6rem); }
+.eyebrow {
+    font-family: var(--font-base); font-size: var(--size-xxs); font-weight: 500; line-height: 1.3;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: var(--eyebrow-color, var(--color-primary)); opacity: var(--eyebrow-opacity, .85);
+}
+/* Ens afstand overtitel -> overskrift (kun "auto"-afstand; --title-gap justerer). */
+.eyebrow + .flow-space-auto,
+.eyebrow + :is(h1, h2, h3, h4, h5, h6):not([class*="flow-space-"]) { --flow-space: var(--title-gap, var(--size-100)); }
+.eyebrow.is-chip {
+    display: inline-flex; align-items: center; gap: .55rem; inline-size: fit-content; padding: .45rem .9rem;
+    background-color: var(--chip-bg, var(--color-white)); color: var(--chip-text, var(--color-secondary));
+    opacity: 1; font-size: .6875rem; letter-spacing: .16em;
+}
+.eyebrow.is-chip::before { content: ""; inline-size: .45rem; block-size: .45rem; border-radius: 50%; background-color: var(--chip-dot, var(--color-primary)); }
+.media-box { position: relative; display: flex; flex-direction: column; gap: .8rem; inline-size: min(100%, var(--media-max, 100%)); }
+.media-box[data-align="center"] { margin-inline: auto; }
+.media-box[data-align="end"] { margin-inline-start: auto; }
+.media-box .media { margin: 0; }
+.media-box.has-frame { inline-size: min(100% - 1.25rem, var(--media-max, 100%)); margin-block-end: 1.25rem; }
+.media-box.has-frame .media { position: relative; isolation: isolate; }
+.media-box.has-frame .media::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: translate(1.25rem, 1.25rem); border: 1px solid var(--frame-color, currentColor); pointer-events: none; }
+.media-box.is-tilted .media { transform: rotate(2deg); border-radius: 4px; overflow: clip; box-shadow: 0 12px 26px -14px rgb(0 0 0 / .35); }
+.media-caption { font-size: .6875rem; letter-spacing: .16em; text-transform: uppercase; text-align: center; opacity: .85; }
+@media (width < 64em) { .media-box[data-align="end"] { margin-inline-start: 0; } }
+</style>
+{{ /style_push }}
+{{ /once }}

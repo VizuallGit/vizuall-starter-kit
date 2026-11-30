@@ -1,0 +1,57 @@
+{{#
+    Eventkort (preset "Events" i Oversigt fra samling).
+    pf = de valgte felter (",image,when,…"). Dato: event_date_style (line | badge).
+    Status vises som et mærke, når den ikke er "Planlagt"; afholdte events får "Afholdt".
+#}}
+{{ _ratio = event_image_ratio:value ?: '16/9' }}
+{{ _ds = event_date_style:value ?: 'line' }}
+{{ _st = event_status:value ?? event_status }}
+{{ _past = (end_date ?: start_date) && ((end_date ?: start_date) | is_past) }}
+{{ _badge = (pf | contains(',status,')) && ((_st && _st != 'planned') || _past) }}
+{{ if pf | contains(',image,') }}
+    <div class="[ card-media ] overflow-clip relative" style="aspect-ratio: {{ _ratio }}">
+        {{ if image }}
+            {{ partial:builder/components/image :imagePath="image" props_width="900" :aspect="_ratio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" }}
+        {{ else }}
+            {{ partial:builder/components/placeholder_image collection="events" props_width="900" :aspect="_ratio" class="w-full h-full object-cover" }}
+        {{ /if }}
+        {{ if _badge }}<span class="[ card-status ] is-{{ _past ? 'past' : _st }}">{{ _past ? 'Afholdt' : event_status:label }}</span>{{ /if }}
+    </div>
+{{ /if }}
+<div class="[ card-body ]">
+    {{ if ! (pf | contains(',image,')) && _badge }}<span class="[ card-status ] is-inline is-{{ _past ? 'past' : _st }}">{{ _past ? 'Afholdt' : event_status:label }}</span>{{ /if }}
+    {{ if (pf | contains(',when,')) && start_date }}
+        {{ _same = ! end_date || (start_date | format('Y-m-d')) == (end_date | format('Y-m-d')) }}
+        {{ if _ds == 'badge' }}
+            <p class="[ card-datebadge ]"><span class="d">{{ start_date | format('j') }}</span><span class="m">{{ start_date | iso_format('MMM YYYY') }}</span></p>
+            {{ unless all_day }}<p class="[ card-daterange ] text-sm opacity-80">{{ 'kl.' | trans }} {{ start_date | format('H:i') }}{{ if end_date && _same }}–{{ end_date | format('H:i') }}{{ /if }}</p>{{ /unless }}
+        {{ else }}
+            <p class="[ card-daterange ] text-sm"><time datetime="{{ start_date | format('c') }}">{{ start_date | iso_format('D MMMM YYYY') }}{{ unless all_day }} {{ 'kl.' | trans }} {{ start_date | format('H:i') }}{{ /unless }}</time>{{ if end_date }}{{ if _same }}{{ unless all_day }}–{{ end_date | format('H:i') }}{{ /unless }}{{ else }} – <time datetime="{{ end_date | format('c') }}">{{ end_date | iso_format('D MMMM YYYY') }}{{ unless all_day }} {{ 'kl.' | trans }} {{ end_date | format('H:i') }}{{ /unless }}</time>{{ /if }}{{ /if }}</p>
+        {{ /if }}
+    {{ /if }}
+    {{ if (pf | contains(',eventkategorier,')) && eventkategorier }}
+        <p class="[ card-label ] is-eyebrow eyebrow">{{ eventkategorier }}{{ title }}{{ unless last }} · {{ /unless }}{{ /eventkategorier }}</p>
+    {{ /if }}
+    <h3 class="[ card-title ] text-400 leading-tight">{{ title }}</h3>
+    {{ if (pf | contains(',teaser,')) && teaser }}
+        <div class="[ card-text ] text-sm opacity-70">{{ teaser }}</div>
+    {{ /if }}
+    {{ _loc = (pf | contains(',location,')) && location }}
+    {{ _pri = (pf | contains(',price,')) && price }}
+    {{ _org = (pf | contains(',organizer,')) && organizer }}
+    {{ if _loc || _pri || _org }}
+        <ul class="[ card-facts ] text-sm" role="list">
+            {{ if _loc }}<li><span class="opacity-55">{{ 'Hvor' | trans }}</span> {{ location }}</li>{{ /if }}
+            {{ if _pri }}<li><span class="opacity-55">{{ 'Pris' | trans }}</span> {{ price }}</li>{{ /if }}
+            {{ if _org }}<li><span class="opacity-55">{{ 'Arrangør' | trans }}</span> {{ organizer }}</li>{{ /if }}
+        </ul>
+    {{ /if }}
+    {{ _tk = (pf | contains(',ticket,')) && ticket_url && ! _past && _st != 'cancelled' && _st != 'soldout' }}
+    {{ _ln = (pf | contains(',link,')) && url }}
+    {{ if _tk || _ln }}
+        <div class="[ card-actions ]">
+            {{ if _tk }}<a class="btn bg-(--color-button-one) text-(--color-button-one-text) relative z-[3]" href="{{ ticket_url }}" target="_blank" rel="noopener">{{ ticket_label ?: ('Tilmeld dig' | trans) }}</a>{{ /if }}
+            {{ if _ln }}<a class="[ card-link ] is-arrow {{ live_preview ? '' : 'link-parent' }}" href="{{ url }}">{{ event_link_label ?: ('Se arrangement' | trans) }}</a>{{ /if }}
+        </div>
+    {{ /if }}
+</div>

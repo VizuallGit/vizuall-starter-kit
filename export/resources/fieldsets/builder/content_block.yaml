@@ -1,0 +1,141 @@
+title: 'Content block'
+fields:
+  -
+    handle: content
+    field:
+      type: tab
+      display: 'Indhold'
+  -
+    handle: content_block
+    field:
+      type: replicator
+      display: 'Indholdsblok'
+      collapse: accordion
+      default:
+        - type: headline
+        - type: richtext
+        - type: links
+      sets:
+        items:
+          display: 'Punkter'
+          sets:
+            title:
+              display: 'Titel'
+              icon: text
+              fields:
+                -
+                  handle: title
+                  field:
+                    type: text
+                    display: 'Titel'
+                -
+                  handle: title_style
+                  field:
+                    type: button_group
+                    display: Stil
+                    options:
+                      - key: eyebrow
+                        value: Overtitel
+                      - key: chip
+                        value: Mærke
+                    default: eyebrow
+                -
+                  handle: flow_space
+                  field: common.flow_space
+                  config:
+                    display: 'Mellemrum'
+            headline:
+              display: 'Overskrift'
+              icon: fieldtype-text
+              fields:
+                - handle: headline
+                  field: blocks.headline.headline
+                -
+                  handle: Font_size
+                  field: common.font_size
+                  config:
+                    display: 'Størrelse'
+                    instructions: 'Tom = sektionens standard.'
+                    width: 50
+                -
+                  handle: tag
+                  field: common.h_tag
+                  config:
+                    display: 'Overskriftsniveau'
+                    instructions: 'Tom = sektionens standard (fx H2).'
+                    default: null
+                    width: 50
+                -
+                  handle: flow_space
+                  field: common.flow_space
+                  config:
+                    display: 'Mellemrum'
+            richtext:
+              display: 'Brødtekst'
+              icon: fieldtype-bard
+              fields:
+                - handle: richtext
+                  field: blocks.richtext.richtext
+                -
+                  handle: flow_space
+                  field: common.flow_space
+                  config:
+                    display: 'Mellemrum'
+            links:
+              display: 'Links'
+              icon: lucide:square-stack
+              fields:
+                - import: links
+            list:
+              display: 'Liste'
+              icon: fieldtype-list
+              fields:
+                -
+                  handle: list
+                  field:
+                    type: grid
+                    display: 'Liste'
+                    max_rows: 4
+                    min_rows: 1
+                    fields:
+                      -
+                        handle: text
+                        field:
+                          type: text
+                          display: 'Tekst'
+                      -
+                        handle: icon
+                        field:
+                          type: iconify
+                          display: 'Ikon'
+                -
+                  handle: flow_space
+                  field: common.flow_space
+                  config:
+                    display: 'Mellemrum'
+  -
+    handle: style
+    field:
+      type: tab
+      display: 'Stil'
+  -
+    handle: colors
+    field:
+      type: tab
+      display: 'Farver'
+  -
+    handle: bg_color
+    field:
+      type: theme_color_picker
+      display: 'Background Color'
+  -
+    handle: spacing
+    field:
+      style: accordion
+      type: tab
+      display: 'Afstand'
+  -
+    handle: padding
+    field: common.spacing
+    config:
+      display: 'Indre afstand'

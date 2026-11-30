@@ -1,0 +1,15 @@
+title: Events
+icon: lucide:calendar-days
+template: events/show
+layout: layout
+route: '/events/{slug}'
+sort_field: start_date
+sort_dir: asc
+default_status: published
+revisions: false
+taxonomies:
+- eventkategorier
+preview_targets:
+- label: Entry
+  url: '{permalink}'
+  refresh: false

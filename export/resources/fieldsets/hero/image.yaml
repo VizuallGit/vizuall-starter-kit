@@ -1,0 +1,190 @@
+title: 'Hero med baggrundsbillede'
+# Fuldbredt billede med farvet overlay (gradient) og tekst ovenpå. Kan også
+# bruges som "bånd" midt på en side eller som rent billedbånd uden tekst.
+# Partial: views/partials/page_sections/hero/image.antlers.html
+fields:
+  - handle: content_tab
+    field: common.content_tab
+    config:
+      display: 'Indhold'
+  - handle: content_block
+    field: builder.content_block.content_block
+    config:
+      display: Indhold
+      default:
+        - type: title
+          title: Overtitel
+          title_style: eyebrow
+          enabled: true
+          flow_space: flow-space-auto
+        - type: headline
+          headline:
+            - type: text
+              text: 'Overskrift i herosektionen'
+          tag: h1
+          enabled: true
+          flow_space: flow-space-auto
+        - type: richtext
+          richtext:
+            - type: paragraph
+              content:
+                - type: text
+                  text: 'En kort introduktion til emnet. Teksten er dummyindhold og erstattes med det rigtige indhold, når siden bygges.'
+          enabled: true
+          flow_space: flow-space-auto
+        - type: links
+          enabled: true
+          links:
+            - type: link
+              text: 'Kontakt os'
+              url: '#'
+              outline: false
+              icon_placement: right
+              enabled: true
+              _visual_id: d8c60b75-c89b-4824-ad99-8ee775f61f0c
+            - type: link
+              text: 'Se vores ydelser'
+              url: '#'
+              outline: true
+              icon_placement: right
+              enabled: true
+              _visual_id: 90f62a14-48bf-4d8e-8ecd-ec0deafa888b
+  - handle: media
+    field:
+      type: assets
+      container: assets
+      max_files: 1
+      display: Baggrundsbillede
+      default: dummy/hero-kontor.jpg
+  - handle: is_page_hero
+    field:
+      type: toggle
+      display: 'Sidens hovedoverskrift (H1)'
+      instructions: 'Slå fra, når sektionen bruges som bånd længere nede på siden (giver H2 og lazy-load).'
+      default: true
+  - handle: style_tab
+    field: common.style_tab
+    config:
+      display: 'Stil'
+  - handle: layout_tab
+    field:
+      type: tab
+      display: Layout
+      style: accordion
+      tab_icon: 'material-symbols:view-quilt-outline'
+  - handle: height
+    field:
+      type: button_group
+      display: Højde
+      options:
+        auto: 'Efter indhold'
+        sm: Lav
+        md: Mellem
+        lg: Høj
+        full: Fuld skærm
+      default: md
+  - handle: v_align
+    field:
+      type: button_group
+      display: 'Lodret placering'
+      options:
+        start: Top
+        center: Midt
+        end: Bund
+      default: center
+      width: 50
+  - handle: h_align
+    field:
+      type: button_group
+      display: 'Vandret placering'
+      options:
+        start: Venstre
+        center: Midt
+        end: Højre
+      default: start
+      width: 50
+  - handle: text_align
+    field:
+      type: button_group
+      display: Tekstjustering
+      instructions: 'Auto = følger placeringen.'
+      options:
+        auto: Auto
+        start: Venstre
+        center: Midt
+        end: Højre
+      default: auto
+      width: 50
+  - handle: content_max_width
+    field:
+      type: button_group
+      display: Tekstbredde
+      options:
+        none: Fuld
+        32rem: Smal
+        40rem: Mellem
+        52rem: Bred
+      default: 52rem
+      width: 50
+  - handle: overlay
+    field:
+      type: button_group
+      display: 'Overlay'
+      options:
+        none: Intet
+        left: 'Fra venstre'
+        bottom: 'Fra bunden'
+        both: 'Venstre + bund'
+        flat: Jævnt
+      default: both
+      width: 50
+  - handle: overlay_strength
+    field:
+      type: button_group
+      display: Styrke
+      options:
+        light: Let
+        medium: Mellem
+        strong: Kraftig
+      default: medium
+      width: 50
+  - handle: under_header
+    field:
+      type: toggle
+      display: 'Under headeren'
+      instructions: 'Billedet går op bag en gennemsigtig header (header-placering "overlay").'
+      default: true
+  - handle: colors_tab
+    field: common.colors_tab
+    config:
+      display: Farver
+  - handle: bg_color
+    field:
+      type: theme_color_picker
+      display: 'Baggrund / overlay-farve'
+  - handle: text_color
+    field:
+      type: theme_color_picker
+      display: Tekst
+  - handle: eyebrow_color
+    field:
+      type: theme_color_picker
+      display: Overtitel
+  - handle: spacing_tab
+    field: common.spacing_tab
+    config:
+      display: 'Afstand'
+  - handle: padding
+    field: common.section_spacing
+    config:
+      display: 'Indre afstand'
+      sve_responsive: true
+      default:
+        laptop:
+          padding:
+            - sides:
+                - top
+                - bottom
+              value: 9
+              custom: false
+  - import: builder.section_anchor

@@ -1,0 +1,20 @@
+title: Medarbejdere
+icon: lucide:users
+template: medarbejdere/show
+layout: layout
+route: '/medarbejdere/{slug}'
+title_format: '{first_name} {last_name}'
+slugs: true
+sort_dir: asc
+default_status: published
+revisions: false
+taxonomies:
+- afdelinger
+- funktioner
+structure:
+  root: false
+  max_depth: 1
+preview_targets:
+- label: Entry
+  url: '{permalink}'
+  refresh: false

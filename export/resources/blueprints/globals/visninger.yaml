@@ -1,0 +1,186 @@
+tabs:
+  medarbejdere:
+    display: Medarbejdere
+    sections:
+    - display: Detaljevisning (profilside)
+      fields:
+      - handle: employee_fields
+        field:
+          type: checkboxes
+          display: Vis på profilsiden
+          inline: true
+          options:
+            image: Portræt
+            job_title: Stilling
+            afdelinger: Afdeling
+            funktioner: Funktion
+            email: E-mail
+            phone_direct: Direkte nr.
+            phone_mobile: Mobil
+            socials: Sociale medier
+            bio: Profiltekst
+            responsibilities: Ansvarsområder
+            languages: Sprog
+          default:
+          - image
+          - job_title
+          - afdelinger
+          - funktioner
+          - email
+          - phone_direct
+          - phone_mobile
+          - socials
+          - bio
+          - responsibilities
+          - languages
+      - handle: employee_back
+        field:
+          type: link
+          display: Tilbage-link
+          instructions: Siden med medarbejderoversigten.
+      - handle: employee_back_label
+        field:
+          type: text
+          display: Tekst på tilbage-link
+          default: All people
+  nyheder:
+    display: Nyheder
+    sections:
+    - display: Detaljevisning (nyhed)
+      fields:
+      - handle: news_fields
+        field:
+          type: checkboxes
+          display: Vis på nyhedssiden
+          inline: true
+          options:
+            image: Billede
+            teaser: Indledning
+            date: Dato og tid
+            nyhedskategorier: Kategori
+            author: Forfatter
+            files: Filer
+            external_link: Ekstern kilde
+            related: Relaterede nyheder
+            share: Del-links
+          default:
+          - image
+          - teaser
+          - date
+          - nyhedskategorier
+          - author
+          - files
+          - external_link
+          - related
+          - share
+      - handle: news_related_count
+        field:
+          type: integer
+          display: Antal relaterede
+          default: 3
+          width: 50
+      - handle: news_back
+        field:
+          type: link
+          display: Tilbage-link
+          width: 50
+      - handle: news_back_label
+        field:
+          type: text
+          display: Tekst på tilbage-link
+          default: All news
+  events:
+    display: Events
+    sections:
+    - display: Detaljevisning (event)
+      fields:
+      - handle: event_fields
+        field:
+          type: checkboxes
+          display: Vis på eventsiden
+          inline: true
+          options:
+            image: Billede
+            teaser: Indledning
+            when: Tidspunkt
+            location: Sted og adresse
+            price: Pris
+            organizer: Arrangør
+            capacity: Pladser
+            event_status: Status
+            ticket: Tilmeldingsknap
+            eventkategorier: Kategori
+            contact: Kontaktperson
+            files: Filer
+            calendar: Tilføj til kalender (.ics)
+            related: Andre kommende events
+          default:
+          - image
+          - teaser
+          - when
+          - location
+          - price
+          - organizer
+          - capacity
+          - event_status
+          - ticket
+          - eventkategorier
+          - contact
+          - files
+          - calendar
+          - related
+      - handle: event_related_count
+        field:
+          type: integer
+          display: Antal andre events
+          default: 3
+          width: 50
+      - handle: event_back
+        field:
+          type: link
+          display: Tilbage-link
+          width: 50
+      - handle: event_back_label
+        field:
+          type: text
+          display: Tekst på tilbage-link
+          default: All events
+  pladsholdere:
+    display: Pladsholderbilleder
+    sections:
+    - display: Billede kommer
+      instructions: 'Vises i kort og på detaljesider, når et indlæg ikke har et billede endnu. Udskift dem gerne med egne billeder.'
+      fields:
+      - handle: placeholders_on
+        field:
+          type: toggle
+          display: Vis pladsholderbilleder
+          default: true
+      - handle: placeholder_employee
+        field:
+          type: assets
+          container: assets
+          max_files: 1
+          display: Medarbejdere
+          width: 50
+      - handle: placeholder_event
+        field:
+          type: assets
+          container: assets
+          max_files: 1
+          display: Events
+          width: 50
+      - handle: placeholder_news
+        field:
+          type: assets
+          container: assets
+          max_files: 1
+          display: Nyheder
+          width: 50
+      - handle: placeholder_general
+        field:
+          type: assets
+          container: assets
+          max_files: 1
+          display: Generelt (øvrige collections)
+          width: 50

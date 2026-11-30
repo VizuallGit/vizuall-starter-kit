@@ -1,0 +1,83 @@
+{{#
+    Profilside for én medarbejder (collection: medarbejdere).
+    Hvilke felter der vises, styres i globalen "Visninger" → Medarbejdere.
+    Under profilen: entryens egne page_sections (fanen "Ekstra sektioner").
+#}}
+{{ partial:builder/base_styles }}
+{{ _raw = visninger:employee_fields | pluck('value') | join(',') }}
+{{ _f = _raw ? (',' + _raw + ',') : ',image,job_title,afdelinger,funktioner,email,phone_direct,phone_mobile,socials,bio,responsibilities,languages,' }}
+<article class="[ detail detail-person ] wrapper">
+    {{ if visninger:employee_back }}
+        <a class="[ detail-back ]" href="{{ visninger:employee_back }}">← {{ visninger:employee_back_label ?: ('Alle medarbejdere' | trans) }}</a>
+    {{ /if }}
+    <div class="[ dp-grid ]">
+        {{ if _f | contains(',image,') }}
+            {{ if image }}
+                <div class="[ dp-image ]" {{ visual_edit field="image" }}>
+                    {{ partial:builder/components/image :imagePath="image" props_width="800" props_height="1000" class="w-full h-full object-cover" loading="eager" blur_load="false" }}
+                </div>
+            {{ elseif visninger:placeholders_on !== false }}
+                <div class="[ dp-image ]" {{ visual_edit field="image" }}>
+                    {{ partial:builder/components/placeholder_image collection="medarbejdere" props_width="800" props_height="1000" class="w-full h-full object-cover" }}
+                </div>
+            {{ /if }}
+        {{ /if }}
+        <div class="[ dp-body ] flow-y">
+            {{ if afdelinger && (_f | contains(',afdelinger,')) }}<p class="eyebrow" {{ visual_edit field="afdelinger" }}>{{ afdelinger }}{{ title }}{{ unless last }} · {{ /unless }}{{ /afdelinger }}</p>{{ /if }}
+            <h1 class="text-700" {{ visual_edit field="title" inline_edit="true" }}>{{ title }}</h1>
+            {{ if job_title && (_f | contains(',job_title,')) }}<p class="[ dp-job ] text-300" {{ visual_edit field="job_title" inline_edit="true" }}>{{ job_title }}</p>{{ /if }}
+            {{ if funktioner && (_f | contains(',funktioner,')) }}<p class="[ dp-meta ]" {{ visual_edit field="funktioner" }}>Funktion: {{ funktioner }}{{ title }}{{ unless last }}, {{ /unless }}{{ /funktioner }}</p>{{ /if }}
+
+            <ul class="[ dp-contact ]" role="list">
+                {{ if email && (_f | contains(',email,')) }}<li {{ visual_edit field="email" }}><span>E-mail</span><a href="mailto:{{ email }}">{{ email }}</a></li>{{ /if }}
+                {{ if phone_direct && (_f | contains(',phone_direct,')) }}<li {{ visual_edit field="phone_direct" inline_edit="true" }}><span>{{ 'Direkte' | trans }}</span><a href="tel:{{ phone_direct | replace(' ', '') }}">{{ phone_direct }}</a></li>{{ /if }}
+                {{ if phone_mobile && (_f | contains(',phone_mobile,')) }}<li {{ visual_edit field="phone_mobile" inline_edit="true" }}><span>{{ 'Mobil' | trans }}</span><a href="tel:{{ phone_mobile | replace(' ', '') }}">{{ phone_mobile }}</a></li>{{ /if }}
+            </ul>
+
+            {{ if socials && (_f | contains(',socials,')) }}
+                <ul class="[ dp-social ]" role="list" {{ visual_edit field="socials" }}>
+                    {{ socials }}{{ if url }}<li><a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ platform:label }}">{{ partial:builder/components/social_icon :platform="platform:value" }}</a></li>{{ /if }}{{ /socials }}
+                </ul>
+            {{ /if }}
+
+            {{ if bio && (_f | contains(',bio,')) }}<div class="[ dp-bio ] flow-y" {{ visual_edit field="bio" }}>{{ bio }}</div>{{ /if }}
+
+            {{ if responsibilities && (_f | contains(',responsibilities,')) }}
+                <p class="eyebrow">{{ 'Ansvarsområder' | trans }}</p>
+                <ul class="[ dp-list ]" role="list" {{ visual_edit field="responsibilities" }}>{{ responsibilities }}<li>{{ value }}</li>{{ /responsibilities }}</ul>
+            {{ /if }}
+            {{ if languages && (_f | contains(',languages,')) }}<p class="[ dp-meta ]" {{ visual_edit field="languages" }}>Sprog: {{ languages }}</p>{{ /if }}
+
+            {{ if email }}
+                <p><a class="btn bg-(--color-button-one) text-(--color-button-one-text)" href="mailto:{{ email }}">{{ 'Skriv til' | trans }} {{ first_name ?: title }}</a></p>
+            {{ /if }}
+        </div>
+    </div>
+</article>
+
+{{ page_sections }}
+    {{ _class = type | replace('/', '-') | replace('_', '-') }}
+    {{ if anchor }}<div id="{{ anchor | slugify }}" class="[ section-anchor ]" aria-hidden="true"></div>{{ /if }}
+    {{ partial src="partials/page_sections/{ type }" id="{{ id }}" :class="_class" :_class="_class" }}
+{{ /page_sections }}
+
+{{ partial:builder/components/detail_styles }}
+{{ style_push }}
+<style>
+    .dp-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--size-900); align-items: start; }
+    .dp-grid:not(:has(.dp-image)) { grid-template-columns: minmax(0, 1fr); max-inline-size: 48rem; }
+    .dp-image { aspect-ratio: 4 / 5; overflow: clip; }
+    .dp-job { opacity: .8; }
+    .dp-meta { font-size: var(--size-xs); opacity: .7; }
+    .dp-contact { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+    .dp-contact li { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; }
+    .dp-contact span { font-size: var(--size-xxs); opacity: .6; align-self: center; }
+    .dp-contact a { color: inherit; text-decoration: none; font-weight: 500; }
+    .dp-contact a:hover { text-decoration: underline; }
+    .dp-social { list-style: none; padding: 0; margin: 0; display: flex; gap: .4rem; }
+    .dp-social a { display: inline-flex; padding: .45rem; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); color: inherit; }
+    .dp-social a:hover { border-color: var(--color-primary); color: var(--color-primary); }
+    .dp-bio { max-inline-size: 62ch; opacity: .9; }
+    @media (width < 64em) { .dp-grid { grid-template-columns: 1fr; gap: var(--size-600); } .dp-image { max-inline-size: 26rem; } }
+</style>
+{{ /style_push }}

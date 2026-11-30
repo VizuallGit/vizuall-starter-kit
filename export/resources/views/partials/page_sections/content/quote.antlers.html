@@ -1,0 +1,62 @@
+{{# Menu-anker: sektionen skriver selv sit anker. #}}
+{{ if anchor }}<div id="{{ anchor | slugify }}" class="[ section-anchor ]" aria-hidden="true"></div>{{ /if }}
+{{ partial:builder/base_styles }}
+{{# Citat. Fieldset: resources/fieldsets/quote/style_1.yaml #}}
+<section id="id-{{ id }}" class="[ {{ _class }} ] wrapper relative is-h-{{ h_align ?: 'center' }} is-t-{{ text_align ?: 'start' }} decor-{{ decor_side ?: 'start' }}"{{ unless text_color }} data-auto-contrast{{ /unless }} {{ visual_edit outline_inside="true" section_orderable="true" }}>
+    {{ if decor }}<span class="[ decor ]" aria-hidden="true" style="--decor-url: url('{{ decor:url }}')"></span>{{ /if }}
+    <figure class="[ quote ]">
+        <blockquote {{ visual_edit field="quote" inline_edit="true" }}><p>”{{ quote ?: ('Skriv citatet her' | trans) }}”</p></blockquote>
+        {{ if author || note }}
+            <figcaption>
+                {{ if author }}<span class="[ author ]" {{ visual_edit field="author" inline_edit="true" }}>{{ author }}</span>{{ /if }}
+                {{ if note }}<span class="[ note ]" {{ visual_edit field="note" inline_edit="true" }}>{{ note }}</span>{{ /if }}
+            </figcaption>
+        {{ /if }}
+    </figure>
+</section>
+
+{{ style_push }}
+<style>
+  #id-{{ id }} {
+    --color-bg: {{ bg_color ?? 'transparent' }};
+    --color-text: {{ text_color ?? 'inherit' }};
+    --accent: {{ accent_color ?? 'var(--color-primary)' }};
+    --decor-color: {{ decor_color ?? 'var(--color-primary)' }};
+    --q-max: {{ content_max_width ?? '46rem' }};
+    --q-size: {{ switch((quote_size == 'sm') => 'var(--size-400)', (quote_size == 'lg') => 'var(--size-600)', () => 'var(--size-500)') }};
+
+    {{ partial:cms_styles/spacing_sides_css :padding="padding.laptop.padding" }}
+  }
+
+  @media (width < 64em) {
+    #id-{{ id }} {
+      {{ partial:cms_styles/spacing_sides_css :padding="padding.tablet.padding" }}
+    }
+  }
+
+  @media (width < 48em) {
+    #id-{{ id }} {
+      {{ partial:cms_styles/spacing_sides_css :padding="padding.mobile.padding" }}
+    }
+  }
+
+  @scope(.{{ _class }}) {
+    :scope { position: relative; isolation: isolate; overflow: clip; background-color: var(--color-bg); color: var(--color-text); }
+    .quote { margin: 0 auto; max-inline-size: var(--q-max); }
+    :scope.is-h-start .quote { margin-inline: 0 auto; }
+    :scope.is-h-end .quote { margin-inline: auto 0; }
+    :scope.is-t-center .quote { text-align: center; }
+    :scope.is-t-end .quote { text-align: end; }
+    :scope.is-t-center figcaption { align-items: center; }
+    :scope.is-t-end figcaption { align-items: flex-end; }
+    blockquote { margin: 0; }
+    blockquote p { font-size: var(--q-size); line-height: 1.35; font-weight: 400; text-wrap: pretty; }
+    figcaption { display: flex; flex-direction: column; gap: .6rem; margin-block-start: var(--size-500); color: var(--accent); }
+    .author { font-size: var(--size-xs); font-weight: 500; }
+    .note { font-size: var(--size-xxs); opacity: .8; }
+    .decor { position: absolute; z-index: -1; inset-block: -10% -10%; inset-inline-start: -7%; inline-size: min(26%, 20rem); background-color: var(--decor-color); opacity: .35; -webkit-mask: var(--decor-url) no-repeat left center / contain; mask: var(--decor-url) no-repeat left center / contain; pointer-events: none; }
+    :scope.decor-end .decor { inset-inline: auto -7%; -webkit-mask-position: right center; mask-position: right center; }
+    @media (width < 64em) { .decor { opacity: .2; } }
+  }
+</style>
+{{ /style_push }}

@@ -1,0 +1,52 @@
+{{#
+    Medarbejderkort (preset "Medarbejdere" i Oversigt fra samling).
+    pf = de felter, der er valgt under Kort → "Vis på kortet", som ",image,email,".
+    Billedformat: emp_image (portrait | square | round). Mangler billedet, vises
+    pladsholderen fra globalen Visninger.
+#}}
+{{ _shape = emp_image:value ?: 'portrait' }}
+{{ _ratio = _shape == 'portrait' ? '4/5' : '1/1' }}
+{{ if pf | contains(',image,') }}
+    <div class="[ card-media ] overflow-clip{{ if _shape == 'round' }} is-round rounded-full{{ /if }}" style="aspect-ratio: {{ _ratio }}">
+        {{ if image }}
+            {{ partial:builder/components/image :imagePath="image" props_width="640" :aspect="_ratio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out" }}
+        {{ else }}
+            {{ partial:builder/components/placeholder_image collection="medarbejdere" props_width="640" :aspect="_ratio" class="w-full h-full object-cover" }}
+        {{ /if }}
+    </div>
+{{ /if }}
+<div class="[ card-body ]">
+{{ if (pf | contains(',afdelinger,')) && afdelinger }}
+    <p class="[ card-terms ] is-eyebrow eyebrow">{{ afdelinger }}<span>{{ title }}</span>{{ unless last }}<span aria-hidden="true"> · </span>{{ /unless }}{{ /afdelinger }}</p>
+{{ /if }}
+<h3 class="[ card-title ] text-400 leading-tight">{{ title }}</h3>
+{{ if (pf | contains(',job_title,')) && job_title }}
+    <p class="[ card-label ] text-sm opacity-70">{{ job_title }}</p>
+{{ /if }}
+{{ if (pf | contains(',funktioner,')) && funktioner }}
+    <p class="[ card-terms ] is-text text-sm opacity-70">{{ funktioner }}<span>{{ title }}</span>{{ unless last }}<span aria-hidden="true"> · </span>{{ /unless }}{{ /funktioner }}</p>
+{{ /if }}
+{{ if (pf | contains(',teaser,')) && teaser }}
+    <div class="[ card-text ] text-sm opacity-70">{{ teaser }}</div>
+{{ /if }}
+{{ _mail = (pf | contains(',email,')) && email }}
+{{ _dir = (pf | contains(',phone_direct,')) && phone_direct }}
+{{ _mob = (pf | contains(',phone_mobile,')) && phone_mobile }}
+{{ if _mail || _dir || _mob }}
+    <div class="[ card-contact ] flex flex-col gap-2">
+        {{ if _mail }}<p class="[ card-field ] flex flex-col"><span class="text-xxs opacity-55">{{ 'Mail' | trans }}</span><a class="relative z-[3] no-underline hover:underline" href="mailto:{{ email }}">{{ email }}</a></p>{{ /if }}
+        {{ if _dir }}<p class="[ card-field ] flex flex-col"><span class="text-xxs opacity-55">{{ 'Direkte' | trans }}</span><a class="relative z-[3] no-underline hover:underline" href="tel:{{ phone_direct | replace(' ', '') }}">{{ phone_direct }}</a></p>{{ /if }}
+        {{ if _mob }}<p class="[ card-field ] flex flex-col"><span class="text-xxs opacity-55">{{ 'Mobil' | trans }}</span><a class="relative z-[3] no-underline hover:underline" href="tel:{{ phone_mobile | replace(' ', '') }}">{{ phone_mobile }}</a></p>{{ /if }}
+    </div>
+{{ /if }}
+{{ if (pf | contains(',socials,')) && socials }}
+    <ul class="[ card-social ] flex flex-wrap gap-2 relative z-[3]" role="list">
+        {{ socials }}
+            {{ if url }}<li><a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ platform:label ?? platform }}" class="inline-flex p-1 opacity-70 hover:opacity-100">{{ partial:builder/components/social_icon :platform="platform:value ?? platform" }}</a></li>{{ /if }}
+        {{ /socials }}
+    </ul>
+{{ /if }}
+{{ if (pf | contains(',link,')) && url }}
+    <a class="[ card-link ] is-arrow {{ live_preview ? '' : 'link-parent' }}" href="{{ url }}">{{ emp_link_label ?: ('Se profil' | trans) }}</a>
+{{ /if }}
+</div>

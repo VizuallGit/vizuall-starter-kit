@@ -1,0 +1,127 @@
+title: 'CTA-bånd'
+# Farvet bånd med overskrift, tekst og knapper — og et valgfrit dekorativt
+# symbol/mønster (SVG) i baggrunden, der farves med "Dekorationens farve".
+# Partial: views/partials/page_sections/cta/band.antlers.html
+fields:
+  - handle: content_tab
+    field: common.content_tab
+    config:
+      display: 'Indhold'
+  - handle: content_block
+    field: builder.content_block.content_block
+    config:
+      display: Indhold
+      default:
+        - type: headline
+          headline:
+            - type: text
+              text: 'Klar til at komme i gang?'
+          tag: h2
+          enabled: true
+          flow_space: flow-space-auto
+        - type: richtext
+          richtext:
+            - type: paragraph
+              content:
+                - type: text
+                  text: 'En linje, der fortæller, hvad der sker, når man tager kontakt.'
+          enabled: true
+          flow_space: flow-space-auto
+        - type: links
+          enabled: true
+          links:
+            - type: link
+              text: 'Kontakt os'
+              url: '#'
+              outline: false
+              icon_placement: right
+              enabled: true
+              color: var(--secondary)
+              _visual_id: 585c96e1-8902-46bc-93c6-333d49961e65
+            - type: link
+              text: 'Ring til os'
+              url: '#'
+              outline: true
+              icon_placement: right
+              enabled: true
+              color: var(--secondary)
+              _visual_id: 0b330b67-8752-4592-90fe-a8a3ea95d94c
+  - handle: decor
+    field:
+      type: assets
+      container: assets
+      max_files: 1
+      display: 'Dekoration (SVG)'
+      instructions: 'Fx brandets symbol. Tegnes som en flade i dekorationens farve.'
+  - handle: style_tab
+    field: common.style_tab
+    config:
+      display: 'Stil'
+  - handle: layout_tab
+    field:
+      type: tab
+      display: Layout
+      style: accordion
+      tab_icon: 'material-symbols:view-quilt-outline'
+  - handle: content_position
+    field:
+      type: button_group
+      display: 'Indholdets placering'
+      options:
+        start: Venstre
+        center: Midt
+        end: Højre
+      default: start
+  - handle: decor_position
+    field:
+      type: button_group
+      display: 'Dekorationens placering'
+      options:
+        start: Venstre
+        end: Højre
+      default: start
+      width: 50
+  - handle: decor_opacity
+    field:
+      type: button_group
+      display: 'Dekorationens styrke'
+      options:
+        '0.05': Svag
+        '0.1': Mellem
+        '0.2': Tydelig
+      default: '0.1'
+      width: 50
+  - handle: colors_tab
+    field: common.colors_tab
+    config:
+      display: Farver
+  - handle: bg_color
+    field:
+      type: theme_color_picker
+      display: Baggrund
+  - handle: text_color
+    field:
+      type: theme_color_picker
+      display: Tekst
+  - handle: decor_color
+    field:
+      type: theme_color_picker
+      display: 'Dekorationens farve'
+  - handle: spacing_tab
+    field: common.spacing_tab
+    config:
+      display: 'Afstand'
+  - handle: padding
+    field: common.section_spacing
+    config:
+      display: 'Indre afstand'
+      sve_responsive: true
+      default:
+        laptop:
+          padding:
+            - sides:
+                - top
+                - bottom
+              value: 9
+              custom: false
+  - import: builder.section_anchor

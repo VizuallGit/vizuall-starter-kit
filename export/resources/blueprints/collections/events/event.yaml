@@ -1,0 +1,180 @@
+title: Event
+tabs:
+  sections:
+    display: Ekstra sektioner
+    sections:
+    - fields:
+      - import: page_sections
+  main:
+    display: Indhold
+    sections:
+    - fields:
+      - handle: title
+        field:
+          type: text
+          display: Titel
+          required: true
+          validate:
+          - required
+      - handle: teaser
+        field:
+          type: textarea
+          display: Indledning
+      - handle: image
+        field:
+          type: assets
+          display: Billede
+          container: assets
+          max_files: 1
+      - handle: body
+        field:
+          type: bard
+          display: Beskrivelse
+          buttons:
+          - h2
+          - h3
+          - bold
+          - italic
+          - unorderedlist
+          - orderedlist
+          - quote
+          - anchor
+          - image
+          - removeformat
+          container: assets
+          remove_empty_nodes: false
+          save_html: false
+      - handle: files
+        field:
+          type: grid
+          display: Filer til download
+          instructions: Fx pressebilleder, PDF eller program.
+          mode: stacked
+          add_row: Tilføj fil
+          fields:
+          - handle: file
+            field:
+              type: assets
+              display: Fil
+              container: assets
+              max_files: 1
+              width: 50
+          - handle: label
+            field:
+              type: text
+              display: Linktekst
+              instructions: Tom = filnavnet.
+              width: 50
+    - display: Tid og sted
+      fields:
+      - handle: start_date
+        field:
+          type: date
+          display: Starter
+          time_enabled: true
+          required: true
+          validate:
+          - required
+          width: 50
+      - handle: end_date
+        field:
+          type: date
+          display: Slutter
+          time_enabled: true
+          width: 50
+      - handle: all_day
+        field:
+          type: toggle
+          display: Hele dagen
+          instructions: Skjuler klokkeslæt.
+          width: 50
+      - handle: event_status
+        field:
+          type: button_group
+          display: Status
+          options:
+            planned: Planned
+            few: Few places left
+            soldout: Sold out
+            cancelled: Cancelled
+            postponed: Udskudt
+          default: planned
+          width: 50
+      - handle: location
+        field:
+          type: text
+          display: Sted
+          instructions: Fx "Kantinen, CU:BEN".
+          width: 50
+      - handle: address
+        field:
+          type: text
+          display: Adresse
+          width: 50
+      - handle: price
+        field:
+          type: text
+          display: Pris
+          instructions: Fx "Gratis" eller "250 kr."
+          width: 33
+      - handle: organizer
+        field:
+          type: text
+          display: Arrangør
+          width: 33
+      - handle: capacity
+        field:
+          type: text
+          display: Antal pladser
+          width: 33
+    - display: Tilmelding
+      fields:
+      - handle: ticket_url
+        field:
+          type: link
+          display: Tilmeldings-/billetlink
+          width: 50
+      - handle: ticket_label
+        field:
+          type: text
+          display: Tekst på knap
+          default: Tilmeld dig
+          width: 50
+      - handle: signup_deadline
+        field:
+          type: date
+          display: Tilmeldingsfrist
+          time_enabled: true
+          width: 50
+  sidebar:
+    display: Sidebar
+    sections:
+    - fields:
+      - handle: slug
+        field:
+          type: slug
+          display: Slug
+          localizable: true
+          validate: max:200
+      - handle: eventkategorier
+        field:
+          type: terms
+          display: Kategori
+          taxonomies:
+          - eventkategorier
+          mode: select
+          create: true
+      - handle: contact
+        field:
+          type: entries
+          display: Kontaktperson
+          collections:
+          - medarbejdere
+          max_items: 1
+          mode: select
+  seo:
+    display: SEO
+    sections:
+    - fields:
+      - import: meta
+        prefix: meta_

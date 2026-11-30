@@ -1,0 +1,24 @@
+{{#
+    Lille sticker med sektionens navn (øverste højre hjørne af den efterfølgende sektion).
+    Vises når siden har "Vis sektionsnavne" slået til, når adressen har ?labels=1,
+    og i Sektionskatalog. Kald: {{ partial:builder/section_label :key="type" }}
+#}}
+<div class="[ section-label ]" aria-hidden="true">
+    <span><strong>{{ if name }}{{ name }}{{ else }}{{ section_catalog:label :type="key" }}{{ /if }}</strong><code>{{ key }}</code></span>
+</div>
+{{ once }}
+{{ style_push }}
+<style>
+.section-label { position: relative; block-size: 0; z-index: 45; pointer-events: none; }
+.section-label > span {
+    position: absolute; inset-block-start: .75rem; inset-inline-end: .75rem;
+    display: flex; flex-direction: column; align-items: flex-end; gap: .1rem;
+    padding: .4rem .65rem; border-radius: .4rem;
+    background: rgb(17 17 17 / .82); color: #fff; backdrop-filter: blur(4px);
+    font: 500 .75rem/1.25 system-ui, sans-serif; letter-spacing: 0; text-transform: none;
+    box-shadow: 0 4px 14px -6px rgb(0 0 0 / .5); pointer-events: auto; user-select: all;
+}
+.section-label code { font: 400 .65rem/1.2 ui-monospace, monospace; opacity: .7; }
+</style>
+{{ /style_push }}
+{{ /once }}

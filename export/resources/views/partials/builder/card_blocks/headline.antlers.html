@@ -1,0 +1,3 @@
+{{# Overskrift: entryens tekstfelt (card_source), ellers blokkens egen tekst. #}}
+{{ _tag = card_tag ?? 'h3' }}
+<{{ _tag }} class="[ card-title ] {{ card_size ?? 'text-400' }} leading-tight" {{ visual_edit }}>{{ sve_prop prop="card_source" fallback="" empty="{card_text}" }}</{{ _tag }}>
