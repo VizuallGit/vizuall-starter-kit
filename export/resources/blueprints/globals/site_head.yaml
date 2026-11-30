@@ -112,9 +112,11 @@ tabs:
                               - logo
                               - navigation
                               - search
+                              - cta_links
                             default:
                               - type: logo
                               - type: navigation
+                              - type: cta_links
                             sets:
                               widget:
                                 display: Widget
@@ -133,6 +135,11 @@ tabs:
                                     icon: search-magnifying-glass
                                     fields:
                                       - import: widgets.search
+                                  cta_links:
+                                    display: 'Knapper (CTA)'
+                                    icon: add-link
+                                    fields:
+                                      - import: links
                         -
                           handle: style_tab
                           field: common.style_tab

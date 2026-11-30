@@ -9,9 +9,12 @@
                 <div class="[ main-header ] absolute z-50 w-full text-primary-50 bg-linear-180 from-secondary/90 via-secondary/70 to-secondary/0 after:absolute after:bottom-0 after:w-full after:h-px after:bg-tertiary-50/10" >
                     <div class="wrapper flex items-center gap-500 py-500">
                         {{ widgets }}
-                            {{ partial src="widgets/{type}" }}
+                            {{ if type == 'cta_links' }}
+                                <div class="[ head-cta ] ms-auto shrink-0">{{ partial src="blocks/links" }}</div>
+                            {{ else }}
+                                {{ partial src="widgets/{type}" }}
+                            {{ /if }}
                         {{ /widgets }}
-                        <a class="btn border border-tertiary-50 rounded-md py-[.8em] bg-tertiary-950/5 backdrop-blur-md" href="">Kontakt os</a>
                     </div>
                 {{ if live_preview }}</div>{{ /if }}
                 </div>

@@ -38,6 +38,17 @@ blocks:
         include_homepage: true
         active_link_style: background
         enabled: true
+      - id: Ct4Lnk01
+        type: cta_links
+        enabled: true
+        links:
+          - id: Ct4Lnk02
+            type: link
+            text: 'Kontakt os'
+            url: '#'
+            outline: true
+            icon_placement: right
+            enabled: true
     padding:
       -
         sides:
