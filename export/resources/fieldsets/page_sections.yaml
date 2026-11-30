@@ -1,226 +1,278 @@
-title: Page sections
+title: 'Page sections'
 fields:
-- handle: page_sections
-  field:
-    type: replicator
-    display: Sektioner
-    collapse: accordion
-    sets:
-      hero:
-        display: Hero
-        icon: lucide:panel-top
-        sets:
-          hero/style_2:
-            display: Hero style 2
-            icon: lucide:panel-top
-            image: hero-style-2-9b6a05e7.png
-            fields:
-            - import: hero.style_2
-          hero/image:
-            display: Hero med baggrundsbillede
-            icon: lucide:image
-            fields:
-            - import: hero.image
-          hero/brand:
-            display: Hero brand (billede + tekstpanel)
-            icon: lucide:panel-left
-            fields:
-            - import: hero.brand
-          hero/media:
-            display: Hero med billede og ikoner
-            icon: lucide:panel-top
-            fields:
-            - import: hero.media
-      tekst_billede:
-        display: Tekst og billede
-        icon: lucide:layout-panel-left
-        sets:
-          content_section/style_1:
-            display: Content section style 1
-            image: content-section-style-1-0efd5b33.png
-            fields:
-            - import: content_section.style_1
-          content_section/basic_content_links:
-            display: Basic content with links
-            icon: fluent:text-align-center-24-regular
-            fields:
-            - import: content_section.basic_content_links
-            image: content-section-basic-content-links-6349d84e.png
-          content/media_text:
-            display: Billede og tekstboks
-            icon: lucide:layout-panel-left
-            fields:
-            - import: content.media_text
-          content/text_split:
-            display: Tekst i to spalter + nøgletal
-            icon: lucide:columns-2
-            fields:
-            - import: content.text_split
-          content/quote:
-            display: Citat
-            icon: lucide:quote
-            fields:
-            - import: content.quote
-          content/cta_band:
-            display: CTA-bånd
-            icon: lucide:megaphone
-            fields:
-            - import: content.cta_band
-          media_textbox/style_1:
-            display: Media textbox style 1
-            image: media-textbox-style-1-8b9f3160.png
-            fields:
-            - import: media_textbox.style_1
-            hide: true
-      kort:
-        display: Kort og fremhævninger
-        icon: lucide:layout-grid
-        sets:
-          content/cards_grid:
-            display: Kort i gitter
-            icon: lucide:layout-grid
-            fields:
-            - import: content.cards_grid
-          content/featured:
-            display: Fremhævede bokse
-            icon: lucide:layout-dashboard
-            fields:
-            - import: content.featured
-          featured_section/style_1:
-            display: Featured section Style 1
-            image: featured-section-style-1-132254c9.png
-            fields:
-            - import: featured_section.style_1
-            hide: true
-          featured_section/feature_list_icons:
-            display: Feature list with icons
-            icon: lucide:list-checks
-            fields:
-            - import: featured_section.feature_list_icons
-            image: featured-section-feature-list-icons-1f6d103e.png
-            hide: true
-      galleri:
-        display: Galleri
-        icon: lucide:images
-        sets:
-          content/gallery:
-            display: Galleri
-            icon: lucide:images
-            fields:
-            - import: content.gallery
-          gallery/style_1:
-            display: Galleri style 1
-            fields:
-            - import: gallery.style_1
-            image: gallery-style-1-b22efb63.png
-            hide: true
-      kontakt:
-        display: Kontakt og formularer
-        icon: lucide:mail
-        sets:
-          content/contact:
-            display: Kontakt
-            icon: lucide:mail
-            fields:
-            - import: content.contact
-          content/form_split:
-            display: Formular med tekst
-            icon: lucide:clipboard-pen
-            fields:
-            - import: content.form_split
-          form_section/style_1:
-            display: Media Form Box
-            icon: lucide:mail
-            fields:
-            - import: form_section.style_1
-            image: form-section-style-1-d11271af.png
-            hide: true
-      faq:
-        display: FAQ
-        icon: lucide:message-circle-question
-        sets:
-          content/faq:
-            display: FAQ
-            icon: lucide:message-circle-question
-            fields:
-            - import: content.faq
-          accordion_section/style_1:
-            display: FAQ
-            icon: lucide:message-circle-question
-            fields:
-            - import: accordion_section.style_1
-            image: accordion-section-style-1-28f7bf24.png
-            hide: true
-      lister:
-        display: Lister fra samlinger
-        icon: lucide:list
-        sets:
-          collection_list/flexible:
-            display: Oversigt fra samling
-            icon: lucide:list
-            fields:
-            - import: collection_list.flexible
-          collection_list/employees:
-            display: Medarbejderoversigt
-            icon: lucide:users
-            fields:
-            - import: collection_list.employees
-          collection_list/news:
-            display: Nyhedsoversigt
-            icon: lucide:newspaper
-            fields:
-            - import: collection_list.news
-          collection_list/events:
-            display: Eventoversigt
-            icon: lucide:calendar-days
-            fields:
-            - import: collection_list.events
-          collection_list/style_1:
-            display: Collection list
-            icon: lucide:layout-grid
-            fields:
-            - import: collection_list.style_1
-            image: collection-list-style-1-f1bd03d8.png
-            hide: true
-          event_list:
-            display: Event list
-            image: event-list-97fc5f64.png
-            fields:
-            - import: event_list
-            hide: true
-          other_section/employees_list_2:
-            display: Employees list
-            fields:
-            - import: other_section.employees_list_2
-            image: other-section-employees-list-2-f272def0.png
-            hide: true
-          other_section/team:
-            display: Team
-            fields:
-            - import: other_section.team
-            hide: true
-      ovrige:
-        display: Øvrige
-        icon: lucide:shapes
-        sets:
-          static_section/divider:
-            display: Skillelinje
-            static: true
-            fields: {}
-          section_catalog:
-            display: Sektionskatalog
-            icon: lucide:library
-            fields:
-            - import: section_catalog
-          global_section:
-            display: Global section
-            hide: true
-            fields:
-            - handle: global_section
-              field:
-                collections:
-                - saved_sections
-                max_items: 1
-                type: entries
-                display: Global section
-            image: global-section-490e8ed8.png
+  -
+    handle: page_sections
+    field:
+      type: replicator
+      display: Sektioner
+      collapse: accordion
+      sets:
+        hero:
+          display: Hero
+          icon: 'lucide:panel-top'
+          sets:
+            hero/style_2:
+              display: 'Hero style 2'
+              icon: 'lucide:panel-top'
+              image: hero-style-2-81172b80.png
+              fields:
+                -
+                  import: hero.style_2
+            hero/image:
+              display: 'Hero med baggrundsbillede'
+              icon: 'lucide:image'
+              fields:
+                -
+                  import: hero.image
+              image: hero-image-28df01b9.png
+            hero/brand:
+              display: 'Hero brand (billede + tekstpanel)'
+              icon: 'lucide:panel-left'
+              fields:
+                -
+                  import: hero.brand
+              image: hero-brand-366ee663.png
+            hero/media:
+              display: 'Hero med billede og ikoner'
+              icon: 'lucide:panel-top'
+              fields:
+                -
+                  import: hero.media
+              image: hero-media-d570a88d.png
+        tekst_billede:
+          display: 'Tekst og billede'
+          icon: 'lucide:layout-panel-left'
+          sets:
+            content_section/style_1:
+              display: 'Content section style 1'
+              image: content-section-style-1-5d63daa6.png
+              fields:
+                -
+                  import: content_section.style_1
+            content_section/basic_content_links:
+              display: 'Basic content with links'
+              icon: 'fluent:text-align-center-24-regular'
+              fields:
+                -
+                  import: content_section.basic_content_links
+              image: content-section-basic-content-links-ef80ea31.png
+            content/media_text:
+              display: 'Billede og tekstboks'
+              icon: 'lucide:layout-panel-left'
+              fields:
+                -
+                  import: content.media_text
+              image: content-media-text-27446496.png
+            content/text_split:
+              display: 'Tekst i to spalter + nøgletal'
+              icon: 'lucide:columns-2'
+              fields:
+                -
+                  import: content.text_split
+              image: content-text-split-c1b47f95.png
+            content/quote:
+              display: Citat
+              icon: 'lucide:quote'
+              fields:
+                -
+                  import: content.quote
+              image: content-quote-8531508e.png
+            content/cta_band:
+              display: CTA-bånd
+              icon: 'lucide:megaphone'
+              fields:
+                -
+                  import: content.cta_band
+              image: content-cta-band-09ec5974.png
+            media_textbox/style_1:
+              display: 'Media textbox style 1'
+              image: media-textbox-style-1-ddc6fcbd.png
+              fields:
+                -
+                  import: media_textbox.style_1
+              hide: true
+        kort:
+          display: 'Kort og fremhævninger'
+          icon: 'lucide:layout-grid'
+          sets:
+            content/cards_grid:
+              display: 'Kort i gitter'
+              icon: 'lucide:layout-grid'
+              fields:
+                -
+                  import: content.cards_grid
+              image: content-cards-grid-684b946a.png
+            content/featured:
+              display: 'Fremhævede bokse'
+              icon: 'lucide:layout-dashboard'
+              fields:
+                -
+                  import: content.featured
+              image: content-featured-6cd4c81c.png
+            featured_section/style_1:
+              display: 'Featured section Style 1'
+              image: featured-section-style-1-19e21045.png
+              fields:
+                -
+                  import: featured_section.style_1
+              hide: true
+            featured_section/feature_list_icons:
+              display: 'Feature list with icons'
+              icon: 'lucide:list-checks'
+              fields:
+                -
+                  import: featured_section.feature_list_icons
+              image: featured-section-feature-list-icons-90c867a4.png
+              hide: true
+        galleri:
+          display: Galleri
+          icon: 'lucide:images'
+          sets:
+            content/gallery:
+              display: Galleri
+              icon: 'lucide:images'
+              fields:
+                -
+                  import: content.gallery
+              image: content-gallery-72cfa3cb.png
+            gallery/style_1:
+              display: 'Galleri style 1'
+              fields:
+                -
+                  import: gallery.style_1
+              image: gallery-style-1-279a935e.png
+              hide: true
+        kontakt:
+          display: 'Kontakt og formularer'
+          icon: 'lucide:mail'
+          sets:
+            content/contact:
+              display: Kontakt
+              icon: 'lucide:mail'
+              fields:
+                -
+                  import: content.contact
+              image: content-contact-cab078c3.png
+            content/form_split:
+              display: 'Formular med tekst'
+              icon: 'lucide:clipboard-pen'
+              fields:
+                -
+                  import: content.form_split
+              image: content-form-split-b503333c.png
+            form_section/style_1:
+              display: 'Media Form Box'
+              icon: 'lucide:mail'
+              fields:
+                -
+                  import: form_section.style_1
+              image: form-section-style-1-95124c6d.png
+              hide: true
+        faq:
+          display: FAQ
+          icon: 'lucide:message-circle-question'
+          sets:
+            content/faq:
+              display: FAQ
+              icon: 'lucide:message-circle-question'
+              fields:
+                -
+                  import: content.faq
+              image: content-faq-831c8006.png
+            accordion_section/style_1:
+              display: FAQ
+              icon: 'lucide:message-circle-question'
+              fields:
+                -
+                  import: accordion_section.style_1
+              image: accordion-section-style-1-611b38f0.png
+              hide: true
+        lister:
+          display: 'Lister fra samlinger'
+          icon: 'lucide:list'
+          sets:
+            collection_list/flexible:
+              display: 'Oversigt fra samling'
+              icon: 'lucide:list'
+              fields:
+                -
+                  import: collection_list.flexible
+              image: collection-list-flexible-710fea0d.png
+            collection_list/employees:
+              display: Medarbejderoversigt
+              icon: 'lucide:users'
+              fields:
+                -
+                  import: collection_list.employees
+              image: collection-list-employees-b7e11e76.png
+            collection_list/news:
+              display: Nyhedsoversigt
+              icon: 'lucide:newspaper'
+              fields:
+                -
+                  import: collection_list.news
+              image: collection-list-news-13d4a8e1.png
+            collection_list/events:
+              display: Eventoversigt
+              icon: 'lucide:calendar-days'
+              fields:
+                -
+                  import: collection_list.events
+              image: collection-list-events-09a1c84b.png
+            collection_list/style_1:
+              display: 'Collection list'
+              icon: 'lucide:layout-grid'
+              fields:
+                -
+                  import: collection_list.style_1
+              image: collection-list-style-1-6c02468e.png
+              hide: true
+            event_list:
+              display: 'Event list'
+              image: event-list-b53732ad.png
+              fields:
+                -
+                  import: event_list
+              hide: true
+            other_section/employees_list_2:
+              display: 'Employees list'
+              fields:
+                -
+                  import: other_section.employees_list_2
+              image: other-section-employees-list-2-51f2311a.png
+              hide: true
+            other_section/team:
+              display: Team
+              fields:
+                -
+                  import: other_section.team
+              hide: true
+        ovrige:
+          display: Øvrige
+          icon: 'lucide:shapes'
+          sets:
+            static_section/divider:
+              display: Skillelinje
+              static: true
+              fields: {}
+              image: static-section-divider-968f7ebc.png
+            section_catalog:
+              display: Sektionskatalog
+              icon: 'lucide:library'
+              fields:
+                -
+                  import: section_catalog
+              image: section-catalog-a8027875.png
+            global_section:
+              display: 'Global section'
+              hide: true
+              fields:
+                -
+                  handle: global_section
+                  field:
+                    collections:
+                      - saved_sections
+                    max_items: 1
+                    type: entries
+                    display: 'Global section'
+              image: global-section-8c1ec436.png
