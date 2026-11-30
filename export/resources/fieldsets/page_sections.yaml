@@ -16,11 +16,6 @@ fields:
               image: hero-style-2-2a5425e5.png
               fields:
                 - import: hero.style_2
-            hero/hero_style_1:
-              display: 'Hero style 1'
-              fields:
-                - import: hero.hero_style_1
-              image: hero-hero-style-1-719b5a3b.png
         galleries:
           display: Galleries
           sets:
