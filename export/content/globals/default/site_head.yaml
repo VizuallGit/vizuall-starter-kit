@@ -46,7 +46,7 @@ blocks:
             type: link
             text: 'Kontakt os'
             url: '#'
-            outline: true
+            outline: false
             icon_placement: right
             enabled: true
     padding:
