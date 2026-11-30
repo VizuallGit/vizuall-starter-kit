@@ -62,9 +62,6 @@ fields:
               image: featured-section-style-1-c356dde9.png
               fields:
                 - import: featured_section.style_1
-            new_set:
-              display: 'New Set'
-              fields: {}
         other_sections:
           display: 'Other sections'
           sets:
@@ -111,70 +108,3 @@ fields:
               icon: 'lucide:layout-grid'
               fields:
                 - import: collection_list.style_1
-        static_sections:
-          display: 'Static sections'
-          sets:
-            static_section/jhjgjjjjjjj:
-              display: jhjgjjjjjjj
-              static: true
-              fields: {}
-              image: static-section-jhjgjjjjjjj-b9c5d41b.png
-            static_section/testt:
-              display: testt
-              static: true
-              fields: {}
-              image: static-section-testt-b64546cd.png
-            static_section/tew:
-              display: tew
-              static: true
-              fields: {}
-            static_section/sfgdgsfdg:
-              display: sfgdgsfdg
-              static: true
-              fields: {}
-            static_section/jjjjjjj:
-              display: jjjjjjj
-              static: true
-              fields: {}
-            static_section/kkkkkkkk:
-              display: kkkkkkkk
-              static: true
-              fields: {}
-            static_section/hdhgdfghgfdhgfh:
-              display: hdhgdfghgfdhgfh
-              static: true
-              fields: {}
-              image: static-section-hdhgdfghgfdhgfh-bc72ae0f.png
-            static_section/ghghghghghjjjjjjj:
-              display: ghghghghghjjjjjjj
-              static: true
-              fields: {}
-            static_section/uuuuuu:
-              display: uuuuuu
-              static: true
-              fields: {}
-              image: static-section-uuuuuu-beb9cb67.png
-            static_section/iuytre:
-              display: iuytre
-              static: true
-              fields: {}
-            static_section/tterewrewr:
-              display: tterewrewr
-              static: true
-              fields: {}
-            static_section/lkjhgfdsfghg:
-              display: lkjhgfdsfghg
-              static: true
-              fields: {}
-            static_section/tteeeeee:
-              display: tteeeeee
-              static: true
-              fields: {}
-            static_section/gfdghdhsf:
-              display: gfdghdhsf
-              static: true
-              fields: {}
-            static_section/hsfgh:
-              display: hsfgh
-              static: true
-              fields: {}

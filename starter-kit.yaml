@@ -135,7 +135,6 @@ modules:
       - resources/visual-editor/tw/hero
       - resources/visual-editor/tw/media_textbox
       - resources/visual-editor/tw/other_section
-      - resources/visual-editor/tw/static_section
       - public/assets/set-previews
       - content/collections/saved_sections
       - public/assets/saved-sections
