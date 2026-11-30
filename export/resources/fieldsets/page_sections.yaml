@@ -13,17 +13,19 @@ fields:
             hero/style_2:
               display: 'Hero style 2'
               icon: 'lucide:panel-top'
-              image: hero-style-2-2a5425e5.png
+              image: hero-style-2-9b6a05e7.png
               fields:
-                - import: hero.style_2
+                -
+                  import: hero.style_2
         galleries:
           display: Galleries
           sets:
             gallery/style_1:
               display: 'Galleri style 1'
               fields:
-                - import: gallery.style_1
-              image: gallery-style-1-cdf8332f.png
+                -
+                  import: gallery.style_1
+              image: gallery-style-1-b22efb63.png
         content_sections:
           display: 'Content sections'
           sets:
@@ -31,18 +33,21 @@ fields:
               display: 'Basic content with links'
               icon: 'fluent:text-align-center-24-regular'
               fields:
-                - import: content_section.basic_content_links
-              image: content-section-basic-content-links-b70a80af.png
+                -
+                  import: content_section.basic_content_links
+              image: content-section-basic-content-links-6349d84e.png
             content_section/style_1:
               display: 'Content section style 1'
-              image: content-section-style-1-97cca857.png
+              image: content-section-style-1-0efd5b33.png
               fields:
-                - import: content_section.style_1
+                -
+                  import: content_section.style_1
             media_textbox/style_1:
               display: 'Media textbox style 1'
-              image: media-textbox-style-1-57e215e2.png
+              image: media-textbox-style-1-8b9f3160.png
               fields:
-                - import: media_textbox.style_1
+                -
+                  import: media_textbox.style_1
         featured_sections:
           display: 'Featured sections'
           sets:
@@ -50,13 +55,15 @@ fields:
               display: 'Feature list with icons'
               icon: 'lucide:list-checks'
               fields:
-                - import: featured_section.feature_list_icons
-              image: featured-section-feature-list-icons-084104c6.png
+                -
+                  import: featured_section.feature_list_icons
+              image: featured-section-feature-list-icons-1f6d103e.png
             featured_section/style_1:
               display: 'Featured section Style 1'
-              image: featured-section-style-1-c356dde9.png
+              image: featured-section-style-1-132254c9.png
               fields:
-                - import: featured_section.style_1
+                -
+                  import: featured_section.style_1
         other_sections:
           display: 'Other sections'
           sets:
@@ -64,14 +71,16 @@ fields:
               display: 'Media Form Box'
               icon: 'lucide:mail'
               fields:
-                - import: form_section.style_1
-              image: form-section-style-1-ad105c13.png
+                -
+                  import: form_section.style_1
+              image: form-section-style-1-d11271af.png
             accordion_section/style_1:
               display: FAQ
               icon: 'lucide:message-circle-question'
               fields:
-                - import: accordion_section.style_1
-              image: accordion-section-style-1-403a8c05.png
+                -
+                  import: accordion_section.style_1
+              image: accordion-section-style-1-28f7bf24.png
             global_section:
               display: 'Global section'
               hide: true
@@ -84,22 +93,28 @@ fields:
                     max_items: 1
                     type: entries
                     display: 'Global section'
+              image: global-section-490e8ed8.png
             event_list:
               display: 'Event list'
-              image: event-list-be387251.png
+              image: event-list-97fc5f64.png
               fields:
-                - import: event_list
+                -
+                  import: event_list
             other_section/employees_list_2:
               display: 'Employees list'
               fields:
-                - import: other_section.employees_list_2
-              image: other-section-employees-list-2-98cb33e9.png
+                -
+                  import: other_section.employees_list_2
+              image: other-section-employees-list-2-f272def0.png
             other_section/team:
               display: Team
               fields:
-                - import: other_section.team
+                -
+                  import: other_section.team
             collection_list/style_1:
               display: 'Collection list'
               icon: 'lucide:layout-grid'
               fields:
-                - import: collection_list.style_1
+                -
+                  import: collection_list.style_1
+              image: collection-list-style-1-f1bd03d8.png
