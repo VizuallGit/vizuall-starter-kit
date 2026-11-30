@@ -1,13 +1,13 @@
 {{# sve-unlocked #}}
-<section id="id-{{ id }}" class="[ {{ _class }} ] relative" data-auto-contrast {{ visual_edit outline_inside="true" section_orderable="true" }} aria-label="fdsdsad">
+<section id="id-{{ id }}" class="[ {{ _class }} ] relative" data-auto-contrast {{ visual_edit outline_inside="true" section_orderable="true" }} aria-label="Introduktion">
     {{ blocks }}
         {{ if type == 'content' }}
             <div class="[ content ] wrapper prose-headings:max-w-[25ch] prose-p:max-w-[65ch] flow-y prose-p:text-current/70" {{ visual_edit field="content_block" outline_inside="true" insertable="true" }}>
 
                 {{ content_block }}
                     {{ partial src="blocks/{type}" :blocks_cfg='[
-                        "headline" => ["tag" => "h1", "size" => "text-800", "placeholder" => "Trine Rosendal din psykolog & hypnotisør"],
-                        "richtext" => ["placeholder" => "Jeg har gennem de sidste 15 år arbejdet og studeret følelser og tanker. I den proces har jeg lært, på egen krop, hvad det vil sige at give slip. Den bgdfg evne kan jeg lære dig."],
+                        "headline" => ["tag" => "h1", "size" => "text-800", "placeholder" => "Overskrift der fortæller, hvad I tilbyder"],
+                        "richtext" => ["placeholder" => "Skriv en kort introduktion: hvem I er, og hvad den besøgende får ud af at kontakte jer."],
                         ]' }}
                 {{ /content_block }}
             </div>

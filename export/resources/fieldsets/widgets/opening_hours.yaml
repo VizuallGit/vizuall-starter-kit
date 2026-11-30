@@ -37,19 +37,19 @@ fields:
       default:
         -
           day: Mandag
-          time: '8.30 - 19.00'
+          time: '9.00 - 16.00'
         -
           day: Tirsdag
-          time: '8.30 - 17.30'
+          time: '9.00 - 16.00'
         -
           day: Onsdag
-          time: '8.30 - 14.00'
+          time: '9.00 - 16.00'
         -
           day: Torsdag
-          time: '8.30 - 13.00'
+          time: '9.00 - 16.00'
         -
           day: Fredag
-          time: '8.30 - 15.30'
+          time: '9.00 - 15.00'
         -
           day: 'Lørdag og søndag'
           time: Lukket

@@ -49,15 +49,15 @@ fields:
       button_label: 'Add item'
       default:
         - type: item
-          headline: 'Who should use the app?'
+          headline: 'Hvordan kommer jeg i gang?'
         - type: item
-          headline: 'What is included with my subscription?'
+          headline: 'Hvad er inkluderet i prisen?'
         - type: item
-          headline: 'How do I get paid?'
+          headline: 'Hvor hurtigt kan I levere?'
         - type: item
-          headline: 'Is my personal information safe?'
+          headline: 'Hvordan behandler I mine oplysninger?'
         - type: item
-          headline: 'How can we get in touch?'
+          headline: 'Hvordan kontakter jeg jer?'
       sets:
         list:
           display: List

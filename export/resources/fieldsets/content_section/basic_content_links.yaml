@@ -43,11 +43,11 @@ fields:
                       default:
                         -
                           type: link
-                          text: 'Primary Action'
+                          text: 'Læs mere'
                           color: 'var(--gray-700)'
                         -
                           type: link
-                          text: 'Secondary Action'
+                          text: 'Kontakt os'
                           color: 'var(--gray-700)'
                           outline: true
   -
