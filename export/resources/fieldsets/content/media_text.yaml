@@ -117,13 +117,11 @@ fields:
       display: 'Indre afstand'
       sve_responsive: true
       default:
-        laptop:
-          padding:
-            - sides:
-                - top
-                - bottom
-              value: 9
-              custom: false
+        - sides:
+            - top
+            - bottom
+          value: 9
+          custom: false
   - handle: alignment_tab
     field:
       style: accordion

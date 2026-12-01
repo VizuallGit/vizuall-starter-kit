@@ -114,11 +114,9 @@ fields:
       display: 'Indre afstand'
       sve_responsive: true
       default:
-        laptop:
-          padding:
-            - sides:
-                - top
-                - bottom
-              value: 9
-              custom: false
+        - sides:
+            - top
+            - bottom
+          value: 9
+          custom: false
   - import: builder.section_anchor

@@ -142,15 +142,13 @@ fields:
     config:
       display: 'Indre afstand'
       default:
-        laptop:
-          padding:
-            - sides:
-                - top
-              value: 5
-              custom: false
-            - sides:
-                - bottom
-              value: 6
-              custom: false
+        - sides:
+            - top
+          value: 5
+          custom: false
+        - sides:
+            - bottom
+          value: 6
+          custom: false
       sve_responsive: true
   - import: builder.section_anchor

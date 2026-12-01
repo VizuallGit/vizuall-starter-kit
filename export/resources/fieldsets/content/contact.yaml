@@ -157,12 +157,10 @@ fields:
     config:
       display: 'Indre afstand'
       default:
-        laptop:
-          padding:
-            - sides:
-                - top
-                - bottom
-              value: 10
-              custom: false
+        - sides:
+            - top
+            - bottom
+          value: 10
+          custom: false
       sve_responsive: true
   - import: builder.section_anchor

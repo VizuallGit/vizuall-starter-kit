@@ -513,13 +513,11 @@ fields:
     config:
       display: 'Indre afstand'
       default:
-        laptop:
-          padding:
-            - sides:
-                - top
-                - bottom
-              value: 9
-              custom: false
+        - sides:
+            - top
+            - bottom
+          value: 9
+          custom: false
       sve_responsive: true
   - handle: media_settings_tab
     field:
