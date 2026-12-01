@@ -520,13 +520,11 @@ fields:
       type: spacing
       display: 'Indre afstand'
       default:
-        laptop:
-          padding:
-            - sides:
-                - top
-                - bottom
-              value: 8
-              custom: false
+        - sides:
+            - top
+            - bottom
+          value: 8
+          custom: false
   - handle: gap
     field:
       max: 12
