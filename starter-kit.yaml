@@ -84,10 +84,13 @@ export_paths:
   - content/navigation/footer_nav.yaml
   - content/trees/navigation/footer_nav.yaml
   - content/assets
+  - public/assets/logo.svg
   - resources/forms
   - config/statamic-visual-editor.php
   - config/statamic/editions.php
   - config/statamic/live_preview.php
+  - config/statamic/git.php
+  - routes/console.php
   - resources/addons/visual-editor.yaml
   - resources/addons/bard-style.yaml
   - resources/visual-editor/ai-rules.md

@@ -39,7 +39,7 @@
 <nav class="ml-auto" {{ visual_edit  }}>
     <menu class="flex items-center gap-[1.5em]">
         {{ nav:collection:pages include_home="{{ include_homepage ? 'true' : 'false' }}" }}
-            <li class="font-heading font-semibold"><a href="">{{ title }}</a></li>
+            <li class="font-heading font-semibold"><a href="{{ url }}"{{ if is_current || is_parent }} aria-current="page"{{ /if }}>{{ title }}</a></li>
         {{ /nav:collection:pages }}
     </menu>
 </nav>
