@@ -69,10 +69,13 @@ MD,
             'Created the pages tree with home in it'
         );
 
+        $this->policyPageInTree($console);
+
         $console->info('Visual Editor stores (Global sections + Compositions) are included from the starter kit.');
 
         $this->removeLaravelRobots($console);
         $this->requireStaticPublish($console);
+        $this->danishLocale($console);
     }
 
     /**
@@ -143,6 +146,58 @@ MD,
             $console->error('Run by hand in the site: composer config repositories.static-publish vcs '.$repository
                 .' && composer require '.$package.':^1.0 --no-audit');
         }
+    }
+
+    /**
+     * Dansk som standardsprog: kontrolpanelet, Laravels tekster og Visual
+     * Editors AI-tekstforslag (som skriver på brugerens sprog, og ellers
+     * APP_LOCALE). Kun hvor der stadig står Laravels engelske standard, så et
+     * bevidst valg i .env ikke overskrives. Den enkelte bruger kan selv vælge
+     * engelsk under Preferences.
+     */
+    protected function danishLocale($console): void
+    {
+        foreach (['.env', '.env.example'] as $file) {
+            $path = base_path($file);
+
+            if (! is_file($path)) {
+                continue;
+            }
+
+            $env = file_get_contents($path);
+            $new = preg_replace(
+                ['/^APP_LOCALE=en$/m', '/^APP_FAKER_LOCALE=en_US$/m'],
+                ['APP_LOCALE=da', 'APP_FAKER_LOCALE=da_DK'],
+                $env
+            );
+
+            if ($new !== $env) {
+                file_put_contents($path, $new);
+                $console->line("Dansk som standardsprog i {$file} (APP_LOCALE=da).");
+            }
+        }
+    }
+
+    /**
+     * Siden «Cookie- og privatlivspolitik» følger med sektionsbiblioteket og
+     * linkes fra footeren. Den skal stå i sidetræet for at have en adresse.
+     */
+    protected function policyPageInTree($console): void
+    {
+        $page = base_path('content/collections/pages/cookie-og-privatlivspolitik.md');
+        $tree = base_path('content/trees/collections/pages.yaml');
+
+        if (! file_exists($page) || ! file_exists($tree)) {
+            return;
+        }
+
+        $contents = (string) file_get_contents($tree);
+        if (str_contains($contents, 'cookie-og-privatlivspolitik')) {
+            return;
+        }
+
+        file_put_contents($tree, rtrim($contents, "\n")."\n  -\n    entry: cookie-og-privatlivspolitik\n");
+        $console->info('Siden «Cookie- og privatlivspolitik» er lagt i sidetræet. Udfyld de markerede felter.');
     }
 
     protected function writeIfMissing(string $path, string $contents, $console, string $message): void

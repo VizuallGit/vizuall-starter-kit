@@ -1,40 +1,56 @@
 // Lazy loading med sløret pladsholder, som i
 // https://blog.webdevsimplified.com/2023-05/lazy-load-images/
-// Artiklens kode (fadeIn), kørt for hver .blurred-img på siden.
 //
-// Ud over artiklen: det fulde billede hentes først, når det er 100 px fra
-// skærmen. loading="lazy" henter 1250–2500 px før, så skabelonen skriver det
-// fulde billede i data-src/data-srcset, og src er en gennemsigtig SVG med
-// billedets mål; her flyttes det over, når IntersectionObserver ser billedet.
+// To former findes i kittet, og begge håndteres her:
+// 1. Uden indpakning (builder/components/image): <img class="blurred-img"> er
+//    selv pladsholderen. src er en lille udgave, som CSS slører; når det fulde
+//    billede er hentet, får billedet .loaded og skærpes frem.
+// 2. Med indpakning (components/image, components/picture):
+//    <div class="blurred-img"> med en lille udgave som baggrund og <img>
+//    indeni; indpakningen får .loaded, og billedet toner frem.
+//
+// Det fulde billede hentes først, når det er 100 px fra skærmen: skabelonen
+// skriver det i data-src/data-srcset (og på <source data-srcset> i en
+// <picture>); her flyttes det over, når IntersectionObserver ser billedet.
 
-function fadeIn(blurredImageDiv) {
-  const img = blurredImageDiv.querySelector("img")
+// Elementet der får .loaded (img selv eller indpakningen) og billedet i det.
+function parts(el) {
+  return el instanceof HTMLImageElement ? [el, el] : [el, el.querySelector("img")]
+}
+
+// complete er også sand for den lille udgave, så efter show() er det det
+// fulde billedes load der tæller.
+function sharpen(el) {
+  const [target, img] = parts(el)
+  if (!img) return
   function loaded() {
-    blurredImageDiv.classList.add("loaded")
+    target.classList.add("loaded")
   }
-
   if (img.complete) {
     loaded()
   } else {
-    img.addEventListener("load", loaded)
+    img.addEventListener("load", loaded, { once: true })
   }
 }
 
 // Venter billedet stadig på at komme på skærmen? Efter et Live Preview-morph
-// står src igen på SVG'en, og så venter det igen.
+// står src igen på pladsholderen, og så venter det igen.
 function waiting(img) {
-  return img.dataset.src !== undefined && img.getAttribute("src") !== img.dataset.src
+  return !!img && img.dataset.src !== undefined && img.getAttribute("src") !== img.dataset.src
 }
 
-function show(blurredImageDiv) {
-  blurredImageDiv.querySelectorAll("[data-srcset]").forEach(el => {
-    el.setAttribute("srcset", el.dataset.srcset)
+function show(el) {
+  const [, img] = parts(el)
+  if (!img) return
+  const scope = img.parentElement instanceof HTMLPictureElement ? img.parentElement : el
+  scope.querySelectorAll("source[data-srcset], img[data-srcset]").forEach(s => {
+    s.setAttribute("srcset", s.dataset.srcset)
   })
-  const img = blurredImageDiv.querySelector("img")
+  if (img.dataset.srcset !== undefined) img.setAttribute("srcset", img.dataset.srcset)
   // Det er tid nu — loading="lazy" ville ellers vente på Chromes egen afstand.
   img.loading = "eager"
   img.setAttribute("src", img.dataset.src)
-  fadeIn(blurredImageDiv)
+  sharpen(el)
 }
 
 const observer = new IntersectionObserver(entries => {
@@ -46,16 +62,15 @@ const observer = new IntersectionObserver(entries => {
 }, { rootMargin: "100px 0px" })
 
 function init() {
-  document.querySelectorAll(".blurred-img").forEach(blurredImageDiv => {
-    const img = blurredImageDiv.querySelector("img")
-
+  document.querySelectorAll(".blurred-img").forEach(el => {
+    const [, img] = parts(el)
     if (!waiting(img)) {
-      fadeIn(blurredImageDiv)
+      sharpen(el)
     } else if (navigator.webdriver) {
       // Screenshots (Visual Editors Patterns-billeder) skal have alle billeder.
-      show(blurredImageDiv)
+      show(el)
     } else {
-      observer.observe(blurredImageDiv)
+      observer.observe(el)
     }
   })
 }

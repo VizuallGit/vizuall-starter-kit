@@ -17,6 +17,7 @@ class WidgetCatalog
         'visual_editor_comments' => 'Kommentarer',
         'most_visited_pages' => 'Mest besøgte sider',
         'seo_score' => 'SEO-status',
+        'modo_support' => 'Support',
     ];
 
     protected array $descriptions = [
@@ -27,6 +28,7 @@ class WidgetCatalog
         'visual_editor_comments' => 'Åbne tråde fra Visual Editor, gruppet per side.',
         'most_visited_pages' => 'De sider der bliver besøgt mest på det offentlige site.',
         'seo_score' => 'Tjekliste for overskrifter, meta og indhold på udgivne sider.',
+        'modo_support' => 'Telefon og mail til Vizuall-support.',
     ];
 
     /**
@@ -42,15 +44,20 @@ class WidgetCatalog
      */
     public static function defaults(): array
     {
-        return [
+        // Med Modo Core: «Kræver opmærksomhed» og support-kortet deler første
+        // række, med support til højre (som på heta). Uden: som før.
+        $support = class_exists(\Vizuall\Modo\Core\Widgets\ModoSupport::class);
+
+        return array_values(array_filter([
+            ['type' => 'needs_attention', 'width' => $support ? 'lg' : 50],
+            $support ? ['type' => 'modo_support', 'width' => 'sm'] : null,
             ['type' => 'performance_scores', 'width' => 50, 'per_page' => 5],
             ['type' => 'accessibility_scores', 'width' => 50, 'per_page' => 5],
             ['type' => 'recently_edited', 'width' => 50, 'limit' => 6],
-            ['type' => 'needs_attention', 'width' => 50],
             ['type' => 'most_visited_pages', 'width' => 50, 'limit' => 8],
             ['type' => 'visual_editor_comments', 'width' => 50],
             ['type' => 'seo_score', 'width' => 100],
-        ];
+        ]));
     }
 
     public function payload(): array

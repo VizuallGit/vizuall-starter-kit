@@ -1,8 +1,10 @@
 /* Lazy loading med sløret pladsholder, som i
    https://blog.webdevsimplified.com/2023-05/lazy-load-images/
-   Bruges af components/picture og components/image. */
+   Bruges af components/picture og components/image (med indpakning,
+   div.blurred-img) og builder/components/image (uden indpakning,
+   img.blurred-img – reglerne nederst). */
 
-.blurred-img {
+div.blurred-img {
   /* Artiklens ::before er position: absolute; inset: 0 og skal ligge over
      billedet, ikke over sektionen. height: 100% lader h-full på billedet
      fylde forælderen som før indpakningen. */
@@ -16,7 +18,7 @@
 /* Artiklens filter: blur — lagt på en kopi af baggrunden i stedet for på
    indpakningen, så det hentede billede ikke også bliver sløret. clip-path
    holder sløret inden for billedet. */
-.blurred-img::after {
+div.blurred-img::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -30,7 +32,7 @@
 
 /* Et billede med absolute inset-0 (fx event_card) fylder sin forælder; så
    skal indpakningen gøre det, ellers flytter billedet sig. */
-.blurred-img:has(> img.absolute) {
+div.blurred-img:has(> img.absolute) {
   position: absolute;
   inset: 0;
 }
@@ -38,7 +40,7 @@
 /* Pulsen mens billedet hentes. Artiklens færdige kode bruger tekstfarven
    (var(--text-color)) — hvid kunne ikke ses på lyse billeder. Lidt kortere og
    tydeligere end artiklen, så den ses, også når billedet kommer hurtigt. */
-.blurred-img::before {
+div.blurred-img::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -59,12 +61,12 @@
   }
 }
 
-.blurred-img.loaded::before {
+div.blurred-img.loaded::before {
   animation: none;
   content: none;
 }
 
-.blurred-img img {
+div.blurred-img img {
   opacity: 0;
 }
 
@@ -72,7 +74,7 @@
    egne transition-klasser (fx transition-transform duration-700 til
    hover-zoom på casene) overskriver ellers transition, og så sprang billedet
    bare frem. */
-.blurred-img.loaded img {
+div.blurred-img.loaded img {
   opacity: 1;
   animation: blurred-img-fade 250ms ease-in-out;
 }
@@ -80,5 +82,31 @@
 @keyframes blurred-img-fade {
   from {
     opacity: 0;
+  }
+}
+
+/* Uden indpakning: <img class="blurred-img"> viser selv en lille udgave
+   (src), sløret, og skærpes frem når blurred-img.js har hentet det fulde
+   billede. Formatet fra komponenten holder pladsen; clip-path holder sløret
+   inden for billedet. Som animation, ikke transition: billedets egne
+   transition-klasser (fx hover-zoom) overskriver ellers transition. */
+img.blurred-img:not(.loaded) {
+  aspect-ratio: var(--blurred-img-ratio);
+  filter: blur(1rem);
+  clip-path: inset(0);
+}
+
+img.blurred-img.loaded {
+  animation: blurred-img-sharpen 250ms ease-in-out;
+}
+
+@keyframes blurred-img-sharpen {
+  from {
+    filter: blur(1rem);
+    clip-path: inset(0);
+  }
+  to {
+    filter: blur(0);
+    clip-path: inset(0);
   }
 }

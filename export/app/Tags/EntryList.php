@@ -40,6 +40,12 @@ class EntryList extends Tags
     public function index()
     {
         $entries = $this->fetch();
+
+        // Modo Samlinger: en tom samling viser eksempelindhold, til den første rigtige post er udgivet.
+        if ($entries->isEmpty() && $this->str('source', 'collection') !== 'picked'
+            && class_exists(\Vizuall\Modo\Collections\Examples::class)) {
+            $entries = \Vizuall\Modo\Collections\Examples::entries($this->collectionHandle());
+        }
         $entries = $this->applyOnly($entries, $this->str('only', ''));
         $entries = $this->applyWhen($entries, $this->str('when', 'all'));
         $entries = $this->applySort($entries, $this->str('sort', ''));
@@ -253,6 +259,13 @@ class EntryList extends Tags
         $data['_collection'] = $entry->collectionHandle();
         // Entryens dato (dated collections) – "date" alene er ikke altid tilgængelig i kortets scope.
         $data['_date'] = (method_exists($entry, 'hasDate') && $entry->hasDate() && $entry->date()) ? $entry->date()->toIso8601String() : null;
+
+        // Eksempler (Modo Samlinger) er ikke gemt og har ingen side at linke til.
+        if ($entry->get('_example')) {
+            $data['url'] = '#';
+            $data['permalink'] = '#';
+            $data['_example'] = true;
+        }
 
         return $data;
     }

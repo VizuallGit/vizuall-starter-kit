@@ -1,0 +1,69 @@
+categories:
+  -
+    handle: necessary
+    name: Nødvendige
+    description: 'Disse cookies er nødvendige for, at hjemmesiden fungerer. De sørger for helt basale ting som navigation og sikkerhed, og de kan ikke fravælges.'
+    required: true
+    default_enabled: true
+    enabled: true
+    type: category
+  -
+    handle: functional
+    name: Funktionelle
+    description: 'Disse cookies husker dine valg og indstillinger, så hjemmesiden kan give dig en bedre og mere personlig oplevelse.'
+    required: false
+    default_enabled: false
+    enabled: true
+    type: category
+  -
+    handle: analytics
+    name: Statistik
+    description: 'Disse cookies hjælper os med at forstå, hvordan hjemmesiden bliver brugt, så vi løbende kan gøre den bedre. Oplysningerne er anonyme.'
+    required: false
+    default_enabled: false
+    enabled: true
+    type: category
+  -
+    handle: marketing
+    name: Marketing
+    description: 'Disse cookies bruges til at vise dig annoncer, der er relevante for dig, og til at måle, hvor godt vores annoncer virker.'
+    required: false
+    default_enabled: false
+    enabled: true
+    type: category
+services: []
+integrations:
+  google_tag:
+    enabled: false
+    measurement_id: ''
+    consent_mapping:
+      -
+        category: necessary
+        storage_types:
+          - security_storage
+      -
+        category: functional
+        storage_types:
+          - functionality_storage
+          - personalization_storage
+      -
+        category: analytics
+        storage_types:
+          - analytics_storage
+      -
+        category: marketing
+        storage_types:
+          - ad_storage
+          - ad_user_data
+          - ad_personalization
+  meta_pixel:
+    enabled: false
+    pixel_id: ''
+    required_categories:
+      - marketing
+  linkedin_insight:
+    enabled: false
+    partner_id: ''
+    required_categories:
+      - marketing
+consent_revision_date: '2026-12-02T22:19:40+00:00'

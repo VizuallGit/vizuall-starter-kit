@@ -5,6 +5,11 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         {{ partial:meta_info }}
+        {{# Cookiebanner (Consent Manager) – standard på alle MODO°-sites.
+            Dialogens stylesheet skal loades FØR site.css: den er en komplet Tailwind-build
+            med preflight og overskriver ellers sitets egne styles. #}}
+        {{ consent_manager:head }}
+        <link rel="stylesheet" href="{{ vite:asset src="resources/css/consent-manager.css" directory="vendor/statamic-consent-manager/frontend" hot="public/vendor/statamic-consent-manager/hot" }}">
         {{ vite src="resources/css/site.css" }}
         {{ theme_tokens }}
         {{ yield_minified }}
@@ -29,6 +34,8 @@
     </main>
     {{ partial:site_foot }}
     {{ yield_scripts }}
+    {{ consent_manager:dialog }}
+    {{ consent_manager:body }}
 </body>
 </html>
 

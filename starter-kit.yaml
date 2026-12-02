@@ -86,6 +86,9 @@ export_paths:
   - content/assets
   - public/assets/logo.svg
   - resources/forms
+  - content/consent-manager.yaml
+  - resources/views/vendor/consent-manager
+  - lang/vendor/consent-manager
   - config/statamic-visual-editor.php
   - config/statamic/editions.php
   - config/statamic/live_preview.php
@@ -98,6 +101,7 @@ export_paths:
   - resources/visual-editor/template-presets
   - resources/visual-editor/tw/view
 dependencies:
+  eminos/statamic-consent-manager: ~2.0.2
   eminos/statamic-iconify: ^2.1
   mitydigital/iconamic: ^3.0
   statamic-addon/bard-style: ^1.0
@@ -140,6 +144,7 @@ modules:
       - resources/visual-editor/tw/media_textbox
       - resources/visual-editor/tw/other_section
       - public/assets/set-previews
+      - content/collections/pages/cookie-og-privatlivspolitik.md
       - content/collections/saved_sections
       - public/assets/saved-sections
       - resources/fieldsets/content

@@ -24,6 +24,12 @@ tabs:
               type: slug
               localizable: true
               validate: 'max:200'
+          -
+            handle: hide_in_main_nav
+            field:
+              type: toggle
+              display: 'Skjul i hovedmenuen'
+              instructions: 'Siden findes stadig og kan linkes til, men vises ikke i menuen øverst (fx cookie- og privatlivspolitik).'
   seo:
     display: SEO
     sections:
