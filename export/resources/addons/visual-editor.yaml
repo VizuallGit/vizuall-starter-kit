@@ -7,6 +7,12 @@ page_activity_access:
   groups: {}
 breakpoint_overview: true
 site_canvas: true
+build_mode: true
+panel_zones: true
+build_mode_access:
+  audience: super
+  users: {}
+  groups: {}
 pages: true
 pages_access:
   audience: everyone
@@ -62,17 +68,6 @@ comments_access:
   audience: everyone
   users: {}
   groups: {}
-toolbar_preset_developer_tools:
-  - collections
-  - forms
-  - templates
-  - blueprint
-  - sections
-  - code
-  - site_css
-  - theme
-  - xray
-  - ai
 toolbar_preset_editor_tools:
   - pages
   - globals
@@ -84,17 +79,19 @@ toolbar_preset_editor_tools:
   - aitext
   - edits
   - comments
-toolbar_preset_developer_dock: true
-toolbar_preset_editor_dock: true
-toolbar_preset_editor_panes:
-  - listview
+toolbar_preset_developer_tools:
+  - collections
+  - forms
+  - templates
+  - blueprint
   - sections
+  - code
+  - site_css
+  - theme
+  - xray
+  - ai
 inline_edit: true
 template_dock: true
-template_dock_access:
-  audience: super
-  users: {}
-  groups: {}
 site_css: true
 site_css_access:
   audience: super
@@ -124,6 +121,7 @@ component_props_buttons:
   - orderedlist
   - anchor
   - removeformat
+ghost_provider: claude
 ai_panel: true
 ai_panel_access:
   audience: everyone
@@ -135,8 +133,7 @@ ai_text_access:
   users: {}
   groups: {}
 dock_ghost: true
-ghost_provider: claude
-ai_project_rules: true
+ai_model: grok-4.7
 open_in_preview: true
 open_in_preview_collections:
   - pages
@@ -149,7 +146,8 @@ library_templates: true
 library_in_use_only: false
 breakpoint_direction: desktop
 breakpoints:
-  - id: wsnbqmbf
+  -
+    id: wsnbqmbf
     handle: laptop
     label: desktop
     device: Desktop
@@ -158,7 +156,8 @@ breakpoints:
     unit: em
     width: 1440
     height: 900
-  - id: ddw7zAE7
+  -
+    id: ddw7zAE7
     handle: tablet
     label: tablet
     device: Tablet
@@ -167,7 +166,8 @@ breakpoints:
     unit: em
     width: 810
     height: 1080
-  - id: saQiGx9o
+  -
+    id: saQiGx9o
     handle: mobile
     label: mobile
     device: Mobile
@@ -178,5 +178,3 @@ breakpoints:
     height: 812
 chrome_header: true
 chrome_footer: true
-ai_model: grok-4.7
-build_mode: true
