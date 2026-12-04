@@ -101,7 +101,7 @@ export_paths:
   - resources/visual-editor/template-presets
   - resources/visual-editor/tw/view
 dependencies:
-  eminos/statamic-consent-manager: ~2.0.2
+  eminos/statamic-consent-manager: ^2.1
   eminos/statamic-iconify: ^2.1
   mitydigital/iconamic: ^3.0
   statamic-addon/bard-style: ^1.0
