@@ -110,17 +110,17 @@ class RedirectStore
         $from = $row['from'];
 
         if (! str_ends_with($from, '/*')) {
-            return strcasecmp($from, $needle) === 0 ? $row['to'] : null;
+            return $this->key($from) === $this->key($needle) ? $row['to'] : null;
         }
 
         $prefix = substr($from, 0, -2);
 
         // `/blog/*` claims `/blog/x` and `/blog` itself, not `/blogroll`.
-        if (strcasecmp($prefix, $needle) !== 0 && stripos($needle, $prefix.'/') !== 0) {
+        if ($this->key($prefix) !== $this->key($needle) && ! str_starts_with($this->key($needle), $this->key($prefix).'/')) {
             return null;
         }
 
-        $rest = ltrim(substr($needle, strlen($prefix)), '/');
+        $rest = ltrim(mb_substr($needle, mb_strlen($prefix)), '/');
 
         if (! str_ends_with($row['to'], '/*')) {
             return $row['to'];
@@ -148,7 +148,7 @@ class RedirectStore
 
         return [
             'from' => $from,
-            'to' => $this->isAbsolute($to) ? $to : $this->normalise($to),
+            'to' => $this->isAbsolute($to) ? $to : $this->normalise($to, false),
             'status' => in_array($status, static::STATUSES, true) ? $status : 301,
             'enabled' => (bool) ($row['enabled'] ?? true),
         ];
@@ -157,8 +157,12 @@ class RedirectStore
     /**
      * A path the way both the file and the request are compared: one leading
      * slash, no trailing one, no query, no host. `/*` survives at the end.
+     *
+     * The path is URL-decoded: a browser sends /Kvalitetsmærker as
+     * /Kvalitetsm%C3%A6rker, and the file holds it as typed. Targets (`to`)
+     * are left as written.
      */
-    public function normalise(string $value): string
+    public function normalise(string $value, bool $decode = true): string
     {
         $path = trim($value);
 
@@ -167,9 +171,21 @@ class RedirectStore
         }
 
         $path = (string) strtok($path, '?#');
+
+        if ($decode) {
+            $decoded = rawurldecode($path);
+            $path = mb_check_encoding($decoded, 'UTF-8') ? $decoded : $path;
+        }
+
         $path = '/'.trim($path, '/');
 
         return $path === '/' ? '/' : rtrim($path, '/');
+    }
+
+    /** Comparison key: case-insensitive, Æ/æ, Ø/ø and Å/å included. */
+    protected function key(string $path): string
+    {
+        return mb_strtolower($path, 'UTF-8');
     }
 
     protected function isAbsolute(string $value): bool
