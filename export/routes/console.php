@@ -15,10 +15,10 @@ Artisan::command('inspire', function () {
  * lokale ændringer eller overskriver dem. Statamics git-automatik gør det, når
  * STATAMIC_GIT_ENABLED=true: med STATAMIC_GIT_AUTOMATIC=true ved hvert gem
  * (kræver kø-arbejder for ikke at gøre hvert gem langsomt), ellers her, samlet,
- * hvert femte minut. Kræver at Ploi's scheduler er slået til. Se
+ * hvert tiende minut. Kræver at Ploi's scheduler er slået til. Se
  * docs/server-checklist.md.
  */
 Schedule::command('statamic:git:commit')
-    ->everyFiveMinutes()
+    ->everyTenMinutes()
     ->withoutOverlapping()
     ->when(fn () => (bool) config('statamic.git.enabled') && ! config('statamic.git.automatic'));
