@@ -5,7 +5,7 @@
 <section id="id-{{ id }}" class="[ {{ _class }} ] wrapper relative"{{ unless text_color }} data-auto-contrast{{ /unless }} {{ visual_edit outline_inside="true" section_orderable="true" }}>
     <div class="[ cols ]">
         {{ if side == 'image' }}
-            <figure class="[ side-media ]" {{ visual_edit field="media" outline_inside="true" }}>
+            <figure class="[ side-media ]" {{ visual_edit field="media" outline_inside="true" inline_edit="true" }}>
                 {{ if media }}
                     <div class="[ media-frame ]"{{ if image_ratio && image_ratio != 'auto' }} style="aspect-ratio: {{ image_ratio }}"{{ /if }}>
                         {{ partial:builder/components/image :imagePath="media" props_width="1200" props_height="1200" class="w-full h-full object-cover" }}

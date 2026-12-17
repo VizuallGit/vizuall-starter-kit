@@ -8,7 +8,7 @@
 {{ _ha = h_align ?: 'start' }}
 {{ _ta = (text_align && text_align != 'auto') ? text_align : _ha }}
 <section id="id-{{ id }}" class="[ {{ _class }} ] [ hero-image ] relative is-ha-{{ _ha }} is-ta-{{ _ta }} is-h-{{ height ?: 'md' }} is-v-{{ v_align ?: 'center' }} overlay-{{ overlay ?: 'both' }}{{ if under_header !== false }} is-under-header{{ /if }}"{{ unless text_color }} data-auto-contrast{{ /unless }} {{ visual_edit outline_inside="true" section_orderable="true" }}>
-    <div class="[ media ]" {{ visual_edit field="media" toolbar="true" }}>
+    <div class="[ media ]" {{ visual_edit field="media" inline_edit="true" toolbar="true" }}>
         {{ if media }}
             {{ partial:builder/components/image :imagePath="media" props_width="2400" props_height="1200" class="w-full h-full object-cover" :loading="_page_hero ? 'eager' : 'lazy'" :priority="_page_hero ? 'true' : 'false'" :blur_load="_page_hero ? 'false' : 'true'" }}
         {{ else }}
