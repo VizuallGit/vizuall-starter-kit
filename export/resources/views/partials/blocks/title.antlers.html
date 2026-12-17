@@ -1,3 +1,7 @@
 {{ _is_placeholder = title | is_default('blocks.title') }}
 
+{{# Pladsholderen vises kun i Live Preview (sag #9, 17/12-2026): en tom blok – eller en, der kun har
+    kittets starttekst – tegnes ikke på den offentlige side. #}}
+{{ if !_is_placeholder || live_preview }}
 <p class="{{ if _is_placeholder }}opacity-50{{ /if }} {{ flow_space }}" {{ visual_edit field="title" inline_edit="true" orderable="true" toolbar="true" scope="{{ id }}" }}>{{ title }}</p>
+{{ /if }}

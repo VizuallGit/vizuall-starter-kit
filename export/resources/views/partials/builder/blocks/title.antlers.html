@@ -3,4 +3,8 @@
     Styles i resources/css/custom-classes.css (.eyebrow). Farve kan sættes pr.
     sektion med --eyebrow-color. #}}
 {{ _flow_space = flow_space ?: 'flow-space-auto' }}
+{{# Pladsholderen vises kun i Live Preview (sag #9, 17/12-2026): en tom blok – eller en, der kun har
+    kittets starttekst – tegnes ikke på den offentlige side. #}}
+{{ if !_is_placeholder || live_preview }}
 <p class="[ eyebrow ]{{ if title_style == 'chip' }} is-chip{{ /if }} {{ if _is_placeholder }}opacity-50{{ /if }} {{ _flow_space }}" {{ visual_edit field="title" inline_edit="true" orderable="true" toolbar="true" scope="{{ id }}" }}>{{ title }}</p>
+{{ /if }}

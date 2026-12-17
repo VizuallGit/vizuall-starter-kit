@@ -38,6 +38,10 @@
 
 {{# The caller can switch moving off (locked_rows replicators); orderable otherwise. #}}
 {{ _orderable = orderable ?? 'true' }}
+{{# Pladsholderen vises kun i Live Preview (sag #9, 17/12-2026): en tom blok – eller en, der kun har
+    kittets starttekst – tegnes ikke på den offentlige side. #}}
+{{ if !_is_placeholder || live_preview }}
 <{{ _tag }} class=" {{ _font_size }} {{ _flow_space }} {{ _block_class }} {{ _size_class }}{{ if _is_placeholder }} opacity-50{{ /if }}" {{ visual_edit field="headline" inline_edit="true" controls="tag:{headline_tag}|font_size:{headline_size}" placeholder="{_placeholder}" orderable="{_orderable}" toolbar="true" scope="{{ id }}"  }}>{{ if _is_placeholder }}{{ _placeholder }}{{ else }}{{ headline }}{{ /if }}</{{ _tag }}>
+{{ /if }}
 
 {{ sve_tw handle="view/partials/blocks/headline" }}

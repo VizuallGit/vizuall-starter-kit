@@ -18,9 +18,13 @@
 
 {{# The caller can switch moving off (locked_rows replicators); orderable otherwise. #}}
 {{ _orderable = orderable ?? 'true' }}
+{{# Pladsholderen vises kun i Live Preview (sag #9, 17/12-2026): en tom blok – eller en, der kun har
+    kittets starttekst – tegnes ikke på den offentlige side. #}}
+{{ if !_is_placeholder || live_preview }}
 <div id="fs-{{ id }}" class="flow-y {{ _block_class }} {{ if _is_placeholder }}opacity-50{{ /if }} {{ _flow_space }}" {{ visual_edit field="richtext" inline_edit="true" placeholder="{_placeholder}" orderable="{_orderable}" toolbar="true" scope="{{ id }}" }}>
     {{ if _is_placeholder }}<p>{{ _placeholder }}</p>{{ else }}{{ richtext }}{{ /if }}
 </div>
+{{ /if }}
 
 {{ sve_tw handle="view/partials/builder/blocks/richtext" }}
 
