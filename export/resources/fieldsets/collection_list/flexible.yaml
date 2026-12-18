@@ -380,7 +380,7 @@ fields:
     field:
       type: text
       display: Tekst når intet matcher
-      default: 'Ingen resultater.'
+      placeholder: 'Ingen resultater.'
   - handle: card
     field:
       type: tab
