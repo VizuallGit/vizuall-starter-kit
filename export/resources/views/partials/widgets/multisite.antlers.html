@@ -1,15 +1,23 @@
-<div class="group relative">
-  <button class="flex items-center gap-2">
-    <span>{{ site:handle | upper }}</span>{{ svg src="arrow-down" }}
+{{#
+    Sprogvælger (widget «Multisite» i header/mobilmenu).
+    Viser kun de sprog, besøgende må se – sprog, der er skjult i MODO° Oversæt, er ikke med.
+    På en side linker hvert sprog til sidens oversættelse (ellers sprogets forside).
+#}}
+{{ if {sites | count} > 1 }}
+<div class="group relative" translate="no">
+  <button type="button" class="flex items-center gap-2 uppercase" aria-haspopup="true" aria-label="{{ trans key='Vælg sprog' }}">
+    <span>{{ site:short_locale ?? site:lang ?? site:handle }}</span>{{ svg src="arrow-down" }}
   </button>
-  <ul class="hidden group-hover:block absolute">
-    {{ sites }}
-      <li>
-        <a class="{{ site:handle === handle ?= 'active' }}" href="{{ url }}">
-          {{ handle }}
-        </a>
-      </li>
-    {{ /sites }}
+  <ul class="hidden group-hover:block group-focus-within:block absolute right-0 z-50 min-w-[10rem] bg-white text-gray-900 shadow-custom_medium py-1">
+    {{ if id }}
+      {{ locales all="true" current_first="false" }}
+        <li><a class="block px-3 py-1.5 hover:bg-gray-100 {{ is_current ?= 'font-semibold' }}" href="{{ if exists }}{{ url }}{{ else }}{{ locale:url }}{{ /if }}" hreflang="{{ locale:lang }}" lang="{{ locale:lang }}" {{ if is_current }}aria-current="true"{{ /if }}>{{ locale:name }}</a></li>
+      {{ /locales }}
+    {{ else }}
+      {{ sites }}
+        <li><a class="block px-3 py-1.5 hover:bg-gray-100 {{ site:handle === handle ?= 'font-semibold' }}" href="{{ url }}" hreflang="{{ lang }}" lang="{{ lang }}">{{ name }}</a></li>
+      {{ /sites }}
+    {{ /if }}
   </ul>
 </div>
-
+{{ /if }}
