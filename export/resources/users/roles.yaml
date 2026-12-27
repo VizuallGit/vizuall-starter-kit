@@ -1,11 +1,11 @@
-# Standardrollen «Redaktør» på MODO°-sites (MODO° Core ≥ 1.20 styrer den).
-# Sider og alle andre samlinger, filer, navigation, globale, taksonomier og formularindsendelser –
-# ikke brugere, blueprints, indstillinger eller værktøjer. Core regner rettighederne ud fra sitets
-# faktiske samlinger og holder rollen ajour (php please modo:redaktoer). Afløser kittets content_editor.
 redaktoer:
   title: Redaktør
   permissions:
     - 'access cp'
+    - 'access feedback utility'
+    - 'access oversaettelse utility'
+    - 'access redirects utility'
+    - 'access seo-geo utility'
     - 'create afdelinger terms'
     - 'create eventkategorier terms'
     - 'create events entries'
@@ -89,6 +89,8 @@ redaktoer:
     - 'reorder saved_sections entries'
     - 'reorder templates entries'
     - 'upload assets assets'
+    - 'use modo seo'
+    - 'use vizuall translate'
     - 'view afdelinger terms'
     - 'view assets assets'
     - 'view contact_form form submissions'
