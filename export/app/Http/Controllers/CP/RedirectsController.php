@@ -39,11 +39,12 @@ class RedirectsController extends Controller
             return back();
         }
 
+        $site = (string) $request->input('site', '');
         $rows = $store->all();
-        $rows[] = ['from' => $path, 'to' => '/', 'status' => 301, 'enabled' => false];
+        $rows[] = ['from' => $path, 'to' => '/', 'status' => 301, 'enabled' => false] + ($site !== '' ? ['site' => $site] : []);
 
         $store->save($rows);
-        $log->forget($path);
+        $log->forget($path, $site);
 
         return back()->with('success', 'Linjen er lagt ind. Sæt målet, og slå den til.');
     }
@@ -53,7 +54,7 @@ class RedirectsController extends Controller
         if ($request->boolean('all')) {
             $log->clear();
         } else {
-            $log->forget((string) $request->input('path', ''));
+            $log->forget((string) $request->input('path', ''), (string) $request->input('site', ''));
         }
 
         return back();

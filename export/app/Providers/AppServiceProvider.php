@@ -221,8 +221,9 @@ class AppServiceProvider extends ServiceProvider
                         'robots' => url('/robots.txt'),
                         'collections' => app(SitemapSettings::class)->collections(),
                         'excluded_collections' => app(SitemapSettings::class)->excluded(),
-                        'search_engines' => app(SitemapSettings::class)->searchEngines(),
-                        'indexable' => app(SitemapSettings::class)->siteIndexable(),
+                        'search_engines' => app(SitemapSettings::class)->searchEngines(''),
+                        'indexable' => app(SitemapSettings::class)->siteIndexable(null, ''),
+                        'firms' => app(SitemapSettings::class)->firms(),
                         'environment' => app()->environment(),
                     ]
                 ))
@@ -301,6 +302,10 @@ class AppServiceProvider extends ServiceProvider
                     'rows' => app(RedirectStore::class)->all(),
                     'statuses' => RedirectStore::STATUSES,
                     'missing' => app(MissingLog::class)->top(),
+                    // Flere firmaer i én multisite: en linje kan gælde ét firma (tom = alle).
+                    'firms' => class_exists(\Vizuall\Modo\Core\Firmaer::class) && \Vizuall\Modo\Core\Firmaer::enabled()
+                        ? array_map(fn ($c) => $c['name'], \Vizuall\Modo\Core\Firmaer::choices())
+                        : [],
                 ])
                 ->routes(function ($router) {
                     $router->post('/', [RedirectsController::class, 'save'])->name('save');

@@ -32,6 +32,11 @@ class RoutesController extends Controller
         $settings->save(is_array($excluded) ? $excluded : []);
         $settings->saveSearchEngines((string) $request->input('search_engines', SitemapSettings::SEARCH_AUTO));
 
+        // Flere firmaer i én multisite: hvert firma kan have sit eget svar ('' = som de fælles).
+        if (is_array($firms = $request->input('search_engines_firm'))) {
+            $settings->saveFirmSearchEngines(array_map('strval', $firms));
+        }
+
         return back()->with('success', 'Sitemappen er opdateret.');
     }
 }

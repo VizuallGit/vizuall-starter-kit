@@ -48,7 +48,7 @@ class HandleRedirects
         $response = $next($request);
 
         if ($response->getStatusCode() === 404) {
-            $this->log->record($path);
+            $this->log->record($path, RedirectStore::firm());
         }
 
         return $response;

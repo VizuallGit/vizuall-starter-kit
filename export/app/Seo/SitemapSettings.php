@@ -19,6 +19,11 @@ use Symfony\Component\Yaml\Yaml;
  * nobody finds.
  *
  * The same file holds the whole site's answer to «må søgemaskiner være her».
+ *
+ * Multisite with several companies (MODO° Core's Firmaer): each company may
+ * have its own answer under `firmaer.<company>.search_engines`, so one domain
+ * can open to Google before the others. A company without its own answer
+ * follows the shared one. A site with one company never writes the key.
  */
 class SitemapSettings
 {
@@ -55,9 +60,10 @@ class SitemapSettings
      * Det er den rigtige vej rundt — en kopi af sitet på et testdomæne skal
      * aldrig i Google, og ingen skal huske at slå det til.
      */
-    public function searchEngines(): string
+    public function searchEngines(?string $firm = null): string
     {
-        $value = (string) ($this->file()['search_engines'] ?? static::SEARCH_AUTO);
+        $own = $this->firmSearchEngines($firm ?? static::firm());
+        $value = $own ?? (string) ($this->file()['search_engines'] ?? static::SEARCH_AUTO);
 
         return in_array($value, [static::SEARCH_AUTO, static::SEARCH_ON, static::SEARCH_OFF], true)
             ? $value
@@ -76,13 +82,94 @@ class SitemapSettings
      * `off` overstyres ikke: har nogen udtrykkeligt sagt «aldrig», gælder det
      * også i kopien.
      */
-    public function siteIndexable(?string $environment = null): bool
+    public function siteIndexable(?string $environment = null, ?string $firm = null): bool
     {
-        return match ($this->searchEngines()) {
+        return match ($this->searchEngines($firm)) {
             static::SEARCH_ON => true,
             static::SEARCH_OFF => false,
             default => ($environment ?? app()->environment()) === 'production',
         };
+    }
+
+    /** The company's own answer, or null when it follows the shared one (always null with one company). */
+    public function firmSearchEngines(string $firm): ?string
+    {
+        if ($firm === '') {
+            return null;
+        }
+
+        $value = $this->file()['firmaer'][$firm]['search_engines'] ?? null;
+
+        return in_array($value, [static::SEARCH_AUTO, static::SEARCH_ON, static::SEARCH_OFF], true) ? $value : null;
+    }
+
+    /**
+     * Save each company's own answer; '' (or anything unknown) means «follow
+     * the shared one» and removes the company's key.
+     *
+     * @param  array<string, string>  $values  company => auto|on|off|''
+     */
+    public function saveFirmSearchEngines(array $values): void
+    {
+        $firms = is_array($this->file()['firmaer'] ?? null) ? $this->file()['firmaer'] : [];
+
+        foreach ($values as $firm => $value) {
+            $firm = (string) $firm;
+
+            if (in_array($value, [static::SEARCH_AUTO, static::SEARCH_ON, static::SEARCH_OFF], true)) {
+                $firms[$firm]['search_engines'] = $value;
+            } else {
+                unset($firms[$firm]['search_engines']);
+            }
+
+            if (empty($firms[$firm])) {
+                unset($firms[$firm]);
+            }
+        }
+
+        if ($firms) {
+            $this->write(['firmaer' => $firms]);
+        } elseif (array_key_exists('firmaer', $this->file())) {
+            $data = $this->file();
+            unset($data['firmaer']);
+            $this->file = $data;
+            $this->write([]);
+        }
+    }
+
+    /**
+     * The company of the site this request is on (MODO° Core ≥ 1.23), or ''
+     * when the installation is one company — or Core is older.
+     */
+    public static function firm(?string $site = null): string
+    {
+        return class_exists(\Vizuall\Modo\Core\Firmaer::class) ? \Vizuall\Modo\Core\Firmaer::of($site) : '';
+    }
+
+    /**
+     * Every company with its answer, for the screen. Empty with one company.
+     *
+     * @return array<string, array{name: string, url: string, own: string|null, value: string, indexable: bool}>
+     */
+    public function firms(): array
+    {
+        if (! class_exists(\Vizuall\Modo\Core\Firmaer::class) || ! \Vizuall\Modo\Core\Firmaer::enabled()) {
+            return [];
+        }
+
+        $out = [];
+
+        foreach (\Vizuall\Modo\Core\Firmaer::choices() as $firm => $c) {
+            $out[$firm] = [
+                'name' => $c['name'],
+                'url' => $c['url'],
+                'own' => $this->firmSearchEngines($firm),
+                'value' => $this->searchEngines($firm),
+                'indexable' => $this->siteIndexable(null, $firm),
+            ];
+        }
+
+        return $out;
     }
 
     public function saveSearchEngines(string $value): void

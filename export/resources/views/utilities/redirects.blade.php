@@ -16,6 +16,7 @@
                     <th>Fra</th>
                     <th>Til</th>
                     <th>Type</th>
+                    @if (! empty($firms))<th>Firma</th>@endif
                     <th>Til&nbsp;/&nbsp;fra</th>
                 </tr>
             </thead>
@@ -35,6 +36,14 @@
                                 @endforeach
                             </select>
                         </td>
+                        @if (! empty($firms))
+                            <td>
+                                <select name="rows[{{ $i }}][site]" class="input-text">
+                                    <option value="">Alle</option>
+                                    @foreach ($firms as $key => $name)<option value="{{ $key }}" @selected(($row['site'] ?? '') === $key)>{{ $name }}</option>@endforeach
+                                </select>
+                            </td>
+                        @endif
                         <td>
                             <input type="hidden" name="rows[{{ $i }}][enabled]" value="0" />
                             <input type="checkbox" name="rows[{{ $i }}][enabled]" value="1" @checked($row['enabled']) />
@@ -54,6 +63,14 @@
                                 @endforeach
                             </select>
                         </td>
+                        @if (! empty($firms))
+                            <td>
+                                <select name="rows[{{ $i }}][site]" class="input-text">
+                                    <option value="">Alle</option>
+                                    @foreach ($firms as $key => $name)<option value="{{ $key }}">{{ $name }}</option>@endforeach
+                                </select>
+                            </td>
+                        @endif
                         <td>
                             <input type="hidden" name="rows[{{ $i }}][enabled]" value="0" />
                             <input type="checkbox" name="rows[{{ $i }}][enabled]" value="1" checked />
@@ -69,6 +86,9 @@
                 En linje forsvinder ved at tømme den og gemme. Både Fra og Til må ende på
                 <code>/*</code> — så følger resten af adressen med over.
                 Rækkefølgen er prioriteten: den første der passer, vinder.
+                @if (! empty($firms))
+                    <br>Firma: en linje kan gælde ét firma (dets domæne) eller alle. Firmaets egne linjer prøves før dem, der gælder alle.
+                @endif
             </p>
         </div>
     </form>
@@ -84,6 +104,7 @@
             <thead>
                 <tr>
                     <th>Adresse</th>
+                    @if (! empty($firms))<th>Firma</th>@endif
                     <th>Gange</th>
                     <th>Sidst</th>
                     <th></th>
@@ -93,17 +114,20 @@
                 @foreach ($missing as $miss)
                     <tr>
                         <td><code>{{ $miss['path'] }}</code></td>
+                        @if (! empty($firms))<td>{{ $firms[$miss['site'] ?? ''] ?? '–' }}</td>@endif
                         <td>{{ $miss['hits'] }}</td>
                         <td>{{ $miss['last_seen'] ? \Illuminate\Support\Carbon::parse($miss['last_seen'])->diffForHumans() : '' }}</td>
                         <td class="text-right whitespace-nowrap">
                             <form method="POST" action="{{ cp_route('utilities.redirects.promote') }}" class="inline">
                                 @csrf
                                 <input type="hidden" name="path" value="{{ $miss['path'] }}" />
+                                @isset($miss['site'])<input type="hidden" name="site" value="{{ $miss['site'] }}" />@endisset
                                 <button type="submit" class="btn-xs">Lav en omdirigering</button>
                             </form>
                             <form method="POST" action="{{ cp_route('utilities.redirects.forget') }}" class="inline">
                                 @csrf
                                 <input type="hidden" name="path" value="{{ $miss['path'] }}" />
+                                @isset($miss['site'])<input type="hidden" name="site" value="{{ $miss['site'] }}" />@endisset
                                 <button type="submit" class="btn-xs">Glem</button>
                             </form>
                         </td>

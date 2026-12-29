@@ -32,6 +32,7 @@
             Nej, aldrig — sitet er live, men skal ikke findes endnu
         </label>
 
+        @if (empty($firms ?? []))
         <p class="text-2xs mb-4 {{ $indexable ? 'text-gray-600' : 'text-red-500' }}">
             @if ($indexable)
                 Lige nu: sitet må findes. Enkelte sider kan stadig holdes ude på deres SEO-fane.
@@ -39,6 +40,26 @@
                 Lige nu: <strong>hele sitet er holdt ude.</strong> Hver side får <code>noindex</code>, og robots.txt lukker helt af.
             @endif
         </p>
+        @else
+        {{-- Flere firmaer i én multisite: hvert domæne kan åbnes for søgemaskiner for sig. --}}
+        <p class="text-2xs text-gray-600 mb-1">Valget ovenfor er det fælles. Pr. firma:</p>
+        <table class="data-table mb-4">
+            @foreach ($firms as $key => $f)
+                <tr>
+                    <td><strong>{{ $f['name'] }}</strong> <span class="text-gray-600">{{ preg_replace('#^https?://#', '', $f['url']) }}</span></td>
+                    <td>
+                        <select name="search_engines_firm[{{ $key }}]" class="input-text">
+                            <option value="" @selected($f['own'] === null)>Som det fælles</option>
+                            <option value="auto" @selected($f['own'] === 'auto')>Følg miljøet</option>
+                            <option value="on" @selected($f['own'] === 'on')>Ja, altid</option>
+                            <option value="off" @selected($f['own'] === 'off')>Nej, aldrig</option>
+                        </select>
+                    </td>
+                    <td class="text-2xs {{ $f['indexable'] ? 'text-gray-600' : 'text-red-500' }}">{!! $f['indexable'] ? 'Må findes' : '<strong>Holdt ude</strong> (noindex, robots.txt lukket)' !!}</td>
+                </tr>
+            @endforeach
+        </table>
+        @endif
 
         <p class="text-2xs text-gray-600 mb-2">Hvilke samlinger må komme i sitemappen?</p>
 

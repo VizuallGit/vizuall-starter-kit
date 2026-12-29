@@ -57,7 +57,8 @@ class SitemapController extends Controller
     {
         $lines = [];
 
-        foreach ($store->all() as $row) {
+        // One export is one domain: the rows for this company (all rows on a site with one company).
+        foreach ($store->ordered(RedirectStore::firm()) as $row) {
             if (! $row['enabled']) {
                 continue;
             }

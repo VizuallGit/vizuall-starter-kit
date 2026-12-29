@@ -133,7 +133,7 @@ class Sitemap
             return 'Hele samlingen er holdt ude';
         }
 
-        if ($this->redirects->match((string) parse_url($entry->url() ?: '', PHP_URL_PATH))) {
+        if ($this->redirects->match((string) parse_url($entry->url() ?: '', PHP_URL_PATH), RedirectStore::firm($entry->locale()))) {
             return 'En omdirigering sender adressen videre';
         }
 

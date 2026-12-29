@@ -18,6 +18,13 @@ use Symfony\Component\Yaml\Yaml;
  *
  *     from: /blog/*   to: /nyheder/*   →   /blog/2024/foo  →  /nyheder/2024/foo
  *     from: /blog/*   to: /nyheder     →   /blog/2024/foo  →  /nyheder
+ *
+ * Multisite with several companies (MODO° Core's Firmaer, `modo_group` in
+ * resources/sites.yaml): a row may carry `site`, the company it belongs to —
+ * `/kontakt` on hejtruckcenter.dk and `/kontakt` on nyscan.dk can go to two
+ * different places. A row without `site` applies to every company. The
+ * company's own rows are tried before the shared ones. A site with one
+ * company never writes the key, so its file stays exactly as it was.
  */
 class RedirectStore
 {
@@ -85,11 +92,12 @@ class RedirectStore
      *
      * @return array{to: string, status: int}|null
      */
-    public function match(string $path): ?array
+    public function match(string $path, ?string $firm = null): ?array
     {
         $needle = $this->normalise($path);
+        $firm ??= static::firm();
 
-        foreach ($this->all() as $row) {
+        foreach ($this->ordered($firm) as $row) {
             if (! $row['enabled']) {
                 continue;
             }
@@ -102,6 +110,36 @@ class RedirectStore
         }
 
         return null;
+    }
+
+    /**
+     * The rows that apply to `$firm`, in the order they are tried: the
+     * company's own first, then the shared ones (no `site`). With one company
+     * that is simply every row in the file's order.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function ordered(string $firm): array
+    {
+        $rows = $this->all();
+
+        if ($firm === '') {
+            return array_values(array_filter($rows, fn ($row) => ($row['site'] ?? '') === ''));
+        }
+
+        $own = array_filter($rows, fn ($row) => ($row['site'] ?? '') === $firm);
+        $shared = array_filter($rows, fn ($row) => ($row['site'] ?? '') === '');
+
+        return array_values(array_merge($own, $shared));
+    }
+
+    /**
+     * The company of the site this request is on (MODO° Core ≥ 1.23), or ''
+     * when the installation is one company — or Core is older.
+     */
+    public static function firm(?string $site = null): string
+    {
+        return class_exists(\Vizuall\Modo\Core\Firmaer::class) ? \Vizuall\Modo\Core\Firmaer::of($site) : '';
     }
 
     /** Where this one row sends `$needle`, or null if it does not match it. */
@@ -145,13 +183,14 @@ class RedirectStore
         }
 
         $status = (int) ($row['status'] ?? 301);
+        $site = trim((string) ($row['site'] ?? ''));
 
         return [
             'from' => $from,
             'to' => $this->isAbsolute($to) ? $to : $this->normalise($to, false),
             'status' => in_array($status, static::STATUSES, true) ? $status : 301,
             'enabled' => (bool) ($row['enabled'] ?? true),
-        ];
+        ] + ($site !== '' ? ['site' => $site] : []);
     }
 
     /**

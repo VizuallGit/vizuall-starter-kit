@@ -31,6 +31,13 @@ use Statamic\Tags\Tags;
  * The body and heading font files are preloaded (FontPreload), read from
  * the same two files, so a font changed in the Theme panel is the one
  * preloaded on the next request — an Adobe kit's fonts too.
+ *
+ * Multisite with several companies (MODO° Core's Firmaer, `modo_group` in
+ * resources/sites.yaml): a company may have `resources/css/firmaer/<company>.css`
+ * with only the `@theme` lines that differ, and `public/fonts/firmaer/<company>.css`
+ * for its fonts. They are read after site.css / fonts.css for the site being
+ * shown, and their values win — same sections, same build, other variables.
+ * A site with one company never looks for them.
  */
 class ThemeTokens extends Tags
 {
@@ -67,15 +74,35 @@ class ThemeTokens extends Tags
     }
 
     /** `<link>` to public/fonts/fonts.css, or nothing while there is no such file. */
-    public static function fontsLink(): string
+    public static function fontsLink(?string $firm = null): string
     {
         $file = public_path('fonts/fonts.css');
+        $out = is_file($file) ? '<link rel="stylesheet" href="/fonts/fonts.css?v='.filemtime($file).'">' : '';
 
-        if (! is_file($file)) {
-            return '';
+        // The company's own fonts, after the shared ones.
+        $firm ??= static::firm();
+        $own = $firm !== '' ? public_path('fonts/firmaer/'.$firm.'.css') : null;
+
+        if ($own && is_file($own)) {
+            $out .= '<link rel="stylesheet" href="/fonts/firmaer/'.rawurlencode($firm).'.css?v='.filemtime($own).'">';
         }
 
-        return '<link rel="stylesheet" href="/fonts/fonts.css?v='.filemtime($file).'">';
+        return $out;
+    }
+
+    /**
+     * The company of the site being shown (MODO° Core ≥ 1.23), or '' when the
+     * installation is one company — or Core is older.
+     */
+    public static function firm(?string $site = null): string
+    {
+        return class_exists(\Vizuall\Modo\Core\Firmaer::class) ? \Vizuall\Modo\Core\Firmaer::of($site) : '';
+    }
+
+    /** The company's theme file: only the `@theme` lines that differ from site.css. */
+    public static function firmCss(string $firm): string
+    {
+        return resource_path('css/firmaer/'.$firm.'.css');
     }
 
     /**
@@ -84,9 +111,11 @@ class ThemeTokens extends Tags
      * kit's CSS chains to p.typekit.net before its fonts apply, so that host
      * is preconnected.
      */
-    public static function fontPreloads(array $tokens): string
+    public static function fontPreloads(array $tokens, ?string $firm = null): string
     {
-        $file = public_path('fonts/fonts.css');
+        $firm ??= static::firm();
+        $own = $firm !== '' ? public_path('fonts/firmaer/'.$firm.'.css') : null;
+        $file = $own && is_file($own) ? $own : public_path('fonts/fonts.css');
 
         if (! is_file($file)) {
             return '';
@@ -131,7 +160,7 @@ class ThemeTokens extends Tags
      *
      * @return array<string, string>
      */
-    public static function tokens(): array
+    public static function tokens(?string $firm = null): array
     {
         $css = @file_get_contents(resource_path('css/site.css'));
 
@@ -139,6 +168,44 @@ class ThemeTokens extends Tags
             return [];
         }
 
+        [$tokens, $pointers] = static::themeBlocks($css);
+
+        // The company's own lines win over site.css: a literal replaces a
+        // pointer and the other way round.
+        $firm ??= static::firm();
+        $own = $firm !== '' ? @file_get_contents(static::firmCss($firm)) : false;
+
+        if ($own) {
+            [$ownTokens, $ownPointers] = static::themeBlocks($own);
+
+            foreach ($ownTokens as $name => $value) {
+                unset($pointers[$name]);
+                $tokens[$name] = $value;
+            }
+
+            foreach ($ownPointers as $name => $pointer) {
+                unset($tokens[$name]);
+                $pointers[$name] = $pointer;
+            }
+        }
+
+        // A highlight comes along only when the color it points at is one we serve.
+        foreach ($pointers as $name => [$value, $target]) {
+            if (isset($tokens[$target])) {
+                $tokens[$name] = $value;
+            }
+        }
+
+        return $tokens;
+    }
+
+    /**
+     * The tokens and highlights in one CSS file's `@theme` blocks.
+     *
+     * @return array{0: array<string, string>, 1: array<string, array{0: string, 1: string}>}
+     */
+    private static function themeBlocks(string $css): array
+    {
         preg_match_all('/@theme\b[^{]*\{([^}]*)\}/', $css, $blocks);
 
         $tokens = [];
@@ -164,13 +231,6 @@ class ThemeTokens extends Tags
             }
         }
 
-        // A highlight comes along only when the color it points at is one we serve.
-        foreach ($pointers as $name => [$value, $target]) {
-            if (isset($tokens[$target])) {
-                $tokens[$name] = $value;
-            }
-        }
-
-        return $tokens;
+        return [$tokens, $pointers];
     }
 }
