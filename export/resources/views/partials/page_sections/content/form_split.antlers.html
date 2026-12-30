@@ -35,14 +35,36 @@
         </div>
             {{ /if }}
             {{ if form_picker }}
-                {{ form:create :in="form_picker" class="[ cub-form ]" }}
+                {{ form:create :in="form_picker" class="[ cub-form ]" js="{modo_form:js :in='form_picker'}" }}
+                    {{ if js_driver }}<script src="/vendor/statamic/frontend/js/helpers.js"></script>{{ /if }}
                     {{ if success }}<p class="[ ok ]" role="status">{{ success_text ?: ('Tak! Vi vender tilbage hurtigst muligt.' | trans) }}</p>{{ /if }}
                     {{ if errors }}<ul class="[ errors ]" role="alert">{{ errors }}<li>{{ value }}</li>{{ /errors }}</ul>{{ /if }}
                     {{ fields }}
+                        {{# «Vis kun hvis …»: feltet ligger i en <template>, og Alpine viser det, når reglen er opfyldt. #}}
+                        {{ if show_field && ! (show_field | contains('showField([],')) }}<template x-if="{{ show_field }}">{{ /if }}
+                        {{ if is_informative || type == 'spacer' }}
+                        <div class="[ field-info ]">{{ field }}</div>
+                        {{ elseif type == 'group' }}
+                        <fieldset class="[ field-group ]">
+                            <legend>{{ display }}</legend>
+                            {{ fields }}
+                                {{ if show_field && ! (show_field | contains('showField([],')) }}<template x-if="{{ show_field }}">{{ /if }}<label class="[ field ]"><span>{{ display }}</span>{{ field }}</label>{{ if show_field && ! (show_field | contains('showField([],')) }}</template>{{ /if }}
+                            {{ /fields }}
+                        </fieldset>
+                        {{ elseif type == 'radio' || type == 'yes_no' || type == 'opinion_scale' || type == 'image_choice' || type == 'ranking' || type == 'checkboxes' }}
+                        <div role="group" aria-label="{{ display | sanitize }}" class="[ field ] w-{{ width ?: 100 }}">
+                            <span>{{ display }}{{ if validate | contains('required') }} *{{ /if }}</span>
+                            <div class="[ choices ]">{{ field }}</div>
+                            {{ if instructions }}<small id="{{ id }}-instructions">{{ instructions }}</small>{{ /if }}
+                        </div>
+                        {{ else }}
                         <label class="[ field ] w-{{ width ?: 100 }}">
                             <span>{{ display }}{{ if validate | contains('required') }} *{{ /if }}</span>
                             {{ field }}
+                            {{ if instructions }}<small id="{{ id }}-instructions">{{ instructions }}</small>{{ /if }}
                         </label>
+                        {{ /if }}
+                        {{ if show_field && ! (show_field | contains('showField([],')) }}</template>{{ /if }}
                     {{ /fields }}
                     <input type="text" name="{{ honeypot ?? 'honeypot' }}" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
                     <div class="w-100"><button class="btn bg-(--color-button-one) text-(--color-button-one-text)" type="submit">{{ button_text ?: ('Send' | trans) }}</button></div>
@@ -90,7 +112,12 @@
     .field { display: flex; flex-direction: column; gap: .5rem; flex: 1 1 100%; font-size: var(--size-xxs); }
     .field.w-50 { flex-basis: calc(50% - var(--size-300) / 2); }
     .field span { opacity: .7; }
-    .field :is(input, textarea, select) { inline-size: 100%; font: inherit; font-size: var(--size-100); color: inherit; background: var(--field-bg); border: 1px solid var(--field-border); border-radius: 0; padding: .9rem 1rem; }
+    .field-info, .field-group { flex: 1 1 100%; }
+    .field-group { display: grid; gap: var(--size-300); margin: 0; padding: 0; border: 0; }
+    .choices { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+    .choices br { display: none; }
+    .field label { display: inline-flex; align-items: center; gap: .5rem; }
+    .field :is(input:not([type="radio"], [type="checkbox"], [type="range"]), textarea, select) { inline-size: 100%; font: inherit; font-size: var(--size-100); color: inherit; background: var(--field-bg); border: 1px solid var(--field-border); border-radius: 0; padding: .9rem 1rem; }
     .field textarea { min-block-size: 8rem; resize: vertical; }
     .field :is(input, textarea):focus { outline: 2px solid var(--color-primary); outline-offset: 1px; }
     .w-100 { flex-basis: 100%; }

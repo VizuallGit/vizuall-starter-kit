@@ -9,13 +9,37 @@
 {{ if form_picker }}
     {{# Felterne kommer fra den valgte formulars blueprint — vælges en anden
         formular, skifter felterne med. #}}
-    {{ form:create :in="form_picker" class="widget-form" }}
+    {{ form:create :in="form_picker" class="widget-form" js="{modo_form:js :in='form_picker'}" }}
+        {{ if js_driver }}<script src="/vendor/statamic/frontend/js/helpers.js"></script>{{ /if }}
         {{ fields }}
+            {{# «Vis kun hvis …»: feltet ligger i en <template>, og Alpine viser det, når reglen er opfyldt. #}}
+            {{ if type == 'radio' || type == 'yes_no' || type == 'opinion_scale' || type == 'image_choice' || type == 'ranking' || type == 'checkboxes' || type == 'toggle' }}{{ once }}<style>.form-choice { line-height: 1.6; } .form-choice label { display: inline-flex; align-items: center; gap: .45em; margin-inline-end: 1em; }</style>{{ /once }}{{ /if }}
+            {{ if show_field && ! (show_field | contains('showField([],')) }}<template x-if="{{ show_field }}">{{ /if }}
+            {{ if is_informative || type == 'spacer' }}
+            <div class="[ form-field ]">{{ field }}</div>
+            {{ elseif type == 'group' }}
+            <fieldset class="[ form-field ]">
+                <legend>{{ display }}</legend>
+                {{ fields }}
+                    {{ if show_field && ! (show_field | contains('showField([],')) }}<template x-if="{{ show_field }}">{{ /if }}<div><label for="{{ id }}">{{ display }}</label>{{ field }}</div>{{ if show_field && ! (show_field | contains('showField([],')) }}</template>{{ /if }}
+                {{ /fields }}
+            </fieldset>
+            {{ elseif type == 'radio' || type == 'yes_no' || type == 'opinion_scale' || type == 'image_choice' || type == 'ranking' || type == 'checkboxes' }}
+            <div class="[ form-field ] form-choice" role="group" aria-label="{{ display | sanitize }}">
+                <div>{{ display }}</div>
+                {{ field }}
+                {{ if instructions }}<p class="[ form-help ]" id="{{ id }}-instructions">{{ instructions }}</p>{{ /if }}
+                {{ if error }}<p class="[ form-error ]">{{ error }}</p>{{ /if }}
+            </div>
+            {{ else }}
             <div class="[ form-field ]">
                 <label for="{{ id }}">{{ display }}</label>
                 {{ field }}
+                {{ if instructions }}<p class="[ form-help ]" id="{{ id }}-instructions">{{ instructions }}</p>{{ /if }}
                 {{ if error }}<p class="[ form-error ]">{{ error }}</p>{{ /if }}
             </div>
+            {{ /if }}
+            {{ if show_field && ! (show_field | contains('showField([],')) }}</template>{{ /if }}
         {{ /fields }}
         <input type="text" name="{{ honeypot ?? 'honeypot' }}" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit" class="btn">{{ button_text ?? 'Send' }}</button>

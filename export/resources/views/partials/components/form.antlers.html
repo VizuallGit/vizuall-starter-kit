@@ -1,4 +1,5 @@
-{{ form:create :in="formpicker" class="grid grid-cols-12 gap-200" :redirect="form_redirect" }}
+{{ form:create :in="formpicker" class="grid grid-cols-12 gap-200" :redirect="form_redirect" js="{modo_form:js :in='formpicker'}" }}
+    {{ if js_driver }}<script src="/vendor/statamic/frontend/js/helpers.js"></script>{{ /if }}
 {{ if (form:errors) }}
     <p>Der var desværre noget der gik forkert:</p>
     <ul>
@@ -9,13 +10,45 @@
 {{ /if }}
 
 {{ fields }}
-    {{ if type == "checkboxes" }}
+    {{# «Vis kun hvis …»: feltet ligger i en <template>, og Alpine viser det, når reglen er opfyldt. #}}
+    {{ if type == 'radio' || type == 'yes_no' || type == 'opinion_scale' || type == 'image_choice' || type == 'ranking' || type == 'checkboxes' || type == 'toggle' }}{{ once }}<style>.form-choice { line-height: 1.6; } .form-choice label { display: inline-flex; align-items: center; gap: .45em; margin-inline-end: 1em; }</style>{{ /once }}{{ /if }}
+    {{ if show_field && ! (show_field | contains('showField([],')) }}<template x-if="{{ show_field }}">{{ /if }}
+    {{ if is_informative || type == 'spacer' }}
+    <div class="col-span-12">{{ field }}</div>
+    {{ elseif type == 'group' }}
+    <fieldset class="col-span-12 grid gap-200">
+        <legend class="mb-2 font-bold">{{ display }}</legend>
+        {{ fields }}
+            {{ if show_field && ! (show_field | contains('showField([],')) }}<template x-if="{{ show_field }}">{{ /if }}<label class="block"><span class="block mb-2">{{ display }}</span>{{ field }}</label>{{ if show_field && ! (show_field | contains('showField([],')) }}</template>{{ /if }}
+        {{ /fields }}
+    </fieldset>
+    {{ elseif type == "checkboxes" }}
     <div class="col-span-12 [&_div]:grid [&_div]:grid-cols-2 ">
         <span class=" mb-2 block">{{ display }}</span>
-        <div class="text-xs">
+        <div class="text-xs form-choice">
             {{ field }}
         </div>
-        
+        {{ if instructions }}<p class="text-xs text-gray-500" id="{{ id }}-instructions">{{ instructions }}</p>{{ /if }}
+        {{ if error }}<p class="text-gray-500">{{ error }}</p>{{ /if }}
+    </div>
+    {{ elseif type == 'radio' || type == 'yes_no' || type == 'opinion_scale' || type == 'image_choice' || type == 'ranking' }}
+    <div class="col-span-12 {{ width == '25' ?= 'md:col-span-3' }}{{ width == '33' ?= 'md:col-span-4' }}{{ width == '50' ?= 'md:col-span-6' }}{{ width == '66' ?= 'md:col-span-8' }}{{ width == '75' ?= 'md:col-span-9' }}{{ width == '100' ?= 'md:col-span-12' }}">
+        <div role="group" aria-label="{{ display | sanitize }}" class="leading-none">
+            <span class="text-xxs gap-1 mb-1.5 font-bold flex items-start">
+                {{ display }}
+                {{ if validate | contains:required }}
+                    <sup class=" text-[1.2em] top-3.5">*</sup>
+                {{ /if }}
+            </span>
+            <div class="relative form-choice">
+                {{ field }}
+
+            </div>
+        </div>
+        {{ if instructions }}<p class="text-xs text-gray-500" id="{{ id }}-instructions">{{ instructions }}</p>{{ /if }}
+        {{ if error }}
+            <p class="text-gray-500">{{ error }}</p>
+        {{ /if }}
     </div>
     {{ else }}
     <div class="col-span-12 {{ width == '25' ?= 'md:col-span-3' }}{{ width == '33' ?= 'md:col-span-4' }}{{ width == '50' ?= 'md:col-span-6' }}{{ width == '66' ?= 'md:col-span-8' }}{{ width == '75' ?= 'md:col-span-9' }}{{ width == '100' ?= 'md:col-span-12' }}">
@@ -26,18 +59,18 @@
                     <sup class=" text-[1.2em] top-3.5">*</sup>
                 {{ /if }}
             </span>
-            <div class="relative">
+            <div class="relative{{ if type == 'radio' || type == 'yes_no' || type == 'opinion_scale' || type == 'image_choice' || type == 'ranking' || type == 'checkboxes' || type == 'toggle' }} form-choice{{ /if }}">
                 {{ field }}
 
             </div>
         </label>
+        {{ if instructions }}<p class="text-xs text-gray-500" id="{{ id }}-instructions">{{ instructions }}</p>{{ /if }}
         {{ if error }}
             <p class="text-gray-500">{{ error }}</p>
         {{ /if }}
     </div>
-    {{ endif }}
-   
-
+    {{ /if }}
+    {{ if show_field && ! (show_field | contains('showField([],')) }}</template>{{ /if }}
 {{ /fields }}
 <div class="col-span-12">
     <button class="btn {{ btn_class }}">{{ button_text ?? 'Send besked' }}</button>
