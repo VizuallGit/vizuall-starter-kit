@@ -42,5 +42,5 @@
 <div class="col-span-12">
     <button class="btn {{ btn_class }}">{{ button_text ?? 'Send besked' }}</button>
 </div>
-<input type="text" name="adresse" class="hidden" />
+<input type="text" name="{{ honeypot ?? 'honeypot' }}" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
 {{ /form:create }}
