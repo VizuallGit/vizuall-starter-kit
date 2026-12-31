@@ -144,8 +144,11 @@ class SectionCatalog extends Tags
     protected static function startValue($field)
     {
         $config = $field->config();
+        // En tom `default` på det sted, hvor feltet genbruges, betyder «start tomt her».
+        $starterTomt = array_key_exists('default', $config) && in_array($config['default'], [null, '', []], true);
+        $start = array_key_exists('sve_dummy', $config) && ! $starterTomt ? $config['sve_dummy'] : $field->defaultValue();
 
-        return static::fillRows($config, array_key_exists('sve_dummy', $config) ? $config['sve_dummy'] : $field->defaultValue());
+        return static::fillRows($config, $start);
     }
 
     /** Lægger eksempelindhold i de rækker, hvor det mangler. Resten udfylder Statamic selv. */
