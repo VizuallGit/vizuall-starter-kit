@@ -11,7 +11,7 @@ fields:
     field: builder.content_block.content_block
     config:
       display: Indhold
-      default:
+      sve_dummy:
         - type: title
           title: Overtitel
           title_style: eyebrow
@@ -55,7 +55,7 @@ fields:
       container: assets
       max_files: 1
       display: Baggrundsbillede
-      default: dummy/hero-kontor.jpg
+      sve_dummy: dummy/hero-kontor.jpg
   - handle: is_page_hero
     field:
       type: toggle

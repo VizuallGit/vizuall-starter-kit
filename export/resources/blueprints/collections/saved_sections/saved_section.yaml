@@ -30,7 +30,7 @@ tabs:
             handle: preview_image
             field:
               type: assets
-              container: assets
+              container: system
               folder: saved-sections
               max_files: 1
               display: 'Preview'

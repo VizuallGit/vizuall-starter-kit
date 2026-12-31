@@ -14,7 +14,7 @@ fields:
       unique_sets:
         - content
         - media
-      default:
+      sve_dummy:
         - type: content
         - type: media
       actions: false
@@ -36,7 +36,7 @@ fields:
                   field: content_block.content_block
                   config:
                     display: Blocks
-                    default:
+                    sve_dummy:
                       - type: headline
                       - type: richtext
                       - type: links

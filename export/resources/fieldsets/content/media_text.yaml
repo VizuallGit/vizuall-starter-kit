@@ -9,7 +9,7 @@ fields:
       type: replicator
       display: 'Blokke'
       sve_breakpoint_order: true
-      default:
+      sve_dummy:
         - type: content
           enabled: true
           content_block:

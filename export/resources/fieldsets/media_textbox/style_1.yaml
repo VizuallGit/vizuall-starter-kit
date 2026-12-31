@@ -11,7 +11,7 @@ fields:
       type: replicator
       display: Blocks
       sve_breakpoint_order: true
-      default:
+      sve_dummy:
         - type: content
         - type: media
       collapse: accordion

@@ -12,7 +12,7 @@ fields:
       display: List
       collapse: true
       button_label: 'Tilføj punkt'
-      default:
+      sve_dummy:
         - type: item
         - type: item
         - type: item
@@ -41,7 +41,7 @@ fields:
                       - icon
                       - title
                       - text
-                    default:
+                    sve_dummy:
                       - type: icon
                       - type: title
                       - type: text
@@ -63,7 +63,7 @@ fields:
                                 field:
                                   type: text
                                   display: Title
-                                  default: 'Eu libero'
+                                  sve_dummy: 'Eu libero'
                               -
                                 handle: font_size
                                 field: common.font_size
@@ -88,7 +88,7 @@ fields:
                                   remove_empty_nodes: false
                                   type: bard
                                   display: Text
-                                  default:
+                                  sve_dummy:
                                     -
                                       type: paragraph
                                       content:

@@ -11,7 +11,7 @@ fields:
     field: builder.content_block.content_block
     config:
       display: Indhold
-      default:
+      sve_dummy:
         - type: headline
           headline:
             - type: text

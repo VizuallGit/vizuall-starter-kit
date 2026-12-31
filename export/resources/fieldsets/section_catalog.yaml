@@ -12,7 +12,7 @@ fields:
     field: builder.content_block.content_block
     config:
       display: Intro
-      default:
+      sve_dummy:
         -
           type: title
           title: Sektioner

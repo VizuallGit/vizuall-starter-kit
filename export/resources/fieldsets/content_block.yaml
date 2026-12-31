@@ -11,7 +11,7 @@ fields:
       type: replicator
       display: 'Content Block'
       collapse: accordion
-      default:
+      sve_dummy:
         - type: headline
         - type: richtext
         - type: links

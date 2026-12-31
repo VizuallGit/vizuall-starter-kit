@@ -18,7 +18,7 @@ fields:
       type: bard
       display: Heading
       duplicate: false
-      default:
+      sve_dummy:
         -
           type: heading
           attrs:

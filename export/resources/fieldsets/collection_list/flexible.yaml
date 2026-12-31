@@ -9,7 +9,7 @@ fields:
     field: builder.content_block.content_block
     config:
       display: Overskrift
-      default:
+      sve_dummy:
         - type: title
           title: Oversigt
           title_style: eyebrow

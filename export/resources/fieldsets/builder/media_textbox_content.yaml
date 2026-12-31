@@ -10,7 +10,7 @@ fields:
     field: builder.content_block.content_block
     config:
       display: 'Blokke'
-      default:
+      sve_dummy:
         - type: headline
         - type: richtext
         - type: links

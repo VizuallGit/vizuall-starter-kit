@@ -12,7 +12,7 @@ fields:
       display: Blocks
       collapse: accordion
       button_label: 'Add block'
-      default:
+      sve_dummy:
         - type: headline
       sets:
         items:

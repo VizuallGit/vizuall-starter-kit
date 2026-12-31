@@ -11,7 +11,7 @@ fields:
       type: replicator
       display: 'Indholdsblok'
       collapse: accordion
-      default:
+      sve_dummy:
         - type: headline
         - type: richtext
         - type: links

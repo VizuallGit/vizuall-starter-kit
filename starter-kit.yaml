@@ -92,6 +92,8 @@ export_paths:
   - config/statamic-visual-editor.php
   - config/statamic/editions.php
   - config/statamic/live_preview.php
+  - config/statamic/assets.php
+  - config/filesystems.php
   - config/statamic/git.php
   - routes/console.php
   - resources/addons/visual-editor.yaml
@@ -143,16 +145,16 @@ modules:
       - resources/visual-editor/tw/hero
       - resources/visual-editor/tw/media_textbox
       - resources/visual-editor/tw/other_section
-      - public/assets/set-previews
+      - public/system/set-previews
       - content/collections/pages/cookie-og-privatlivspolitik.md
       - content/collections/saved_sections
-      - public/assets/saved-sections
+      - public/system/saved-sections
       - resources/fieldsets/content
       - resources/fieldsets/builder
       - resources/fieldsets/section_catalog.yaml
       - resources/views/partials/builder
       - resources/visual-editor/tw/static_section
-      - public/assets/placeholders
+      - public/system/placeholders
       - resources/blueprints/globals/visninger.yaml
       - content/globals/visninger.yaml
       - content/globals/default/visninger.yaml

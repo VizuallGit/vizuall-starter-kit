@@ -20,7 +20,7 @@ fields:
                   field:
                     type: text
                     display: Title
-                    default: 'Indtast title text'
+                    sve_dummy: 'Indtast title text'
             headline:
               display: Headline
               icon: fieldtype-text

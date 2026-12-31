@@ -11,7 +11,7 @@ fields:
     field: builder.content_block.content_block
     config:
       display: 'Venstre spalte'
-      default:
+      sve_dummy:
         - type: title
           title: Om os
           title_style: eyebrow
@@ -29,7 +29,7 @@ fields:
     config:
       display: 'Højre spalte'
       instructions: 'Tom = kun én spalte.'
-      default:
+      sve_dummy:
         - type: richtext
           richtext:
             - type: paragraph
@@ -59,7 +59,7 @@ fields:
             type: text
             display: 'Etiket'
             width: 66
-      default:
+      sve_dummy:
         - value: 25+
           label: 'År med erfaring'
           _visual_id: c75c33cf-ab95-4c76-9049-d04216e858d7

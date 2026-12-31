@@ -17,7 +17,7 @@ fields:
       unique_sets:
         - media
         - form
-      default:
+      sve_dummy:
         - type: media
         - type: form
       sets:
@@ -40,7 +40,7 @@ fields:
                     display: Blocks
                     collapse: accordion
                     button_label: 'Add block'
-                    default:
+                    sve_dummy:
                       - type: headline
                       - type: richtext
                     sets:

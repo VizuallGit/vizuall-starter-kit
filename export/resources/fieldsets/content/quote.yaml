@@ -10,18 +10,18 @@ fields:
     field:
       type: textarea
       display: Citat
-      default: 'Et kort og rammende citat fra en kunde, en samarbejdspartner eller en medarbejder – gerne et, der siger noget konkret.'
+      sve_dummy: 'Et kort og rammende citat fra en kunde, en samarbejdspartner eller en medarbejder – gerne et, der siger noget konkret.'
   - handle: author
     field:
       type: text
       display: 'Navn og titel'
-      default: 'Fornavn Efternavn, direktør'
+      sve_dummy: 'Fornavn Efternavn, direktør'
   - handle: note
     field:
       type: text
       display: 'Kilde / note'
       instructions: 'Lille tekst under navnet.'
-      default: 'Virksomhed A/S'
+      sve_dummy: 'Virksomhed A/S'
   - handle: decor
     field:
       type: assets

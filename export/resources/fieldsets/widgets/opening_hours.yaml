@@ -34,7 +34,7 @@ fields:
             type: text
             display: Tid
             width: 50
-      default:
+      sve_dummy:
         -
           day: Mandag
           time: '9.00 - 16.00'

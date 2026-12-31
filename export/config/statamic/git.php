@@ -106,6 +106,7 @@ return [
         resource_path('sites.yaml'),
         // storage_path('forms') er bevidst udeladt: formularindsendelser (persondata) skal ikke i git.
         public_path('assets'),
+        public_path('system'),
         // Theme-panelet, stylesheet-editoren og Modo-moduler skriver filer uden hændelser;
         // de fanges af den planlagte statamic:git:commit (routes/console.php).
         resource_path('css'),

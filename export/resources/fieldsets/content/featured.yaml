@@ -9,7 +9,7 @@ fields:
       type: replicator
       display: 'Blokke'
       locked_rows: true
-      default:
+      sve_dummy:
         - type: heading
           enabled: true
           blocks:
@@ -238,7 +238,7 @@ fields:
                   field:
                     type: replicator
                     display: 'Blokke'
-                    default:
+                    sve_dummy:
                       - type: headline
                       - type: richtext
                     sets:
@@ -292,7 +292,7 @@ fields:
                   field:
                     type: replicator
                     display: 'Indholdsbokse'
-                    default:
+                    sve_dummy:
                       - type: item
                       - type: item
                     max_sets: 2
@@ -312,7 +312,7 @@ fields:
                                   button_label: 'Add block'
                                   type: replicator
                                   display: 'Blokke'
-                                  default:
+                                  sve_dummy:
                                     - type: media
                                     - type: text
                                     - type: text
@@ -346,7 +346,7 @@ fields:
                                                   - icon
                                                   - headline
                                                   - richtext
-                                                default:
+                                                sve_dummy:
                                                   - type: icon
                                                   - type: headline
                                                   - type: richtext
@@ -375,7 +375,7 @@ fields:
                                           fields:
                                             - handle: blocks
                                               field:
-                                                default:
+                                                sve_dummy:
                                                   - type: text
                                                   - type: text
                                                   - type: text
@@ -401,7 +401,7 @@ fields:
                                                               toolbar_mode: floating
                                                               container: assets
                                                               remove_empty_nodes: false
-                                                              default:
+                                                              sve_dummy:
                                                                 - type: paragraph
                                                                   content:
                                                                     - type: text

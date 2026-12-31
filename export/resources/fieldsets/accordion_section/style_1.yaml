@@ -13,7 +13,7 @@ fields:
       display: Blocks
       collapse: accordion
       button_label: 'Add block'
-      default:
+      sve_dummy:
         - type: headline
       sets:
         items:
@@ -28,7 +28,7 @@ fields:
                   field:
                     type: text
                     display: Title
-                    default: Caption
+                    sve_dummy: Caption
             headline:
               display: Headline
               icon: fieldtype-text
@@ -47,7 +47,7 @@ fields:
       display: Accordion
       collapse: accordion
       button_label: 'Add item'
-      default:
+      sve_dummy:
         - type: item
           headline: 'Hvordan kommer jeg i gang?'
         - type: item
@@ -70,7 +70,7 @@ fields:
                   field:
                     type: text
                     display: Headline
-                    default: 'Indtast dit spørgsmål'
+                    sve_dummy: 'Indtast dit spørgsmål'
                 -
                   handle: text
                   field:
@@ -84,7 +84,7 @@ fields:
                       - orderedlist
                       - removeformat
                       - anchor
-                    default:
+                    sve_dummy:
                       -
                         type: paragraph
                         content:

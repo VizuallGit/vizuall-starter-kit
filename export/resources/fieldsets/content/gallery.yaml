@@ -13,7 +13,7 @@ fields:
     field: builder.content_block.content_block
     config:
       display: Overskrift
-      default:
+      sve_dummy:
         - type: title
           title: Galleri
           title_style: eyebrow
@@ -33,7 +33,7 @@ fields:
       instructions: 'Én gruppe = én filterfane. Med kun én gruppe vises ingen faner.'
       collapse: true
       button_label: 'Tilføj gruppe'
-      default:
+      sve_dummy:
         - type: group
           enabled: true
           source: select

@@ -223,7 +223,7 @@ fields:
       remove_empty_nodes: false
       type: bard
       display: 'Section heading'
-      default:
+      sve_dummy:
         -
           type: heading
           attrs:

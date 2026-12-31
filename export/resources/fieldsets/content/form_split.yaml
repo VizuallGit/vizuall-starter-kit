@@ -48,7 +48,7 @@ fields:
     config:
       display: Tekst
       instructions: 'Med billede vises teksten over formularen.'
-      default:
+      sve_dummy:
         - type: title
           title: 'Skriv til os'
           title_style: eyebrow

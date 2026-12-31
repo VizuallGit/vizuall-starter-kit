@@ -95,7 +95,7 @@ class SectionCatalog extends Tags
                 $fields = new Fields($r['set']['fields'] ?? []);
                 // Alle felter med (null for dem uden standard), så intet "lækker"
                 // ind fra katalog-sektionens egne felter via Antlers' scope.
-                $defaults = $fields->all()->map(fn ($f) => static::withSetIds($f->defaultValue(), $type))->all();
+                $defaults = $fields->all()->map(fn ($f) => static::withSetIds(static::startValue($f), $type))->all();
                 $values = $fields->addValues($defaults)->augment()->values()->all();
             } catch (\Throwable $e) {
                 continue;
@@ -135,6 +135,46 @@ class SectionCatalog extends Tags
         }
 
         return $items;
+    }
+
+    /**
+     * Det en ny sektion starter med: feltets eksempelindhold (sve_dummy, se Visual
+     * Editors StartValues), ellers standardværdien – også for rækkerne inde i feltet.
+     */
+    protected static function startValue($field)
+    {
+        $config = $field->config();
+
+        return static::fillRows($config, array_key_exists('sve_dummy', $config) ? $config['sve_dummy'] : $field->defaultValue());
+    }
+
+    /** Lægger eksempelindhold i de rækker, hvor det mangler. Resten udfylder Statamic selv. */
+    protected static function fillRows(array $config, $value)
+    {
+        $type = $config['type'] ?? null;
+        if (! is_array($value) || ! in_array($type, ['replicator', 'grid'], true)) {
+            return $value;
+        }
+        $sets = [];
+        foreach ($config['sets'] ?? [] as $key => $group) {
+            $sets += isset($group['sets']) ? $group['sets'] : [$key => $group];
+        }
+        foreach ($value as $i => $row) {
+            if (! is_array($row)) {
+                continue;
+            }
+            $items = $type === 'grid' ? ($config['fields'] ?? []) : ($sets[$row['type'] ?? '']['fields'] ?? []);
+            foreach ((new Fields($items))->all() as $handle => $field) {
+                if (array_key_exists($handle, $row)) {
+                    $row[$handle] = static::fillRows($field->config(), $row[$handle]);
+                } elseif (($start = static::startValue($field)) !== $field->defaultValue()) {
+                    $row[$handle] = $start;
+                }
+            }
+            $value[$i] = $row;
+        }
+
+        return $value;
     }
 
     /**

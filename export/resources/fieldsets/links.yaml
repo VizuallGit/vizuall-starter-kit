@@ -12,7 +12,7 @@ fields:
       display: Links
       collapse: true
       button_label: 'Tilføj link'
-      default:
+      sve_dummy:
         - type: link
       sets:
         item:

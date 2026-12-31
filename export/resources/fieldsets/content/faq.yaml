@@ -11,7 +11,7 @@ fields:
       display: 'Blokke'
       collapse: accordion
       button_label: 'Add block'
-      default:
+      sve_dummy:
         - type: title
           title: FAQ
           title_style: eyebrow
@@ -44,7 +44,7 @@ fields:
                   field:
                     type: text
                     display: 'Titel'
-                    default: 'Spørgsmål'
+                    sve_dummy: 'Spørgsmål'
             headline:
               display: 'Overskrift'
               icon: fieldtype-text
@@ -68,7 +68,7 @@ fields:
       display: Accordion
       collapse: accordion
       button_label: 'Add item'
-      default:
+      sve_dummy:
         - type: item
           enabled: true
           headline: 'Hvem arbejder I sammen med?'
@@ -116,7 +116,7 @@ fields:
                   field:
                     type: text
                     display: 'Overskrift'
-                    default: 'Indtast dit spørgsmål'
+                    sve_dummy: 'Indtast dit spørgsmål'
                 - handle: text
                   field:
                     type: bard
@@ -129,7 +129,7 @@ fields:
                       - orderedlist
                       - removeformat
                       - anchor
-                    default:
+                    sve_dummy:
                       - type: paragraph
                         content:
                           - type: text

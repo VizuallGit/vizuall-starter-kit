@@ -12,7 +12,7 @@ fields:
       unique_sets:
         - content
         - list
-      default:
+      sve_dummy:
         - type: content
           enabled: true
           content_block:
@@ -236,7 +236,7 @@ fields:
                     type: replicator
                     display: 'Liste'
                     collapse: true
-                    default:
+                    sve_dummy:
                       - type: item
                       - type: item
                       - type: item
@@ -263,7 +263,7 @@ fields:
                                     - icon
                                     - title
                                     - text
-                                  default:
+                                  sve_dummy:
                                     - type: icon
                                     - type: title
                                   sets:
@@ -296,7 +296,7 @@ fields:
                                               field:
                                                 type: text
                                                 display: 'Titel'
-                                                default: 'Indtast din titel her …'
+                                                sve_dummy: 'Indtast din titel her …'
                                             - handle: font_size
                                               field: common.font_size
                                               config:
@@ -319,7 +319,7 @@ fields:
                                                 remove_empty_nodes: false
                                                 type: bard
                                                 display: 'Tekst'
-                                                default:
+                                                sve_dummy:
                                                   - type: paragraph
                                                     content:
                                                       - type: text
@@ -468,7 +468,7 @@ fields:
       max_files: 1
       type: assets
       display: 'Medie'
-      default: dummy/moede.jpg
+      sve_dummy: dummy/moede.jpg
   - handle: style_tab
     field: common.style_tab
     config:
